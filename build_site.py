@@ -220,54 +220,233 @@ def main():
         covers.setdefault(date, os.path.basename(jpg))
         shutil.copy(jpg, os.path.join(ed_dir, os.path.basename(jpg)))
 
-    # ---- index: one story per screen, endless scroll downward (newest first)
-    sections = []
+    # ---- index: a real book — cover, spine, page edges, flip; text paginated
+    # in the browser by measurement so nothing is ever cut off.
+    data = []
     for date, title, dateline, body in reversed(editions):
-        cover = (f'<img class="cover-img" loading="lazy" src="edisi/{covers[date]}" alt="">'
-                 if date in covers else "")
-        sections.append(f'<article class="sheetpage" id="{date}">{body}{cover}</article>')
-    toc = "\n".join(
-        f'<li><a href="#{date}">{html.escape(title)}</a> '
-        f'<span class="d">{html.escape(dateline)}</span></li>'
-        for date, title, dateline, body in reversed(editions))
-    index = f"""<!doctype html>
+        blocks = re.findall(r'<(?:p|h1|h2|div)[^>]*>.*?</(?:p|h1|h2|div)>', body, re.S)
+        data.append({"date": date, "title": title, "dateline": dateline,
+                     "blocks": blocks, "cover": covers.get(date, "")})
+    index = """<!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surat Harian — cerita pendek setiap pagi</title>
 <meta name="description" content="Cerita pendek dan quote harian, satu edisi baru setiap pagi. Ditulis dan ditandatangani rgw.">
-<style>{BOOK_CSS}
-body{{display:block}}
-.wrap{{width:min(720px,94vw);margin:0 auto;padding:10px 0 80px}}
-.masthead{{text-align:center;padding:34px 16px 8px}}
-.masthead h1{{font-family:Caveat,cursive;font-size:clamp(3.4rem,10vw,5.2rem);margin:0;color:#8a3403;line-height:1}}
-.masthead p{{color:#8a7350;font-style:italic;margin:.5rem 0 0;font-size:1.05rem}}
-.masthead .rule{{width:120px;height:2px;background:linear-gradient(90deg,transparent,#c9a35f,transparent);margin:18px auto 0}}
-.sheetpage{{margin:34px auto;padding:clamp(30px,7vw,64px);
-background:linear-gradient(175deg,#fffdf7,#fbf3e2 70%,#f7ecd4);
-border:1px solid #e3d3ae;border-radius:10px;
-box-shadow:0 18px 40px rgba(122,84,20,.18),0 2px 6px rgba(122,84,20,.12)}}
-.sheetpage .cover-img{{max-height:none;margin-top:1.8rem;border-radius:12px;
-box-shadow:0 14px 30px rgba(122,84,20,.25)}}
-details.tocbox{{margin:22px auto;background:#fbf3e2;border:1px solid #e3d3ae;
-border-radius:12px;padding:14px 22px;color:#5e2702;box-shadow:0 8px 20px rgba(122,84,20,.10)}}
-details.tocbox summary{{cursor:pointer;font-size:1.05rem}}
-details.tocbox .toc a{{color:#5e2702}}
-details.tocbox .toc .d{{color:#9a7b4f}}
-details.tocbox .toc li{{border-bottom:1px dotted #d9c69a}}
-.endnote{{text-align:center;color:#8a7350;font-style:italic;padding:10px 16px 40px}}
+<style>""" + BOOK_CSS + r"""
+body{background:#2e2018;background-image:
+  radial-gradient(1100px 700px at 50% 18%,#4a3524,#2e2018 72%),
+  repeating-linear-gradient(93deg,rgba(0,0,0,.14) 0 2px,transparent 2px 90px)}
+header h1{color:#f5d9a8} header p{color:#cdbfa9}
+.stage{perspective:2400px;width:min(1080px,97vw);margin:16px auto 4px;position:relative}
+.bookwrap{position:relative;padding:14px 16px;border-radius:10px 18px 18px 10px;
+  background:linear-gradient(120deg,#5e2702,#7a3303 30%,#8a3d08 55%,#5e2702);
+  box-shadow:0 40px 70px rgba(0,0,0,.65),inset 0 0 0 2px rgba(245,217,168,.35),
+             inset 14px 0 24px -10px rgba(0,0,0,.7)}
+.book{position:relative;width:100%;aspect-ratio:16/10.6;max-height:78vh;z-index:1;
+  transform-style:preserve-3d}
+@media(max-width:760px){.book{aspect-ratio:3/4.5;max-height:76vh}.bookwrap{padding:10px}}
+.book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:52px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(90,60,20,.30) 40%,rgba(60,38,10,.55) 50%,rgba(90,60,20,.30) 60%,transparent);
+  pointer-events:none;z-index:40}
+@media(max-width:760px){.book::after{display:none}}
+.edges{position:absolute;top:18px;bottom:18px;width:12px;z-index:0;
+  background:repeating-linear-gradient(90deg,#efe3c8 0 2px,#c9b896 2px 3px)}
+.edges.l{left:3px;border-radius:4px 0 0 4px}.edges.r{right:3px;border-radius:0 4px 4px 0}
+@media(max-width:760px){.edges{display:none}}
+.sheet{position:absolute;top:0;left:50%;width:50%;height:100%;z-index:30;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .9s cubic-bezier(.25,.7,.3,1)}
+@media(max-width:760px){.sheet{left:0;width:100%}}
+.face{position:absolute;inset:0;overflow:hidden;padding:clamp(20px,3.6vw,46px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 10%,#fffaf0 55%,#f3e8d2);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{border-radius:3px 12px 12px 3px;box-shadow:inset 20px 0 30px -18px rgba(90,60,20,.5)}
+.face.back{transform:rotateY(180deg);border-radius:12px 3px 3px 12px;
+  box-shadow:inset -20px 0 30px -18px rgba(90,60,20,.5)}
+@media(max-width:760px){.face.front,.face.back{border-radius:10px}}
+.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.32),transparent 20%,transparent 80%,rgba(90,60,20,.16))}
+.under{position:absolute;top:0;height:100%;width:50%;overflow:hidden;
+  padding:clamp(20px,3.6vw,46px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 10%,#fffaf0 55%,#f3e8d2)}
+.under.left{left:0;border-radius:12px 3px 3px 12px;box-shadow:inset -20px 0 30px -18px rgba(90,60,20,.5)}
+.under.right{right:0;border-radius:3px 12px 12px 3px;box-shadow:inset 20px 0 30px -18px rgba(90,60,20,.5)}
+@media(max-width:760px){.under{display:none}}
+.coverpage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;color:#fbeed3;border-radius:3px 12px 12px 3px;
+  background:linear-gradient(140deg,#7a3303,#a13f04 55%,#5e2702);
+  border:5px double rgba(245,217,168,.7)}
+.coverpage .ct{font-family:Caveat,cursive;font-size:clamp(2.8rem,7vw,4.6rem);margin:0;color:#f5d9a8;line-height:1}
+.coverpage .cs{font-style:italic;color:#f3ddba;margin-top:.7rem}
+.coverpage .cr{font-family:"Oooh Baby",Caveat,cursive;font-size:2.4rem;color:#f5d9a8;margin-top:2.4rem}
+.plate{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
+.controls{display:flex;gap:14px;align-items:center;justify-content:center;
+  padding:14px 16px 34px;color:#e8dcc4;flex-wrap:wrap}
+.controls button{background:#a13f04;color:#fff;border:0;border-radius:999px;
+  padding:.6rem 1.4rem;font-family:inherit;font-size:1rem;cursor:pointer}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls .hint{font-style:italic;color:#b7a888;font-size:.92rem}
+.zone{position:absolute;top:0;height:100%;width:16%;z-index:60;cursor:pointer}
+.zone.l{left:0}.zone.r{right:0}
+#measure{position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:0}
 </style></head>
 <body>
-<div class="wrap">
-<div class="masthead"><h1>Surat Harian</h1>
-<p>Satu cerita pendek dan satu quote, setiap pagi. Scroll ke bawah untuk edisi sebelumnya.</p>
-<div class="rule"></div></div>
-<details class="tocbox"><summary>Daftar isi — {len(editions)} edisi</summary>
-<ul class="toc">{toc}</ul></details>
-{''.join(sections)}
-<p class="endnote">Sampai di edisi pertama. Edisi baru terbit setiap hari sekitar pukul 08.23 WIB. — rgw</p>
+<header><h1>Surat Harian</h1><p>Buka seperti buku — klik tepi halaman, geser, atau pakai tombol panah.</p></header>
+<div class="stage"><div class="bookwrap">
+<div class="edges l"></div><div class="edges r"></div>
+<div class="book" id="book"></div>
+<div class="zone l" id="zoneL"></div><div class="zone r" id="zoneR"></div>
+</div></div>
+<div class="controls">
+<button id="prev">← Sebelumnya</button><span id="pos"></span>
+<button id="next">Berikutnya →</button>
+<span class="hint">Daftar isi setelah sampul</span>
 </div>
+<div id="measure"></div>
+<script>
+const EDITIONS = __DATA__;
+const book = document.getElementById('book');
+const measure = document.getElementById('measure');
+const mobile = () => window.matchMedia('(max-width:760px)').matches;
+let PAGES = [], cur = 0, busy = false;
+
+function pageBox(){
+  const r = book.getBoundingClientRect();
+  const pad = Math.min(46, Math.max(20, r.width * (mobile()?0.07:0.036)));
+  return {w: (mobile()? r.width : r.width/2) - pad*2, h: r.height - pad*2};
+}
+function fits(html, box){
+  measure.style.width = box.w + 'px';
+  measure.innerHTML = html;
+  return measure.scrollHeight <= box.h;
+}
+function splitBlock(block, box, current){
+  // split a long block by sentences until it fits with current content
+  const m = block.match(/^<(p|h1|h2|div)([^>]*)>([\s\S]*)<\/\1>$/);
+  if(!m) return [block];
+  const [,tag,attrs,inner] = m;
+  const parts = inner.split(/(?<=[.!?…])\s+/);
+  if(parts.length < 2) return [block];
+  const out = []; let acc = '', first = true;
+  for(const part of parts){
+    const trial = acc ? acc + ' ' + part : part;
+    const html = '<'+tag+attrs+'>' + trial + '</'+tag+'>';
+    const base = first ? current : '';
+    if(acc && !fits(base + html, box)){
+      out.push('<'+tag+attrs+'>' + acc + '</'+tag+'>');
+      acc = part; first = false;
+    } else acc = trial;
+  }
+  if(acc) out.push('<'+tag+attrs+'>' + acc + '</'+tag+'>');
+  return out;
+}
+function paginate(){
+  const box = pageBox();
+  const editionPages = EDITIONS.map(ed => {
+    const pages = [];
+    if(ed.cover) pages.push('<p class="dateline">' + ed.dateline + '</p>' +
+      '<img class="plate" style="height:calc(100% - 3rem)" src="edisi/' + ed.cover + '" alt="">');
+    let curHtml = '';
+    for(const block of ed.blocks){
+      if(fits(curHtml + block, box)){ curHtml += block; continue; }
+      const pieces = splitBlock(block, box, curHtml);
+      for(const piece of pieces){
+        if(curHtml && !fits(curHtml + piece, box)){ pages.push(curHtml); curHtml = piece; }
+        else curHtml += piece;
+      }
+    }
+    if(curHtml) pages.push(curHtml);
+    return pages;
+  });
+  const tocPer = mobile() ? 12 : 13;
+  const tocCount = Math.max(1, Math.ceil(EDITIONS.length / tocPer));
+  const starts = []; let cursor = 1 + tocCount;
+  editionPages.forEach(p => { starts.push(cursor); cursor += p.length; });
+  PAGES = ['<div class="coverpage"><p class="ct">Surat Harian</p>' +
+    '<p class="cs">Satu cerpen pendek dan satu quote,<br>setiap pagi.</p>' +
+    '<p class="cr">rgw</p></div>'];
+  for(let t=0;t<tocCount;t++){
+    let items = '';
+    EDITIONS.slice(t*tocPer,(t+1)*tocPer).forEach((ed,i)=>{
+      items += '<li><a href="#" onclick="jumpTo(' + starts[t*tocPer+i] + ');return false">' +
+        '<span>' + ed.title + '</span><span class="d">' + ed.dateline + '</span></a></li>';
+    });
+    PAGES.push('<h2 style="text-align:center">Daftar Isi' + (t?' (lanjutan)':'') +
+      '</h2><ul class="toc">' + items + '</ul>');
+  }
+  editionPages.forEach(p => PAGES.push(...p));
+  PAGES.push('<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center">' +
+    '<p class="title">Sampai besok pagi.</p>' +
+    '<p style="font-style:italic;color:#6f6555">Edisi baru terbit setiap hari sekitar pukul 08.23 WIB.</p>' +
+    '<p class="byline" style="text-align:center">rgw</p></div>');
+  PAGES = PAGES.map((h,i)=> h + '<span class="pageno ' + (i%2?'r':'l') + '">' + (i+1) + '</span>');
+  if(cur >= PAGES.length) cur = PAGES.length - 1;
+}
+function sheetHTML(i){ return PAGES[i] || ''; }
+function render(){
+  const m = mobile(), step = m ? 1 : 2;
+  if(!m && cur % 2 === 1) cur -= 1;
+  let h = '';
+  if(!m) h += '<div class="under left">' + sheetHTML(cur) + '</div>' +
+              '<div class="under right">' + sheetHTML(cur+1) + '</div>';
+  h += '<div class="sheet" id="sheet"' + (m?'':' style="visibility:hidden"') + '>' +
+       '<div class="face front">' + (m?sheetHTML(cur):'') + '</div>' +
+       '<div class="face back"></div></div>';
+  book.innerHTML = h;
+  document.getElementById('prev').disabled = cur <= 0;
+  document.getElementById('next').disabled = cur + step >= PAGES.length;
+  document.getElementById('pos').textContent = 'Halaman ' + (cur+1) +
+    (m?'':'–'+Math.min(cur+2,PAGES.length)) + ' dari ' + PAGES.length;
+}
+function go(dir){
+  if(busy) return;
+  const m = mobile(), step = m ? 1 : 2, target = cur + dir*step;
+  if(target < 0 || target >= PAGES.length) return;
+  busy = true;
+  const sheet = document.getElementById('sheet');
+  const front = sheet.querySelector('.front'), back = sheet.querySelector('.back');
+  if(m){
+    back.innerHTML = sheetHTML(target);
+    requestAnimationFrame(()=>sheet.classList.add('flipped'));
+  } else {
+    sheet.style.visibility = 'visible';
+    if(dir > 0){
+      front.innerHTML = sheetHTML(cur+1); back.innerHTML = sheetHTML(target);
+      sheet.classList.remove('flipped');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('flipped')));
+    } else {
+      front.innerHTML = sheetHTML(cur-1); back.innerHTML = sheetHTML(cur);
+      sheet.classList.add('flipped');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.remove('flipped')));
+    }
+  }
+  setTimeout(()=>{ cur = target; busy = false; render(); }, 920);
+}
+function jumpTo(i){ if(busy) return; cur = i; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+document.getElementById('next').onclick = ()=>go(1);
+document.getElementById('prev').onclick = ()=>go(-1);
+document.getElementById('zoneR').onclick = ()=>go(1);
+document.getElementById('zoneL').onclick = ()=>go(-1);
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight') go(1);
+  if(e.key==='ArrowLeft') go(-1);
+});
+let tx = null;
+book.addEventListener('touchstart', e=>{ tx = e.touches[0].clientX; }, {passive:true});
+book.addEventListener('touchend', e=>{
+  if(tx===null) return;
+  const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if(dx < -40) go(1); else if(dx > 40) go(-1);
+}, {passive:true});
+let rz;
+window.addEventListener('resize', ()=>{ clearTimeout(rz); rz = setTimeout(()=>{ if(!busy){ paginate(); render(); } }, 250); });
+paginate(); render();
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ paginate(); render(); });
+</script>
 </body></html>
 """
+    index = index.replace("__DATA__", json.dumps(data))
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(index)
 
