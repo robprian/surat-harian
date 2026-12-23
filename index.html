@@ -137,7 +137,10 @@ header h1{color:#f5d9a8} header p{color:#cdbfa9}
 .coverpage .ct{font-family:Caveat,cursive;font-size:clamp(2.8rem,7vw,4.6rem);margin:0;color:#f5d9a8;line-height:1}
 .coverpage .cs{font-style:italic;color:#f3ddba;margin-top:.7rem}
 .coverpage .cr{font-family:"Oooh Baby",Caveat,cursive;font-size:2.4rem;color:#f5d9a8;margin-top:2.4rem}
-.plate{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
+.platewrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.plate{width:100%;height:auto;max-height:78%;object-fit:contain;border-radius:10px;display:block;
+  box-shadow:0 18px 36px rgba(122,84,20,.3)}
+.platecap{font-family:Caveat,cursive;font-size:1.9rem;color:#8a3403;margin:1.1rem 0 0;text-align:center}
 .controls{display:flex;gap:14px;align-items:center;justify-content:center;
   padding:14px 16px 34px;color:#e8dcc4;flex-wrap:wrap}
 .controls .bar{display:flex;align-items:center;gap:16px;background:rgba(46,32,24,.72);
@@ -150,11 +153,12 @@ header h1{color:#f5d9a8} header p{color:#cdbfa9}
   box-shadow:0 8px 18px rgba(0,0,0,.4)}
 #fsbtn svg{width:17px;height:17px}
 .chapter{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.chapter p,.sharepage p{text-align:center}
 .chnum{letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;color:#9a7b4f;
   font-family:'Tenor Sans',Georgia,serif;margin:0}
 .chorn{color:#c9a35f;font-size:1.4rem;margin:1rem 0}
 .chtitle{font-family:Caveat,cursive;font-size:clamp(2.4rem,6vw,3.6rem);color:#8a3403;
-  line-height:1;margin:0;padding:0 6%}
+  line-height:1.05;margin:0;padding:0 6%;text-align:center}
 .chsub{font-style:italic;color:#8a7350;margin-top:1.2rem}
 .runhead{text-align:center;letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;
   color:#b39b6d;font-family:'Tenor Sans',Georgia,serif;margin:0 0 1.1rem}
@@ -236,7 +240,7 @@ let PAGES = [], cur = 0, busy = false;
 function pageBox(){
   const r = book.getBoundingClientRect();
   const pad = Math.min(46, Math.max(20, window.innerWidth * 0.036));
-  return {w: (mobile()? r.width : r.width/2) - pad*2, h: r.height - pad*2};
+  return {w: (mobile()? r.width : r.width/2) - pad*2, h: r.height - pad*2 - 36};
 }
 function fits(html, box){
   measure.style.width = box.w + 'px';
@@ -270,7 +274,8 @@ function paginate(){
     pages.push('<div class="chapter"><p class="chnum">Cerita ke-' + (EDITIONS.length - idx) + '</p>' +
       '<p class="chorn">❦</p><p class="chtitle">' + ed.title + '</p>' +
       '<p class="chsub">Surat Harian</p></div>');
-    if(ed.cover) pages.push('<img class="plate" style="height:100%" src="edisi/' + ed.cover + '" alt="">');
+    if(ed.cover) pages.push('<div class="platewrap"><img class="plate" src="edisi/' + ed.cover + '" alt="">' +
+      '<p class="platecap">' + ed.title + '</p></div>');
     let curHtml = '';
     const blocks = [];
     for(let i=0;i<ed.blocks.length;i++){
