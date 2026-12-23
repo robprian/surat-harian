@@ -80,7 +80,9 @@ mark{background:linear-gradient(104deg,transparent .5%,#ffe3c0 .5%,#ffe3c0 96%,t
   border-left:4px solid #c9a35f;border-radius:6px 16px 16px 6px;
   font-family:Caveat,cursive;font-size:1.7rem;line-height:1.3;margin:1.8rem 0;padding:1.1rem 1.4rem;
   color:#5e2702;box-shadow:0 10px 24px rgba(122,84,20,.12)}
-.byline{font-family:"Oooh Baby",Caveat,cursive;font-size:2.6rem;color:#a13f04;margin:1.4rem 0 0;text-align:right}
+.byline{font-family:"Oooh Baby",Caveat,cursive;font-size:3.2rem;color:#8a3403;margin:1.6rem 0 0;text-align:right;line-height:1}
+.byline::before{content:"";display:block;width:120px;height:2px;margin:0 0 .5rem auto;
+  background:linear-gradient(90deg,transparent,#c9a35f)}
 .cover-img{width:100%;max-height:34%;object-fit:cover;border-radius:10px;display:block;margin-top:.6rem}
 .pageno{position:absolute;bottom:14px;font-size:.85rem;color:#8a7a5f;font-style:italic}
 .pageno.r{right:22px}.pageno.l{left:22px}
@@ -300,8 +302,10 @@ def main():
     data = []
     for date, title, dateline, body in reversed(editions):
         blocks = re.findall(r'<(?:p|h1|h2|div)[^>]*>.*?</(?:p|h1|h2|div)>', body, re.S)
+        blocks = [b for b in blocks if 'class="dateline"' not in b]
         data.append({"date": date, "title": title, "dateline": dateline,
-                     "blocks": blocks, "cover": covers.get(date, "")})
+                     "blocks": blocks, "cover": covers.get(date, ""),
+                     "quote": quotecards.get(date, "")})
     index = """<!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -358,6 +362,34 @@ header h1{color:#f5d9a8} header p{color:#cdbfa9}
 .plate{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
 .controls{display:flex;gap:14px;align-items:center;justify-content:center;
   padding:14px 16px 34px;color:#e8dcc4;flex-wrap:wrap}
+.controls .bar{display:flex;align-items:center;gap:16px;background:rgba(46,32,24,.72);
+  border:1px solid rgba(245,217,168,.4);border-radius:999px;padding:8px 10px 8px 22px;
+  box-shadow:0 14px 30px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+#pos{font-style:italic;letter-spacing:.04em}
+#fsbtn{display:flex;align-items:center;gap:8px;background:linear-gradient(140deg,#a13f04,#7a3303);
+  color:#fbeed3;border:1px solid rgba(245,217,168,.55);border-radius:999px;
+  padding:.55rem 1.25rem;font-family:inherit;font-size:.98rem;cursor:pointer;
+  box-shadow:0 8px 18px rgba(0,0,0,.4)}
+#fsbtn svg{width:17px;height:17px}
+.chapter{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.chnum{letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;color:#9a7b4f;
+  font-family:'Tenor Sans',Georgia,serif;margin:0}
+.chorn{color:#c9a35f;font-size:1.4rem;margin:1rem 0}
+.chtitle{font-family:Caveat,cursive;font-size:clamp(2.4rem,6vw,3.6rem);color:#8a3403;
+  line-height:1;margin:0;padding:0 6%}
+.chsub{font-style:italic;color:#8a7350;margin-top:1.2rem}
+.runhead{text-align:center;letter-spacing:.18em;text-transform:uppercase;font-size:.68rem;
+  color:#b39b6d;font-family:'Tenor Sans',Georgia,serif;margin:0 0 1.1rem}
+.sharepage{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.sptitle{font-family:Caveat,cursive;font-size:2rem;color:#8a3403;margin:0 0 .9rem}
+.spcard{max-height:62%;max-width:88%;border-radius:12px;box-shadow:0 16px 34px rgba(122,84,20,.3)}
+.spbtns{display:flex;gap:12px;margin-top:1.2rem}
+.spbtn{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;border:0;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.28);text-decoration:none}
+.spbtn svg{width:24px;height:24px}
+.spbtn.wa{background:#25d366}.spbtn.tg{background:#229ed9}.spbtn.x{background:#111}
+.spbtn.fb{background:#1877f2}.spbtn.dl{background:#a13f04}.spbtn.dl2{background:#7a5a2e}
+.sphint{font-style:italic;color:#8a7350;font-size:.9rem;margin-top:.9rem}
 :fullscreen header{display:none}
 :fullscreen body{overflow:hidden}
 :fullscreen .stage{width:min(1080px,98vw,calc((100dvh - 58px)*1.51));margin-top:6px}
@@ -394,12 +426,30 @@ header h1{color:#f5d9a8} header p{color:#cdbfa9}
 <button class="sidenav l" id="prev" aria-label="Halaman sebelumnya">‹</button>
 <button class="sidenav r" id="next" aria-label="Halaman berikutnya">›</button>
 </div></div>
-<div class="controls"><span id="pos"></span>
-<button id="fsbtn" style="background:#a13f04;color:#fff;border:0;border-radius:999px;padding:.5rem 1.2rem;font-family:inherit;cursor:pointer">Layar penuh</button>
-<span class="hint">Daftar isi setelah sampul</span></div>
+<div class="controls"><div class="bar"><span id="pos"></span>
+<button id="fsbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Layar penuh</button>
+</div></div>
 <div id="measure"></div>
 <script>
 const EDITIONS = __DATA__;
+const ICONS = {
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>',
+ tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.3 12.9 2.8 11.5c-1-.3-1-1 .2-1.4l17.6-6.8c.8-.3 1.5.2 1.3 1.1z"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.2l7.3-8.3L2.8 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L7.1 3.9H5.3L17.8 20z"/></svg>',
+ fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.6-1.6h1.7V4.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4V14h2.7v8h3.4z"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>',
+ dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 20h16"/></svg>'
+};
+async function shareCard(path, name){
+  try{
+    const blob = await (await fetch(path)).blob();
+    const file = new File([blob], name, {type:'image/jpeg'});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      await navigator.share({files:[file], title:'Surat Harian'}); return;
+    }
+  }catch(e){}
+  const a=document.createElement('a'); a.href=path; a.download=name; a.click();
+}
 const book = document.getElementById('book');
 const measure = document.getElementById('measure');
 const mobile = () => window.matchMedia('(max-width:760px)').matches;
@@ -437,10 +487,12 @@ function splitBlock(block, box, current){
 }
 function paginate(){
   const box = pageBox();
-  const editionPages = EDITIONS.map(ed => {
+  const editionPages = EDITIONS.map((ed, idx) => {
     const pages = [];
-    if(ed.cover) pages.push('<p class="dateline">' + ed.dateline + '</p>' +
-      '<img class="plate" style="height:calc(100% - 3rem)" src="edisi/' + ed.cover + '" alt="">');
+    pages.push('<div class="chapter"><p class="chnum">Cerita ke-' + (EDITIONS.length - idx) + '</p>' +
+      '<p class="chorn">❦</p><p class="chtitle">' + ed.title + '</p>' +
+      '<p class="chsub">Surat Harian</p></div>');
+    if(ed.cover) pages.push('<img class="plate" style="height:100%" src="edisi/' + ed.cover + '" alt="">');
     let curHtml = '';
     const blocks = [];
     for(let i=0;i<ed.blocks.length;i++){
@@ -460,10 +512,25 @@ function paginate(){
     }
     if(curHtml){
       const plain = curHtml.replace(/<[^>]+>/g,'').trim();
-      if(pages.length && plain.length < 40) pages[pages.length-1] += curHtml;
+      if(pages.length > 2 && plain.length < 40) pages[pages.length-1] += curHtml;
       else pages.push(curHtml);
     }
-    return pages;
+    if(ed.quote){
+      const q = 'edisi/' + ed.quote;
+      const link = encodeURIComponent(location.origin + location.pathname.replace(/[^/]*$/, '') + 'edisi/' + ed.date + '.html');
+      const txt = encodeURIComponent(ed.title + ' — Surat Harian');
+      pages.push('<div class="sharepage"><p class="sptitle">Bagikan quote ini</p>' +
+        '<img class="spcard" src="' + q + '" alt="">' +
+        '<div class="spbtns">' +
+        '<a class="spbtn wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + txt + '%20' + link + '" aria-label="WhatsApp">' + ICONS.wa + '</a>' +
+        '<a class="spbtn tg" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + link + '&text=' + txt + '" aria-label="Telegram">' + ICONS.tg + '</a>' +
+        '<a class="spbtn x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + txt + '&url=' + link + '" aria-label="X">' + ICONS.x + '</a>' +
+        '<a class="spbtn fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + link + '" aria-label="Facebook">' + ICONS.fb + '</a>' +
+        '<button class="spbtn dl" onclick="shareCard(\'' + q + '\',\'' + ed.quote + '\')" aria-label="Bagikan gambar">' + ICONS.share + '</button>' +
+        '<a class="spbtn dl2" href="' + q + '" download aria-label="Unduh gambar">' + ICONS.dl + '</a>' +
+        '</div><p class="sphint">Ketuk ikon untuk membagikan ke media sosial</p></div>');
+    }
+    return pages.map((p,i)=> i===0 ? p : '<p class="runhead">' + ed.title + '</p>' + p);
   });
   const tocPer = mobile() ? 12 : 13;
   const tocCount = Math.max(1, Math.ceil(EDITIONS.length / tocPer));
@@ -476,7 +543,7 @@ function paginate(){
     let items = '';
     EDITIONS.slice(t*tocPer,(t+1)*tocPer).forEach((ed,i)=>{
       items += '<li><a href="#" onclick="jumpTo(' + starts[t*tocPer+i] + ');return false">' +
-        '<span>' + ed.title + '</span><span class="d">' + ed.dateline + '</span></a></li>';
+        '<span>' + ed.title + '</span><span class="d">ke-' + (EDITIONS.length-(t*tocPer+i)) + '</span></a></li>';
     });
     PAGES.push('<h2 style="text-align:center">Daftar Isi' + (t?' (lanjutan)':'') +
       '</h2><ul class="toc">' + items + '</ul>');
@@ -566,6 +633,7 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ pagin
     # ---- single-sheet edition pages (direct links / sharing)
     for i, (date, title, dateline, body) in enumerate(editions):
         cover = ""
+        body = re.sub(r'<p class="dateline">.*?</p>', '', body, count=1, flags=re.S)
         if date in covers:
             img = f'<img class="cover-img" src="{covers[date]}" alt="">'
             body = re.sub(r'(</h1>)', r'\1' + img, body, count=1)
