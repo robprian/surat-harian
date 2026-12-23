@@ -213,6 +213,54 @@ def chunks(body):
         pages.append("\n".join(cur))
     return pages
 
+def make_quote_card(path, quote, illus_path, title):
+    from PIL import Image, ImageDraw, ImageFont
+    W, H = 1080, 1350
+    img = Image.new("RGB", (W, H), (241, 231, 218))
+    d = ImageDraw.Draw(img)
+    y = 56
+    if illus_path and os.path.exists(illus_path):
+        ill = Image.open(illus_path).convert("RGB")
+        tw, th = W - 112, 560
+        scale = max(tw / ill.width, th / ill.height)
+        ill = ill.resize((int(ill.width * scale), int(ill.height * scale)))
+        x0 = (ill.width - tw) // 2; y0 = (ill.height - th) // 2
+        ill = ill.crop((x0, y0, x0 + tw, y0 + th))
+        mask = Image.new("L", (tw, th), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, tw, th], 28, fill=255)
+        img.paste(ill, (56, y), mask)
+        y += th + 64
+    font_path = os.path.expanduser("~/workspace/daily-letters/fonts/Caveat.ttf")
+    def wrap(text, font, max_w):
+        words, lines, cur = text.split(), [], ""
+        for w in words:
+            t = (cur + " " + w).strip()
+            if d.textlength(t, font=font) <= max_w or not cur:
+                cur = t
+            else:
+                lines.append(cur); cur = w
+        if cur: lines.append(cur)
+        return lines
+    size = 76
+    while size > 40:
+        font = ImageFont.truetype(font_path, size)
+        lines = wrap(quote, font, W - 180)
+        if y + len(lines) * int(size * 1.22) < H - 190:
+            break
+        size -= 6
+    for line in lines:
+        w = d.textlength(line, font=font)
+        d.text(((W - w) / 2, y), line, font=font, fill=(122, 51, 3))
+        y += int(size * 1.22)
+    d.line([(W/2 - 70, y + 26), (W/2 + 70, y + 26)], fill=(138, 115, 80), width=3)
+    sig = ImageFont.truetype(font_path, 72)
+    d.text((86, H - 150), "rgw", font=sig, fill=(161, 63, 4))
+    small = ImageFont.truetype(font_path, 44)
+    label = "Surat Harian"
+    d.text((W - 86 - d.textlength(label, font=small), H - 128), label,
+           font=small, fill=(138, 115, 80))
+    img.save(path, quality=90)
+
 def main():
     files = sorted(glob.glob(os.path.join(SRC, "20*.html")))
     editions = [e for e in (extract(f) for f in files) if e[3]]
@@ -227,13 +275,21 @@ def main():
         d = datetime.date.fromtimestamp(os.path.getmtime(webp)).isoformat()
         if d not in illus or os.path.getmtime(webp) > os.path.getmtime(illus[d]):
             illus[d] = webp
+    illus = {}
+    for webp in glob.glob(os.path.join(SRC, "*.webp")):
+        d = datetime.date.fromtimestamp(os.path.getmtime(webp)).isoformat()
+        if d not in illus or os.path.getmtime(webp) > os.path.getmtime(illus[d]):
+            illus[d] = webp
     quotecards = {}
-    for jpg in sorted(glob.glob(os.path.join(SRC, "20*.jpg"))):
-        date = os.path.basename(jpg)[:10]
-        if date not in quotecards:
-            name = f"{date}-quote.jpg"
-            shutil.copy(jpg, os.path.join(ed_dir, name))
-            quotecards[date] = name
+    for date, title, dateline, body in editions:
+        pq = re.search(r'class="pullquote">(.*?)</div>', body, re.S)
+        if not pq:
+            continue
+        quote = html.unescape(re.sub(r"<[^>]+>", "", pq.group(1))).strip()
+        name = f"{date}-quote.jpg"
+        make_quote_card(os.path.join(ed_dir, name), quote,
+                        illus.get(date), title)
+        quotecards[date] = name
     for date, webp in illus.items():
         name = f"{date}-ilustrasi.webp"
         shutil.copy(webp, os.path.join(ed_dir, name))
@@ -386,7 +442,15 @@ function paginate(){
     if(ed.cover) pages.push('<p class="dateline">' + ed.dateline + '</p>' +
       '<img class="plate" style="height:calc(100% - 3rem)" src="edisi/' + ed.cover + '" alt="">');
     let curHtml = '';
-    for(const block of ed.blocks){
+    const blocks = [];
+    for(let i=0;i<ed.blocks.length;i++){
+      if(/<h2[^>]*>\s*Untuk hari ini/i.test(ed.blocks[i])){
+        blocks.push(ed.blocks.slice(i).join(''));
+        break;
+      }
+      blocks.push(ed.blocks[i]);
+    }
+    for(const block of blocks){
       if(fits(curHtml + block, box)){ curHtml += block; continue; }
       const pieces = splitBlock(block, box, curHtml);
       for(const piece of pieces){

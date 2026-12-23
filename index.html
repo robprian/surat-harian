@@ -222,7 +222,15 @@ function paginate(){
     if(ed.cover) pages.push('<p class="dateline">' + ed.dateline + '</p>' +
       '<img class="plate" style="height:calc(100% - 3rem)" src="edisi/' + ed.cover + '" alt="">');
     let curHtml = '';
-    for(const block of ed.blocks){
+    const blocks = [];
+    for(let i=0;i<ed.blocks.length;i++){
+      if(/<h2[^>]*>\s*Untuk hari ini/i.test(ed.blocks[i])){
+        blocks.push(ed.blocks.slice(i).join(''));
+        break;
+      }
+      blocks.push(ed.blocks[i]);
+    }
+    for(const block of blocks){
       if(fits(curHtml + block, box)){ curHtml += block; continue; }
       const pieces = splitBlock(block, box, curHtml);
       for(const piece of pieces){
