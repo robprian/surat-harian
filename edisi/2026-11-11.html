@@ -28,7 +28,7 @@ header p{margin:.3rem 0 0;font-style:italic;color:#8a7350}
 .sheet{position:absolute;top:0;left:50%;width:50%;height:100%;
   transform-origin:left center;transform-style:preserve-3d;
   transition:transform .85s cubic-bezier(.25,.7,.3,1)}
-@media(max-width:760px){.sheet{left:0;width:100%;transform-origin:center}}
+@media(max-width:760px){.sheet{left:0;width:100%;transform-origin:left center}}
 .face{position:absolute;inset:0;overflow:hidden;padding:clamp(18px,3.4vw,44px);
   background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
   backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -46,7 +46,7 @@ header p{margin:.3rem 0 0;font-style:italic;color:#8a7350}
   background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);overflow:hidden}
 .under.left{left:0;border-radius:14px 4px 4px 14px;box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
 .under.right{right:0;border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
-@media(max-width:760px){.under{display:none}}
+@media(max-width:760px){.under{display:none}.under.mob{display:block;width:100%;left:0;border-radius:12px}}
 .cover{background:linear-gradient(140deg,#7a3303,#a13f04 55%,#5e2702);color:#fbeed3;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   border:6px double rgba(245,217,168,.65);border-radius:6px 16px 16px 6px}

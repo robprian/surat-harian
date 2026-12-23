@@ -29,7 +29,7 @@ header p{margin:.3rem 0 0;font-style:italic;color:#8a7350}
 .sheet{position:absolute;top:0;left:50%;width:50%;height:100%;
   transform-origin:left center;transform-style:preserve-3d;
   transition:transform .85s cubic-bezier(.25,.7,.3,1)}
-@media(max-width:760px){.sheet{left:0;width:100%;transform-origin:center}}
+@media(max-width:760px){.sheet{left:0;width:100%;transform-origin:left center}}
 .face{position:absolute;inset:0;overflow:hidden;padding:clamp(18px,3.4vw,44px);
   background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
   backface-visibility:hidden;-webkit-backface-visibility:hidden}
@@ -47,7 +47,7 @@ header p{margin:.3rem 0 0;font-style:italic;color:#8a7350}
   background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);overflow:hidden}
 .under.left{left:0;border-radius:14px 4px 4px 14px;box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
 .under.right{right:0;border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
-@media(max-width:760px){.under{display:none}}
+@media(max-width:760px){.under{display:none}.under.mob{display:block;width:100%;left:0;border-radius:12px}}
 .cover{background:linear-gradient(140deg,#7a3303,#a13f04 55%,#5e2702);color:#fbeed3;
   display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
   border:6px double rgba(245,217,168,.65);border-radius:6px 16px 16px 6px}
@@ -188,14 +188,16 @@ header h1{color:#f5d9a8} header p{color:#cdbfa9}
   padding:.6rem 1.4rem;font-family:inherit;font-size:1rem;cursor:pointer}
 .controls button:disabled{opacity:.35;cursor:default}
 .controls .hint{font-style:italic;color:#b7a888;font-size:.92rem}
-.zone{position:absolute;top:0;height:100%;width:16%;z-index:60;cursor:pointer}
+.zone{position:absolute;top:0;height:100%;width:11%;z-index:60;cursor:pointer}
 .sidenav{position:absolute;top:50%;transform:translateY(-50%);z-index:70;
   width:52px;height:52px;border-radius:50%;border:2px solid rgba(245,217,168,.65);
   background:rgba(94,39,2,.82);color:#f5d9a8;font-size:2rem;line-height:1;cursor:pointer;
   box-shadow:0 10px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
 .sidenav.l{left:-26px}.sidenav.r{right:-26px}
 .sidenav:disabled{opacity:.25;cursor:default}
-@media(max-width:760px){.sidenav{width:44px;height:44px}.sidenav.l{left:-8px}.sidenav.r{right:-8px}}
+@media(max-width:760px){.sidenav{width:56px;height:56px;font-size:2.2rem}.sidenav.l{left:-6px}.sidenav.r{right:-6px}}
+.sidenav:active{transform:translateY(-50%) scale(.93)}
+.sidenav{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .zone.l{left:0}.zone.r{right:0}
 #measure{position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:0}
 </style></head>
@@ -354,31 +356,51 @@ function render(){
   document.getElementById('pos').textContent = 'Halaman ' + (cur+1) +
     (m?'':'–'+Math.min(cur+2,PAGES.length)) + ' dari ' + PAGES.length;
 }
+let queued = 0, suppressClick = 0;
 function go(dir){
-  if(busy) return;
+  if(busy){ queued = dir; return; }
   const m = mobile(), step = m ? 1 : 2, target = cur + dir*step;
   if(target < 0 || target >= PAGES.length) return;
   busy = true;
   const sheet = document.getElementById('sheet');
   sheet.style.transition = 'none';
   const front = sheet.querySelector('.front'), back = sheet.querySelector('.back');
-  let from = 0, to = -180;
+  let from, to;
   if(m){
-    back.innerHTML = sheetHTML(target);
+    let under = book.querySelector('.under.mob');
+    if(!under){ under = document.createElement('div'); under.className = 'under mob'; book.insertBefore(under, sheet); }
+    under.innerHTML = sheetHTML(target);
+    if(dir > 0){ front.innerHTML = sheetHTML(cur); back.innerHTML = sheetHTML(target); from = 0; to = -180; }
+    else { front.innerHTML = sheetHTML(target); back.innerHTML = sheetHTML(cur); from = -180; to = 0; }
   } else {
+    const underL = book.querySelector('.under.left'), underR = book.querySelector('.under.right');
     sheet.style.visibility = 'visible';
-    if(dir > 0){ front.innerHTML = sheetHTML(cur+1); back.innerHTML = sheetHTML(target); }
-    else { front.innerHTML = sheetHTML(cur-1); back.innerHTML = sheetHTML(cur); from = -180; to = 0; }
+    if(dir > 0){
+      underL.innerHTML = sheetHTML(cur);
+      underR.innerHTML = sheetHTML(target+1);
+      front.innerHTML = sheetHTML(cur+1); back.innerHTML = sheetHTML(target);
+      from = 0; to = -180;
+    } else {
+      underL.innerHTML = sheetHTML(target);
+      underR.innerHTML = sheetHTML(cur+1);
+      front.innerHTML = sheetHTML(cur-1); back.innerHTML = sheetHTML(cur);
+      from = -180; to = 0;
+    }
   }
+  sheet.style.transform = 'rotateY(' + from + 'deg)';
+  void sheet.offsetWidth;
   const mid = (from + to) / 2;
-  sheet.animate([
+  const anim = sheet.animate([
     {transform:'rotateY(' + from + 'deg) rotateX(0deg) scale(1)', filter:'brightness(1)'},
-    {transform:'rotateY(' + (mid*0.55) + 'deg) rotateX(-4deg) scale(1.015)', filter:'brightness(1.06)', offset:.32},
-    {transform:'rotateY(' + mid + 'deg) rotateX(-7deg) scale(1.03)', filter:'brightness(.92)', offset:.55},
-    {transform:'rotateY(' + (mid*1.45) + 'deg) rotateX(-3deg) scale(1.012)', filter:'brightness(1.04)', offset:.8},
+    {transform:'rotateY(' + (from + (mid-from)*0.7) + 'deg) rotateX(-4deg) scale(1.012)', filter:'brightness(1.05)', offset:.32},
+    {transform:'rotateY(' + mid + 'deg) rotateX(-6deg) scale(1.025)', filter:'brightness(.94)', offset:.55},
+    {transform:'rotateY(' + (mid + (to-mid)*0.7) + 'deg) rotateX(-3deg) scale(1.01)', filter:'brightness(1.03)', offset:.8},
     {transform:'rotateY(' + to + 'deg) rotateX(0deg) scale(1)', filter:'brightness(1)'}
-  ], {duration:950, easing:'cubic-bezier(.3,.65,.3,1)', fill:'forwards'});
-  setTimeout(()=>{ cur = target; busy = false; render(); }, 960);
+  ], {duration:820, easing:'cubic-bezier(.3,.65,.3,1)', fill:'forwards'});
+  const done = ()=>{ cur = target; busy = false; render();
+    if(queued){ const q = queued; queued = 0; go(q); } };
+  if(anim.finished) anim.finished.then(done).catch(done);
+  else setTimeout(done, 840);
 }
 function jumpTo(i){ if(busy) return; cur = i; render(); window.scrollTo({top:0,behavior:'smooth'}); }
 document.getElementById('fsbtn').onclick = ()=>{
@@ -388,18 +410,22 @@ document.getElementById('fsbtn').onclick = ()=>{
 document.addEventListener('fullscreenchange', ()=>setTimeout(()=>{ paginate(); render(); }, 300));
 document.getElementById('next').onclick = ()=>go(1);
 document.getElementById('prev').onclick = ()=>go(-1);
-document.getElementById('zoneR').onclick = ()=>go(1);
-document.getElementById('zoneL').onclick = ()=>go(-1);
+document.getElementById('zoneR').onclick = ()=>{ if(Date.now() > suppressClick) go(1); };
+document.getElementById('zoneL').onclick = ()=>{ if(Date.now() > suppressClick) go(-1); };
 document.addEventListener('keydown', e=>{
   if(e.key==='ArrowRight') go(1);
   if(e.key==='ArrowLeft') go(-1);
 });
-let tx = null;
-book.addEventListener('touchstart', e=>{ tx = e.touches[0].clientX; }, {passive:true});
+let tx = null, ty = null;
+book.addEventListener('touchstart', e=>{ tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, {passive:true});
 book.addEventListener('touchend', e=>{
   if(tx===null) return;
-  const dx = e.changedTouches[0].clientX - tx; tx = null;
-  if(dx < -40) go(1); else if(dx > 40) go(-1);
+  const dx = e.changedTouches[0].clientX - tx;
+  const dy = e.changedTouches[0].clientY - ty; tx = null; ty = null;
+  if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4){
+    suppressClick = Date.now() + 450;
+    go(dx < 0 ? 1 : -1);
+  }
 }, {passive:true});
 let rz;
 window.addEventListener('resize', ()=>{ clearTimeout(rz); rz = setTimeout(()=>{ if(!busy){ paginate(); render(); } }, 250); });
