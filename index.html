@@ -138,6 +138,15 @@ header h1{color:#f5d9a8} header p{color:#cdbfa9}
 .plate{width:100%;height:100%;object-fit:cover;border-radius:8px;display:block}
 .controls{display:flex;gap:14px;align-items:center;justify-content:center;
   padding:14px 16px 34px;color:#e8dcc4;flex-wrap:wrap}
+:fullscreen header{display:none}
+:fullscreen body{overflow:hidden}
+:fullscreen .stage{width:min(1080px,98vw,calc((100dvh - 58px)*1.51));margin-top:6px}
+:fullscreen .book{max-height:calc(100dvh - 86px)}
+:fullscreen .controls{padding:8px 16px 10px}
+@media(max-width:760px){
+  :fullscreen .stage{width:min(98vw,calc((100dvh - 58px)*0.667))}
+  :fullscreen .book{max-height:calc(100dvh - 86px)}
+}
 .controls button{background:#a13f04;color:#fff;border:0;border-radius:999px;
   padding:.6rem 1.4rem;font-family:inherit;font-size:1rem;cursor:pointer}
 .controls button:disabled{opacity:.35;cursor:default}
