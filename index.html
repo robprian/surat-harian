@@ -163,6 +163,7 @@ header h1{color:#f5d9a8} header p{color:#cdbfa9}
 <button class="sidenav r" id="next" aria-label="Halaman berikutnya">›</button>
 </div></div>
 <div class="controls"><span id="pos"></span>
+<button id="fsbtn" style="background:#a13f04;color:#fff;border:0;border-radius:999px;padding:.5rem 1.2rem;font-family:inherit;cursor:pointer">Layar penuh</button>
 <span class="hint">Daftar isi setelah sampul</span></div>
 <div id="measure"></div>
 <script>
@@ -291,6 +292,11 @@ function go(dir){
   setTimeout(()=>{ cur = target; busy = false; render(); }, 960);
 }
 function jumpTo(i){ if(busy) return; cur = i; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+document.getElementById('fsbtn').onclick = ()=>{
+  if(document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+};
+document.addEventListener('fullscreenchange', ()=>setTimeout(()=>{ paginate(); render(); }, 300));
 document.getElementById('next').onclick = ()=>go(1);
 document.getElementById('prev').onclick = ()=>go(-1);
 document.getElementById('zoneR').onclick = ()=>go(1);

@@ -161,6 +161,11 @@ function go(dir){
   setTimeout(()=>{ cur = target; busy=false; render(); }, 880);
 }
 function jumpTo(i){ if(busy) return; cur = i; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+document.getElementById('fsbtn').onclick = ()=>{
+  if(document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+};
+document.addEventListener('fullscreenchange', ()=>setTimeout(()=>{ paginate(); render(); }, 300));
 document.getElementById('next').onclick = ()=>go(1);
 document.getElementById('prev').onclick = ()=>go(-1);
 document.getElementById('zoneR').onclick = ()=>go(1);
@@ -222,6 +227,13 @@ def main():
         d = datetime.date.fromtimestamp(os.path.getmtime(webp)).isoformat()
         if d not in illus or os.path.getmtime(webp) > os.path.getmtime(illus[d]):
             illus[d] = webp
+    quotecards = {}
+    for jpg in sorted(glob.glob(os.path.join(SRC, "20*.jpg"))):
+        date = os.path.basename(jpg)[:10]
+        if date not in quotecards:
+            name = f"{date}-quote.jpg"
+            shutil.copy(jpg, os.path.join(ed_dir, name))
+            quotecards[date] = name
     for date, webp in illus.items():
         name = f"{date}-ilustrasi.webp"
         shutil.copy(webp, os.path.join(ed_dir, name))
@@ -315,6 +327,7 @@ header h1{color:#f5d9a8} header p{color:#cdbfa9}
 <button class="sidenav r" id="next" aria-label="Halaman berikutnya">›</button>
 </div></div>
 <div class="controls"><span id="pos"></span>
+<button id="fsbtn" style="background:#a13f04;color:#fff;border:0;border-radius:999px;padding:.5rem 1.2rem;font-family:inherit;cursor:pointer">Layar penuh</button>
 <span class="hint">Daftar isi setelah sampul</span></div>
 <div id="measure"></div>
 <script>
@@ -443,6 +456,11 @@ function go(dir){
   setTimeout(()=>{ cur = target; busy = false; render(); }, 960);
 }
 function jumpTo(i){ if(busy) return; cur = i; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+document.getElementById('fsbtn').onclick = ()=>{
+  if(document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+};
+document.addEventListener('fullscreenchange', ()=>setTimeout(()=>{ paginate(); render(); }, 300));
 document.getElementById('next').onclick = ()=>go(1);
 document.getElementById('prev').onclick = ()=>go(-1);
 document.getElementById('zoneR').onclick = ()=>go(1);
@@ -489,9 +507,43 @@ background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
 border-radius:6px 16px 16px 6px;box-shadow:0 30px 50px rgba(0,0,0,.5),inset 18px 0 28px -18px rgba(90,60,20,.45)}}
 .nav{{display:flex;justify-content:space-between;gap:1rem;margin-top:2.4rem}}
 .nav a{{color:#a13f04;text-decoration:none}}
+.sharebox{{margin-top:2.6rem;text-align:center;border-top:1px dotted #c9b896;padding-top:1.6rem}}
+.sharebox h2{{text-align:center}}
+.quotecard{{width:min(420px,100%);border-radius:14px;box-shadow:0 16px 34px rgba(122,84,20,.28)}}
+.sharebtns{{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}}
+.sbtn{{background:#a13f04;color:#fff;border:0;border-radius:999px;padding:.6rem 1.4rem;
+font-family:inherit;font-size:1rem;cursor:pointer;text-decoration:none}}
 </style></head>
 <body><main class="sheetpage">{body}
+<div class="sharebox">
+<h2>Bagikan quote hari ini</h2>
+<img class="quotecard" src="{quotecards.get(date,'')}" alt="Kartu quote {html.escape(title)}">
+<div class="sharebtns">
+<a class="sbtn" href="{quotecards.get(date,'')}" download>Unduh gambar</a>
+<button class="sbtn" onclick="shareQuote()">Bagikan</button>
+<button class="sbtn" onclick="toggleFs()">Layar penuh</button>
+</div></div>
 <nav class="nav">{prev_link}<a href="../">Buku Surat Harian</a>{next_link}</nav>
+<script>
+async function shareQuote(){{
+  const url = location.origin + location.pathname.replace(/[^/]*$/, '{quotecards.get(date,'')}');
+  try {{
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], '{quotecards.get(date,'quote.jpg')}', {{type:'image/jpeg'}});
+    if (navigator.canShare && navigator.canShare({{files:[file]}})) {{
+      await navigator.share({{files:[file], title:'{html.escape(title)} — Surat Harian',
+        text:'Baca cerpennya di ' + location.href}});
+      return;
+    }}
+  }} catch(e) {{}}
+  if (navigator.share) navigator.share({{title:'{html.escape(title)} — Surat Harian', url:location.href}});
+  else location.href = url;
+}}
+function toggleFs(){{
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}}
+</script>
 </main></body></html>
 """
         with open(os.path.join(ed_dir, f"{date}.html"), "w", encoding="utf-8") as f:
