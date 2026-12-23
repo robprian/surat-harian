@@ -168,7 +168,7 @@ let PAGES = [], cur = 0, busy = false;
 
 function pageBox(){
   const r = book.getBoundingClientRect();
-  const pad = Math.min(46, Math.max(20, r.width * (mobile()?0.07:0.036)));
+  const pad = Math.min(46, Math.max(20, window.innerWidth * 0.036));
   return {w: (mobile()? r.width : r.width/2) - pad*2, h: r.height - pad*2};
 }
 function fits(html, box){
@@ -211,7 +211,11 @@ function paginate(){
         else curHtml += piece;
       }
     }
-    if(curHtml) pages.push(curHtml);
+    if(curHtml){
+      const plain = curHtml.replace(/<[^>]+>/g,'').trim();
+      if(pages.length && plain.length < 40) pages[pages.length-1] += curHtml;
+      else pages.push(curHtml);
+    }
     return pages;
   });
   const tocPer = mobile() ? 12 : 13;
