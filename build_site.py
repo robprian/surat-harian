@@ -23,9 +23,19 @@ body{background:radial-gradient(1200px 800px at 50% 30%,#3a2c22,#241a13 70%);
 header{padding:22px 16px 6px;text-align:center;color:#f1e7da}
 header h1{font-family:Caveat,cursive;font-size:clamp(2.4rem,6vw,3.4rem);margin:0;line-height:1;color:#f5d9a8}
 header p{margin:.3rem 0 0;font-style:italic;color:#cdbfa9}
-.stage{perspective:2200px;width:min(1060px,96vw);margin:14px auto 6px}
-.book{position:relative;width:100%;aspect-ratio:16/10.4;max-height:76vh;
-  transform-style:preserve-3d;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55))}
+.stage{perspective:2200px;width:min(1060px,96vw);margin:14px auto 6px;position:relative}
+.stage::before,.stage::after{content:"";position:absolute;top:6px;bottom:6px;width:14px;z-index:0}
+.stage::before{left:-12px;border-radius:6px 0 0 6px;transform:skewY(1.2deg);
+  background:repeating-linear-gradient(90deg,#e7d9bd 0 2px,#c9b896 2px 3px);box-shadow:-6px 10px 18px rgba(0,0,0,.45)}
+.stage::after{right:-12px;border-radius:0 6px 6px 0;transform:skewY(-1.2deg);
+  background:repeating-linear-gradient(90deg,#c9b896 0 1px,#e7d9bd 1px 3px);box-shadow:6px 10px 18px rgba(0,0,0,.45)}
+@media(max-width:760px){.stage::before,.stage::after{display:none}}
+.book{position:relative;width:100%;aspect-ratio:16/10.4;max-height:76vh;z-index:1;
+  transform:rotateX(3deg);transform-style:preserve-3d;filter:drop-shadow(0 34px 44px rgba(0,0,0,.6))}
+.book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:46px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(90,60,20,.28) 42%,rgba(60,38,10,.5) 50%,rgba(90,60,20,.28) 58%,transparent);
+  pointer-events:none;z-index:40}
+@media(max-width:760px){.book{transform:none}.book::after{display:none}}
 @media(max-width:760px){.book{aspect-ratio:3/4.4;max-height:74vh}}
 .sheet{position:absolute;top:0;left:50%;width:50%;height:100%;
   transform-origin:left center;transform-style:preserve-3d;
@@ -39,7 +49,11 @@ header p{margin:.3rem 0 0;font-style:italic;color:#cdbfa9}
   box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
 @media(max-width:760px){.face.front,.face.back{border-radius:12px}}
 .sheet.flipped{transform:rotateY(-180deg)}
-@media(max-width:760px){.sheet.flipped{transform:rotateY(-180deg)}}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}
+@media(max-width:760px){.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}}
 .under{position:absolute;top:0;height:100%;width:50%;padding:clamp(18px,3.4vw,44px);
   background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);overflow:hidden}
 .under.left{left:0;border-radius:14px 4px 4px 14px;box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
@@ -55,13 +69,13 @@ header p{margin:.3rem 0 0;font-style:italic;color:#cdbfa9}
 .title{font-family:Caveat,cursive;font-size:clamp(2rem,5.4vw,3.1rem);color:#a13f04;
   text-align:center;line-height:.95;margin:0 0 1.2rem;font-weight:500}
 .lead{font-size:1.22rem;font-weight:600}
-p{margin:0 0 1.15rem;font-size:1.06rem;line-height:1.55}
+p{margin:0 0 1rem;font-size:1rem;line-height:1.5}
 h2{font-family:"Tenor Sans",Georgia,serif;font-weight:400;font-size:1.5rem;margin:1.4rem 0 .6rem}
 mark{background:linear-gradient(104deg,transparent .5%,#ffe3c0 .5%,#ffe3c0 96%,transparent 96%);padding:.05em .15em;color:inherit}
 .pullquote{background:#fff;border:1px solid #e3d6c1;border-radius:14px;
   font-family:Caveat,cursive;font-size:1.45rem;line-height:1.25;margin:1.3rem 0;padding:.9rem 1.1rem}
 .byline{font-family:"Oooh Baby",Caveat,cursive;font-size:2.1rem;color:#a13f04;margin:1rem 0}
-.cover-img{width:100%;border-radius:10px;display:block}
+.cover-img{width:100%;max-height:34%;object-fit:cover;border-radius:10px;display:block;margin-top:.6rem}
 .pageno{position:absolute;bottom:14px;font-size:.85rem;color:#8a7a5f;font-style:italic}
 .pageno.r{right:22px}.pageno.l{left:22px}
 .toc{list-style:none;padding:0;margin:0}
@@ -82,7 +96,8 @@ mark{background:linear-gradient(104deg,transparent .5%,#ffe3c0 .5%,#ffe3c0 96%,t
 
 BOOK_JS = """
 const PAGES = __PAGES__;
-let cur = 0; // index of first visible page (left on desktop)
+let cur = Math.max(0, Math.min(PAGES.length-1,
+  (parseInt(new URLSearchParams(location.search).get('p'))||1)-1));
 const book = document.getElementById('book');
 const mobile = () => window.matchMedia('(max-width:760px)').matches;
 function sheetHTML(i){
@@ -172,13 +187,13 @@ def extract(path):
 
 def chunks(body):
     """Split article body into page-sized chunks of top-level blocks."""
-    blocks = re.findall(r'<(?:p|h2|div)[^>]*>.*?</(?:p|h2|div)>', body, re.S)
+    blocks = re.findall(r'<(?:p|h1|h2|div)[^>]*>.*?</(?:p|h1|h2|div)>', body, re.S)
     if not blocks:
         return [body]
     pages, cur, size = [], [], 0
     for b in blocks:
         text_len = len(re.sub(r"<[^>]+>", "", b))
-        limit = 1500 if not pages else 1900
+        limit = 950 if not pages else 1250
         if cur and size + text_len > limit:
             pages.append("\n".join(cur)); cur, size = [], 0
         cur.append(b); size += text_len
@@ -212,11 +227,12 @@ def main():
     for date, title, dateline, body in reversed(editions):
         start = None
         ep = []
-        for i, chunk in enumerate(chunks(body)):
-            extra = ""
-            if i == 0 and date in covers:
-                extra = f'<img class="cover-img" src="edisi/{covers[date]}" alt="">'
-            ep.append({"html": chunk + extra, "date": date})
+        if date in covers:
+            ep.append({"html": f'<p class="dateline">{html.escape(dateline)}</p>'
+                               f'<img class="cover-img" style="max-height:88%" src="edisi/{covers[date]}" alt="">',
+                       "date": date})
+        for chunk in chunks(body):
+            ep.append({"html": chunk, "date": date})
         edition_pages.append((date, title, dateline, ep))
 
     toc_per_page = 14
