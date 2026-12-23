@@ -136,6 +136,7 @@ function go(dir){
   if(target < 0 || target >= PAGES.length) return;
   busy = true;
   const sheet = document.getElementById('sheet');
+  sheet.style.transition = 'none';
   if(m){
     sheet.querySelector('.back').innerHTML = sheetHTML(target);
     requestAnimationFrame(()=>{ sheet.classList.add('flipped'); });
@@ -214,11 +215,17 @@ def main():
     if os.path.isdir(ed_dir):
         shutil.rmtree(ed_dir)
     os.makedirs(ed_dir)
+    import datetime
     covers = {}
-    for jpg in glob.glob(os.path.join(SRC, "20*.jpg")):
-        date = os.path.basename(jpg)[:10]
-        covers.setdefault(date, os.path.basename(jpg))
-        shutil.copy(jpg, os.path.join(ed_dir, os.path.basename(jpg)))
+    illus = {}
+    for webp in glob.glob(os.path.join(SRC, "*.webp")):
+        d = datetime.date.fromtimestamp(os.path.getmtime(webp)).isoformat()
+        if d not in illus or os.path.getmtime(webp) > os.path.getmtime(illus[d]):
+            illus[d] = webp
+    for date, webp in illus.items():
+        name = f"{date}-ilustrasi.webp"
+        shutil.copy(webp, os.path.join(ed_dir, name))
+        covers[date] = name
 
     # ---- index: a real book — cover, spine, page edges, flip; text paginated
     # in the browser by measurement so nothing is ever cut off.
@@ -288,6 +295,13 @@ header h1{color:#f5d9a8} header p{color:#cdbfa9}
 .controls button:disabled{opacity:.35;cursor:default}
 .controls .hint{font-style:italic;color:#b7a888;font-size:.92rem}
 .zone{position:absolute;top:0;height:100%;width:16%;z-index:60;cursor:pointer}
+.sidenav{position:absolute;top:50%;transform:translateY(-50%);z-index:70;
+  width:52px;height:52px;border-radius:50%;border:2px solid rgba(245,217,168,.65);
+  background:rgba(94,39,2,.82);color:#f5d9a8;font-size:2rem;line-height:1;cursor:pointer;
+  box-shadow:0 10px 24px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.sidenav.l{left:-26px}.sidenav.r{right:-26px}
+.sidenav:disabled{opacity:.25;cursor:default}
+@media(max-width:760px){.sidenav{width:44px;height:44px}.sidenav.l{left:-8px}.sidenav.r{right:-8px}}
 .zone.l{left:0}.zone.r{right:0}
 #measure{position:absolute;visibility:hidden;pointer-events:none;left:-9999px;top:0}
 </style></head>
@@ -297,12 +311,11 @@ header h1{color:#f5d9a8} header p{color:#cdbfa9}
 <div class="edges l"></div><div class="edges r"></div>
 <div class="book" id="book"></div>
 <div class="zone l" id="zoneL"></div><div class="zone r" id="zoneR"></div>
+<button class="sidenav l" id="prev" aria-label="Halaman sebelumnya">‹</button>
+<button class="sidenav r" id="next" aria-label="Halaman berikutnya">›</button>
 </div></div>
-<div class="controls">
-<button id="prev">← Sebelumnya</button><span id="pos"></span>
-<button id="next">Berikutnya →</button>
-<span class="hint">Daftar isi setelah sampul</span>
-</div>
+<div class="controls"><span id="pos"></span>
+<span class="hint">Daftar isi setelah sampul</span></div>
 <div id="measure"></div>
 <script>
 const EDITIONS = __DATA__;
@@ -409,23 +422,25 @@ function go(dir){
   if(target < 0 || target >= PAGES.length) return;
   busy = true;
   const sheet = document.getElementById('sheet');
+  sheet.style.transition = 'none';
   const front = sheet.querySelector('.front'), back = sheet.querySelector('.back');
+  let from = 0, to = -180;
   if(m){
     back.innerHTML = sheetHTML(target);
-    requestAnimationFrame(()=>sheet.classList.add('flipped'));
   } else {
     sheet.style.visibility = 'visible';
-    if(dir > 0){
-      front.innerHTML = sheetHTML(cur+1); back.innerHTML = sheetHTML(target);
-      sheet.classList.remove('flipped');
-      requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('flipped')));
-    } else {
-      front.innerHTML = sheetHTML(cur-1); back.innerHTML = sheetHTML(cur);
-      sheet.classList.add('flipped');
-      requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.remove('flipped')));
-    }
+    if(dir > 0){ front.innerHTML = sheetHTML(cur+1); back.innerHTML = sheetHTML(target); }
+    else { front.innerHTML = sheetHTML(cur-1); back.innerHTML = sheetHTML(cur); from = -180; to = 0; }
   }
-  setTimeout(()=>{ cur = target; busy = false; render(); }, 920);
+  const mid = (from + to) / 2;
+  sheet.animate([
+    {transform:'rotateY(' + from + 'deg) rotateX(0deg) scale(1)', filter:'brightness(1)'},
+    {transform:'rotateY(' + (mid*0.55) + 'deg) rotateX(-4deg) scale(1.015)', filter:'brightness(1.06)', offset:.32},
+    {transform:'rotateY(' + mid + 'deg) rotateX(-7deg) scale(1.03)', filter:'brightness(.92)', offset:.55},
+    {transform:'rotateY(' + (mid*1.45) + 'deg) rotateX(-3deg) scale(1.012)', filter:'brightness(1.04)', offset:.8},
+    {transform:'rotateY(' + to + 'deg) rotateX(0deg) scale(1)', filter:'brightness(1)'}
+  ], {duration:950, easing:'cubic-bezier(.3,.65,.3,1)', fill:'forwards'});
+  setTimeout(()=>{ cur = target; busy = false; render(); }, 960);
 }
 function jumpTo(i){ if(busy) return; cur = i; render(); window.scrollTo({top:0,behavior:'smooth'}); }
 document.getElementById('next').onclick = ()=>go(1);
@@ -456,7 +471,10 @@ if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>{ pagin
 
     # ---- single-sheet edition pages (direct links / sharing)
     for i, (date, title, dateline, body) in enumerate(editions):
-        cover = (f'<img class="cover-img" src="{covers[date]}" alt="">' if date in covers else "")
+        cover = ""
+        if date in covers:
+            img = f'<img class="cover-img" src="{covers[date]}" alt="">'
+            body = re.sub(r'(</h1>)', r'\1' + img, body, count=1)
         prev_link = (f'<a href="{editions[i-1][0]}.html">← {html.escape(editions[i-1][1])}</a>'
                      if i > 0 else "<span></span>")
         next_link = (f'<a href="{editions[i+1][0]}.html">{html.escape(editions[i+1][1])} →</a>'
@@ -472,7 +490,7 @@ border-radius:6px 16px 16px 6px;box-shadow:0 30px 50px rgba(0,0,0,.5),inset 18px
 .nav{{display:flex;justify-content:space-between;gap:1rem;margin-top:2.4rem}}
 .nav a{{color:#a13f04;text-decoration:none}}
 </style></head>
-<body><main class="sheetpage">{body}{cover}
+<body><main class="sheetpage">{body}
 <nav class="nav">{prev_link}<a href="../">Buku Surat Harian</a>{next_link}</nav>
 </main></body></html>
 """
