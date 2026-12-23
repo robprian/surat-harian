@@ -138,7 +138,7 @@ header h1{color:#f5d9a8} header p{color:#cdbfa9}
 .coverpage .cs{font-style:italic;color:#f3ddba;margin-top:.7rem}
 .coverpage .cr{font-family:"Oooh Baby",Caveat,cursive;font-size:2.4rem;color:#f5d9a8;margin-top:2.4rem}
 .platewrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.plate{width:100%;height:auto;max-height:78%;object-fit:contain;border-radius:10px;display:block;
+.plate{width:100%;height:auto;max-height:52%;object-fit:contain;border-radius:10px;display:block;margin-top:1.4rem;
   box-shadow:0 18px 36px rgba(122,84,20,.3)}
 .platecap{font-family:Caveat,cursive;font-size:1.9rem;color:#8a3403;margin:1.1rem 0 0;text-align:center}
 .controls{display:flex;gap:14px;align-items:center;justify-content:center;
@@ -273,9 +273,8 @@ function paginate(){
     const pages = [];
     pages.push('<div class="chapter"><p class="chnum">Cerita ke-' + (EDITIONS.length - idx) + '</p>' +
       '<p class="chorn">❦</p><p class="chtitle">' + ed.title + '</p>' +
+      (ed.cover ? '<img class="plate" src="edisi/' + ed.cover + '" alt="">' : '') +
       '<p class="chsub">Surat Harian</p></div>');
-    if(ed.cover) pages.push('<div class="platewrap"><img class="plate" src="edisi/' + ed.cover + '" alt="">' +
-      '<p class="platecap">' + ed.title + '</p></div>');
     let curHtml = '';
     const blocks = [];
     for(let i=0;i<ed.blocks.length;i++){
