@@ -214,75 +214,50 @@ def main():
         covers.setdefault(date, os.path.basename(jpg))
         shutil.copy(jpg, os.path.join(ed_dir, os.path.basename(jpg)))
 
-    # ---- book pages: cover, TOC (newest first), then editions newest -> oldest
-    pages = []
-    pages.append({"html": '<div class="cover" style="position:absolute;inset:0">'
-                          '<p class="ct">Surat Harian</p>'
-                          '<p class="cs">Satu cerita pendek dan satu quote,<br>setiap pagi.</p>'
-                          '<p class="cr">rgw</p></div>'})
-    toc_items = []
-    page_of = {}
-    # reserve TOC pages after we know edition start pages; two-pass below
-    edition_pages = []
+    # ---- index: one story per screen, endless scroll downward (newest first)
+    sections = []
     for date, title, dateline, body in reversed(editions):
-        start = None
-        ep = []
-        if date in covers:
-            ep.append({"html": f'<p class="dateline">{html.escape(dateline)}</p>'
-                               f'<img class="cover-img" style="max-height:88%" src="edisi/{covers[date]}" alt="">',
-                       "date": date})
-        for chunk in chunks(body):
-            ep.append({"html": chunk, "date": date})
-        edition_pages.append((date, title, dateline, ep))
-
-    toc_per_page = 14
-    toc_count = max(1, (len(edition_pages) + toc_per_page - 1) // toc_per_page)
-    cursor = 1 + toc_count
-    for date, title, dateline, ep in edition_pages:
-        page_of[date] = cursor
-        cursor += len(ep)
-    for t in range(toc_count):
-        items = []
-        for date, title, dateline, ep in edition_pages[t*toc_per_page:(t+1)*toc_per_page]:
-            items.append(f'<li><a href="#" onclick="jumpTo({page_of[date]});return false">'
-                         f'<span>{html.escape(title)}</span>'
-                         f'<span class="d">{html.escape(dateline)}</span></a></li>')
-        head = '<h2 style="text-align:center">Daftar Isi</h2>' if t == 0 else '<h2 style="text-align:center">Daftar Isi (lanjutan)</h2>'
-        pages.append({"html": head + '<ul class="toc">' + "\n".join(items) + "</ul>"})
-    for date, title, dateline, ep in edition_pages:
-        pages.extend(ep)
-    pages.append({"html": '<div style="display:flex;flex-direction:column;align-items:center;'
-                          'justify-content:center;height:100%;text-align:center">'
-                          '<p class="title">Sampai besok pagi.</p>'
-                          '<p style="font-style:italic;color:#6f6555">Edisi baru terbit setiap hari '
-                          'sekitar pukul 08.23 WIB.</p><p class="byline">rgw</p></div>'})
-    for i, p in enumerate(pages):
-        side = "l" if i % 2 == 0 else "r"
-        p["html"] += f'<span class="pageno {side}">{i+1}</span>'
-
+        cover = (f'<img class="cover-img" loading="lazy" src="edisi/{covers[date]}" alt="">'
+                 if date in covers else "")
+        sections.append(f'<article class="sheetpage" id="{date}">{body}{cover}</article>')
+    toc = "\n".join(
+        f'<li><a href="#{date}">{html.escape(title)}</a> '
+        f'<span class="d">{html.escape(dateline)}</span></li>'
+        for date, title, dateline, body in reversed(editions))
     index = f"""<!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surat Harian — cerita pendek setiap pagi</title>
 <meta name="description" content="Cerita pendek dan quote harian, satu edisi baru setiap pagi. Ditulis dan ditandatangani rgw.">
-<style>{BOOK_CSS}</style></head>
+<style>{BOOK_CSS}
+body{{display:block}}
+.wrap{{width:min(720px,94vw);margin:0 auto;padding:10px 0 80px}}
+.masthead{{text-align:center;padding:34px 16px 8px}}
+.masthead h1{{font-family:Caveat,cursive;font-size:clamp(3rem,9vw,4.6rem);margin:0;color:#f5d9a8;line-height:1}}
+.masthead p{{color:#cdbfa9;font-style:italic;margin:.4rem 0 0}}
+.sheetpage{{margin:26px auto;padding:clamp(26px,6vw,56px);
+background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+border-radius:8px;box-shadow:0 24px 44px rgba(0,0,0,.5)}}
+.sheetpage .cover-img{{max-height:none;margin-top:1.4rem}}
+details.tocbox{{margin:18px auto;background:rgba(247,239,221,.08);border:1px solid rgba(245,217,168,.35);
+border-radius:12px;padding:14px 20px;color:#f1e7da}}
+details.tocbox summary{{cursor:pointer;font-size:1.05rem}}
+details.tocbox .toc a{{color:#f1e7da}}
+details.tocbox .toc .d{{color:#b7a888}}
+details.tocbox .toc li{{border-bottom:1px dotted rgba(245,217,168,.3)}}
+.endnote{{text-align:center;color:#cdbfa9;font-style:italic;padding:10px 16px 40px}}
+</style></head>
 <body>
-<header><h1>Surat Harian</h1><p>Buka seperti buku — klik tepi halaman, geser, atau pakai tombol panah.</p></header>
-<div class="stage"><div class="book" id="book"></div>
-<div class="zone l" id="zoneL" style="position:absolute"></div></div>
-<div class="controls">
-<button id="prev">← Sebelumnya</button>
-<span id="pos"></span>
-<button id="next">Berikutnya →</button>
-<span class="hint">Daftar isi ada di halaman 2</span>
+<div class="wrap">
+<div class="masthead"><h1>Surat Harian</h1>
+<p>Satu cerita pendek dan satu quote, setiap pagi. Scroll ke bawah untuk edisi sebelumnya.</p></div>
+<details class="tocbox"><summary>Daftar isi — {len(editions)} edisi</summary>
+<ul class="toc">{toc}</ul></details>
+{''.join(sections)}
+<p class="endnote">Sampai di edisi pertama. Edisi baru terbit setiap hari sekitar pukul 08.23 WIB. — rgw</p>
 </div>
-<script>{BOOK_JS.replace("__PAGES__", json.dumps(pages))}</script>
 </body></html>
 """
-    # zones need positioning relative to stage; fix by wrapping in JS-free way:
-    index = index.replace('<div class="stage"><div class="book" id="book"></div>\n<div class="zone l" id="zoneL" style="position:absolute"></div></div>',
-                          '<div class="stage" style="position:relative"><div class="book" id="book"></div>'
-                          '<div class="zone l" id="zoneL"></div><div class="zone r" id="zoneR"></div></div>')
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(index)
 
@@ -310,7 +285,7 @@ border-radius:6px 16px 16px 6px;box-shadow:0 30px 50px rgba(0,0,0,.5),inset 18px
 """
         with open(os.path.join(ed_dir, f"{date}.html"), "w", encoding="utf-8") as f:
             f.write(sheet)
-    print(f"{len(editions)} editions, {len(pages)} book pages -> {OUT}")
+    print(f"{len(editions)} editions -> {OUT}")
 
 if __name__ == "__main__":
     main()
