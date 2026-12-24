@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bengkel yang Buka Sampai Hujan Reda — Surat Harian</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Caveat:wght@400;500;600;700&family=Oooh+Baby&family=Tenor+Sans&display=swap");
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ece0cb;background-image:radial-gradient(1000px 600px at 50% -10%,#f7efdd,#ece0cb 60%);
+  color:#23221f;font-family:Alegreya,Georgia,serif;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+header{padding:22px 16px 6px;text-align:center;color:#5e2702}
+header h1{font-family:Caveat,cursive;font-size:clamp(2.4rem,6vw,3.4rem);margin:0;line-height:1;color:#8a3403}
+header p{margin:.3rem 0 0;font-style:italic;color:#8a7350}
+.stage{perspective:2200px;width:min(1060px,96vw);margin:14px auto 6px;position:relative}
+.stage::before,.stage::after{content:"";position:absolute;top:6px;bottom:6px;width:14px;z-index:0}
+.stage::before{left:-12px;border-radius:6px 0 0 6px;transform:skewY(1.2deg);
+  background:repeating-linear-gradient(90deg,#e7d9bd 0 2px,#c9b896 2px 3px);box-shadow:-6px 10px 18px rgba(0,0,0,.45)}
+.stage::after{right:-12px;border-radius:0 6px 6px 0;transform:skewY(-1.2deg);
+  background:repeating-linear-gradient(90deg,#c9b896 0 1px,#e7d9bd 1px 3px);box-shadow:6px 10px 18px rgba(0,0,0,.45)}
+@media(max-width:760px){.stage::before,.stage::after{display:none}}
+.book{position:relative;width:100%;aspect-ratio:16/10.4;max-height:76vh;z-index:1;
+  transform:rotateX(3deg);transform-style:preserve-3d;filter:drop-shadow(0 34px 44px rgba(0,0,0,.6))}
+.book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:46px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(90,60,20,.28) 42%,rgba(60,38,10,.5) 50%,rgba(90,60,20,.28) 58%,transparent);
+  pointer-events:none;z-index:40}
+@media(max-width:760px){.book{transform:none}.book::after{display:none}}
+@media(max-width:760px){.book{aspect-ratio:3/4.4;max-height:74vh}}
+.sheet{position:absolute;top:0;left:50%;width:50%;height:100%;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.25,.7,.3,1)}
+@media(max-width:760px){.sheet{left:0;width:100%;transform-origin:left center}}
+.face{position:absolute;inset:0;overflow:hidden;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.face.back{transform:rotateY(180deg);border-radius:14px 4px 4px 14px;
+  box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.face.front,.face.back{border-radius:12px}}
+.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}
+@media(max-width:760px){.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}}
+.under{position:absolute;top:0;height:100%;width:50%;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);overflow:hidden}
+.under.left{left:0;border-radius:14px 4px 4px 14px;box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+.under.right{right:0;border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.under{display:none}.under.mob{display:block;width:100%;left:0;border-radius:12px}}
+.cover{background:linear-gradient(140deg,#7a3303,#a13f04 55%,#5e2702);color:#fbeed3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border:6px double rgba(245,217,168,.65);border-radius:6px 16px 16px 6px}
+.cover .ct{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;margin:0;color:#f5d9a8}
+.cover .cs{font-style:italic;margin-top:.6rem;color:#f3ddba}
+.cover .cr{font-family:"Oooh Baby",Caveat,cursive;font-size:2.2rem;margin-top:2.2rem;color:#f5d9a8}
+.dateline{text-align:center;font-style:normal;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin:0 0 .9rem;color:#9a7b4f;font-family:'Tenor Sans',Georgia,serif}
+.title{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,3.9rem);color:#8a3403;
+  text-align:center;line-height:.95;margin:0 0 1.6rem;font-weight:600}
+.title::after{content:"❦";display:block;font-size:1.1rem;color:#c9a35f;margin-top:.7rem}
+.lead{font-size:1.18rem;font-weight:500;line-height:1.65}
+.lead::first-letter{font-family:Caveat,cursive;font-size:3.4em;float:left;line-height:.78;
+  padding:.06em .12em 0 0;color:#a13f04;font-weight:700}
+p{margin:0 0 1.15rem;font-size:1.08rem;line-height:1.72;text-align:justify;hyphens:auto}
+h2{font-family:"Tenor Sans",Georgia,serif;font-weight:400;font-size:1.35rem;letter-spacing:.06em;
+  text-transform:uppercase;color:#8a3403;margin:2rem 0 .7rem;text-align:left}
+mark{background:linear-gradient(104deg,transparent .5%,#ffe3c0 .5%,#ffe3c0 96%,transparent 96%);padding:.05em .15em;color:inherit}
+.pullquote{background:linear-gradient(160deg,#fffdf6,#fdf3df);border:1px solid #e8d9ba;
+  border-left:4px solid #c9a35f;border-radius:6px 16px 16px 6px;
+  font-family:Caveat,cursive;font-size:1.7rem;line-height:1.3;margin:1.8rem 0;padding:1.1rem 1.4rem;
+  color:#5e2702;box-shadow:0 10px 24px rgba(122,84,20,.12)}
+.byline{font-family:"Oooh Baby",Caveat,cursive;font-size:3.2rem;color:#8a3403;margin:1.6rem 0 0;text-align:right;line-height:1}
+.byline::before{content:"";display:block;width:120px;height:2px;margin:0 0 .5rem auto;
+  background:linear-gradient(90deg,transparent,#c9a35f)}
+.cover-img{width:100%;max-height:34%;object-fit:cover;border-radius:10px;display:block;margin-top:.6rem}
+.pageno{position:absolute;bottom:14px;font-size:.85rem;color:#8a7a5f;font-style:italic}
+.pageno.r{right:22px}.pageno.l{left:22px}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px dotted #c9b896}
+.toc a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .1rem;
+  color:#23221f;text-decoration:none;font-size:1rem}
+.toc a:hover{color:#a13f04}
+.toc .d{color:#6f6555;font-size:.88rem;white-space:nowrap}
+.controls{display:flex;gap:14px;align-items:center;justify-content:center;
+  padding:12px 16px 30px;color:#e8dcc4;flex-wrap:wrap}
+.controls button{background:#a13f04;color:#fff;border:0;border-radius:999px;
+  padding:.6rem 1.4rem;font-family:inherit;font-size:1rem;cursor:pointer}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls .hint{font-style:italic;color:#b7a888;font-size:.92rem}
+.zone{position:absolute;top:0;height:100%;width:18%;z-index:60;cursor:pointer}
+.zone.l{left:0}.zone.r{right:0}
+
+.sheetpage{width:min(680px,94vw);margin:26px auto 60px;padding:clamp(24px,5vw,52px);
+background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+border-radius:6px 16px 16px 6px;box-shadow:0 30px 50px rgba(0,0,0,.5),inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.4rem}
+.nav a{color:#a13f04;text-decoration:none}
+.sharebox{margin-top:2.6rem;text-align:center;border-top:1px dotted #c9b896;padding-top:1.6rem}
+.sharebox h2{text-align:center}
+.quotecard{width:min(420px,100%);border-radius:14px;box-shadow:0 16px 34px rgba(122,84,20,.28)}
+.sharebtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.sbtn{background:#a13f04;color:#fff;border:0;border-radius:999px;padding:.6rem 1.4rem;
+font-family:inherit;font-size:1rem;cursor:pointer;text-decoration:none}
+</style></head>
+<body><main class="sheetpage">
+<h1 class="title">Bengkel yang Buka Sampai Hujan Reda</h1><img class="cover-img" src="2026-12-24-ilustrasi.webp" alt="">
+<p class="lead">Hujan turun sejak magrib, mengetuk atap seng bengkel seperti ribuan jari kecil yang tidak sabar. Yoga menurunkan pintu besi sampai setengah, lalu berdiri memandangi jalan kabupaten yang basah dan sepi. Malam itu, untuk pertama kalinya dalam dua puluh tahun, bengkel keluarganya terasa seperti tempat yang akan segera ditinggalkan.</p>
+<p>Bengkel itu warisan ayahnya, Pak Sastro, yang dulu dikenal di tiga desa sebagai orang yang bisa menghidupkan motor apa pun, bahkan motor yang sudah dinyatakan mati oleh bengkel lain. Di dindingnya masih tergantung kunci ring yang disusun menurut ukuran, kalender lama yang tidak pernah diganti, dan foto ayahnya tersenyum di samping motor pertama yang ia perbaiki dengan tangan sendiri. Sejak ayahnya meninggal empat tahun lalu, Yoga dan adiknya, Panji, menjalankannya berdua. Yoga mengurus bon, stok, dan pelanggan. Panji yang tangannya paling sabar menghadapi mesin.</p>
+<p>Masalahnya, bengkel kecil tidak lagi cukup memberi makan dua keluarga. Bengkel resmi di kota memberi garansi dan ruang tunggu ber-AC. Toko suku cadang di seberang jalan menawarkan harga lebih murah. Sementara itu, bon di laci kasir makin tebal: ban yang belum dibayar, aki yang diambil dulu, oli yang katanya dibayar minggu depan. Yoga sudah lelah menagih sambil tersenyum. Ia lelah pulang membawa uang yang tidak cukup, lalu pura-pura tenang di depan istrinya.</p>
+<p>Sore tadi, sebuah toko bangunan menawar tempat itu dengan harga yang membuat Yoga tidak bisa tidur semalam. Ia menyampaikan kabar itu kepada Panji sambil mengelap tangan dengan kain majun, seolah-olah yang ia bicarakan hanya soal mengganti bohlam.</p>
+<p>“Kita jual saja, Ji. Utang lunas, sisanya dibagi. Kamu bisa buka bengkel sendiri yang lebih kecil, atau kerja di kota.”</p>
+<p>Panji berhenti memutar baut. “Bengkel sendiri? Ini bengkel Bapak, Mas. Kamu mau jual nama Bapak juga sekalian?”</p>
+<p>“Bapak sudah tidak ada. Yang ada tagihan.”</p>
+<p>“Yang ada juga orang-orang yang percaya sama kita.” Panji meletakkan kunci pasnya terlalu keras di lantai semen. Bunyinya menggema sampai ke tumpukan ban bekas. “Kamu yang tiap hari di kasir, jadi kamu merasa paling tahu. Aku yang tiap hari di bawah motor, Mas. Aku juga tahu kita susah. Tapi jangan putuskan sendiri.”</p>
+<p>Setelah itu Panji pulang menembus gerimis tanpa pamit. Yoga tinggal sendiri, menghitung bon untuk ketiga kalinya, dan angka-angkanya tetap tidak mau berubah menjadi kabar baik. Ia membuat teh, tapi teh itu keburu dingin. Ia menatap foto ayahnya dan, entah kenapa, merasa sedang dimarahi oleh orang yang sudah tidak bisa bicara.</p>
+<p>Menjelang pukul sembilan, ada suara motor didorong dari arah tikungan, disusul ketukan panik pada pintu besi yang setengah tertutup. “Mas Yoga! Tolong, Mas, motor saya mati di tanjakan!” Bu Rukmini, bidan desa, berdiri basah kuyup dengan jas hujan robek di lengan dan tas medis dipeluk di dada. “Ada ibu di Dusun Krajan mau melahirkan, pembukaannya sudah besar. Mobil puskesmas tidak bisa lewat, jembatan kecilnya tergenang. Cuma motor yang bisa.”</p>
+<p>Yoga langsung mengangkat pintu besi. Ia menarik motor itu masuk, memeriksa busi, selang bensin, dan karburator yang kemasukan air. Tangannya bergerak cepat, tapi motor itu berat, licin, dan ia butuh seseorang memegangi senter sekaligus menahan bodi motor agar tidak roboh. Dua kali ia mencoba menyalakan mesin. Dua kali pula hanya bunyi batuk pendek yang keluar, lalu senyap.</p>
+<p>“Berapa lama, Mas?” tanya Bu Rukmini. Suaranya berusaha tenang, tapi tangannya terus meremas tali tas. “Sebentar, Bu. Sebentar lagi.” Yoga mendengar suaranya sendiri dan tahu itu belum tentu benar.</p>
+<p>Ia menatap ponselnya. Nama Panji ada di urutan paling atas, tapi percakapan terakhir mereka hanya berisi daftar harga oli. Yoga menelan gengsinya seperti menelan obat pahit. “Ji,” katanya begitu telepon tersambung, “motor Bu Rukmini mati. Aku butuh tanganmu. Sekarang.” Di seberang sana hening sebentar. Lalu Panji menjawab, “Jangan sentuh karbunya dulu. Aku jalan.”</p>
+<p>Lima menit kemudian Panji datang dengan kaus basah menempel di badan, tanpa jas hujan, tanpa kalimat pembuka. Ia langsung berjongkok di sisi lain motor. “Senternya ke sini, Mas. Tahan motornya.” Yoga menahan. Panji membuka, meniup, membersihkan, mengganti busi dengan yang kering dari laci. Gerakan mereka saling mengisi seperti dulu, waktu ayah mereka masih duduk di bangku kecil sambil berkata, “Mesin itu tidak pernah bohong. Yang sering bohong itu orang yang tidak mau dengar bunyinya.”</p>
+<p>“Coba lagi,” kata Panji. Yoga menekan starter. Mesin batuk sekali, dua kali, lalu hidup dengan suara kasar yang bagi mereka malam itu terdengar lebih indah dari musik apa pun. Bu Rukmini menghela napas sampai bahunya turun. Ia memakai helm, mengikat tas medisnya erat-erat, dan sebelum berangkat sempat menepuk lengan Yoga. “Bapak kalian dulu pernah mendorong motor saya sampai puskesmas tengah malam. Katanya, bengkel yang baik itu yang pintunya tidak cepat-cepat ditutup.”</p>
+<p>Motor itu melaju menembus hujan, lampu belakangnya memantul di jalan basah, makin kecil, lalu hilang di tikungan. Dua bersaudara itu berdiri lama di bawah atap seng, mendengarkan hujan yang mulai melembut. Panji mengambil dua gelas teh, menyeduh yang baru, dan menyerahkan satu kepada kakaknya tanpa berkata apa-apa.</p>
+<p>“Aku takut, Ji,” kata Yoga akhirnya. “Bukan soal jual atau tidak. Aku takut suatu hari kita tidak bisa bayar apa-apa, terus kita saling menyalahkan. Makanya aku mau selesai sebelum itu terjadi.”</p>
+<p>Panji menatap kunci ring di dinding. “Aku juga takut, Mas. Takut kalau bengkel ini tutup, aku tidak tahu lagi jadi siapa. Di sini aku berguna. Di tempat lain, aku cuma orang yang tangannya bau oli.” Ia tertawa kecil, getir. “Tapi aku tidak mau mempertahankan bengkel ini dengan cara membuatmu sendirian menanggung takutnya.”</p>
+<p>Malam itu mereka tidak menyelesaikan semua masalah. Utang tidak hilang karena satu motor berhasil hidup. Tapi mereka membuat kesepakatan yang selama ini tidak pernah mereka ucapkan: bengkel tidak dijual. Yoga akan berhenti memberi bon tanpa catatan dan mulai menagih dengan jujur, tanpa malu. Panji akan mengambil servis panggilan malam untuk keadaan darurat, dan hasilnya masuk kas bersama. Setiap Jumat, setelah bengkel tutup, mereka duduk berdua membuka buku kas, bukan untuk bertengkar, tapi untuk melihat angka yang sama dari sisi meja yang sama.</p>
+<p>Yoga menulis kesepakatan itu di belakang kalender lama ayahnya, dengan pulpen yang tintanya hampir habis. Panji membaca, lalu menambahkan satu baris di bawahnya: <mark>pintu tidak cepat-cepat ditutup.</mark> Di luar, hujan akhirnya reda. Jalan masih basah, lampu bengkel memantul di genangan seperti bintang yang jatuh terlalu rendah, dan untuk pertama kalinya setelah sekian lama, Yoga mengangkat pintu besi itu bukan karena menunggu pelanggan, melainkan karena ia memang ingin tetap buka.</p>
+<h2>Untuk hari ini</h2>
+<p>Hubungi satu orang yang pernah dekat, lalu mulai bukan dengan penjelasan panjang, melainkan dengan satu hal kecil yang bisa kalian kerjakan atau bicarakan bersama hari ini.</p>
+<div class="pullquote">“Memperbaiki sesuatu bersama kadang adalah cara paling jujur untuk mulai bicara lagi.”</div>
+
+<p class="byline">rgw</p>
+<div class="sharebox">
+<h2>Bagikan quote hari ini</h2>
+<img class="quotecard" src="2026-12-24-quote.jpg" alt="Kartu quote Bengkel yang Buka Sampai Hujan Reda">
+<div class="sharebtns">
+<a class="sbtn" href="2026-12-24-quote.jpg" download>Unduh gambar</a>
+<button class="sbtn" onclick="shareQuote()">Bagikan</button>
+<button class="sbtn" onclick="toggleFs()">Layar penuh</button>
+</div></div>
+<nav class="nav"><a href="2026-12-23.html">← Jembatan Bambu di Pagi Hari</a><a href="../">Buku Surat Harian</a><span></span></nav>
+<script>
+async function shareQuote(){
+  const url = location.origin + location.pathname.replace(/[^/]*$/, '2026-12-24-quote.jpg');
+  try {
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], '2026-12-24-quote.jpg', {type:'image/jpeg'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({files:[file], title:'Bengkel yang Buka Sampai Hujan Reda — Surat Harian',
+        text:'Baca cerpennya di ' + location.href});
+      return;
+    }
+  } catch(e) {}
+  if (navigator.share) navigator.share({title:'Bengkel yang Buka Sampai Hujan Reda — Surat Harian', url:location.href});
+  else location.href = url;
+}
+function toggleFs(){
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}
+</script>
+</main></body></html>
