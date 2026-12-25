@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koper Biru di Peron Dua — Surat Harian</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Caveat:wght@400;500;600;700&family=Oooh+Baby&family=Tenor+Sans&display=swap");
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ece0cb;background-image:radial-gradient(1000px 600px at 50% -10%,#f7efdd,#ece0cb 60%);
+  color:#23221f;font-family:Alegreya,Georgia,serif;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+header{padding:22px 16px 6px;text-align:center;color:#5e2702}
+header h1{font-family:Caveat,cursive;font-size:clamp(2.4rem,6vw,3.4rem);margin:0;line-height:1;color:#8a3403}
+header p{margin:.3rem 0 0;font-style:italic;color:#8a7350}
+.stage{perspective:2200px;width:min(1060px,96vw);margin:14px auto 6px;position:relative}
+.stage::before,.stage::after{content:"";position:absolute;top:6px;bottom:6px;width:14px;z-index:0}
+.stage::before{left:-12px;border-radius:6px 0 0 6px;transform:skewY(1.2deg);
+  background:repeating-linear-gradient(90deg,#e7d9bd 0 2px,#c9b896 2px 3px);box-shadow:-6px 10px 18px rgba(0,0,0,.45)}
+.stage::after{right:-12px;border-radius:0 6px 6px 0;transform:skewY(-1.2deg);
+  background:repeating-linear-gradient(90deg,#c9b896 0 1px,#e7d9bd 1px 3px);box-shadow:6px 10px 18px rgba(0,0,0,.45)}
+@media(max-width:760px){.stage::before,.stage::after{display:none}}
+.book{position:relative;width:100%;aspect-ratio:16/10.4;max-height:76vh;z-index:1;
+  transform:rotateX(3deg);transform-style:preserve-3d;filter:drop-shadow(0 34px 44px rgba(0,0,0,.6))}
+.book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:46px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(90,60,20,.28) 42%,rgba(60,38,10,.5) 50%,rgba(90,60,20,.28) 58%,transparent);
+  pointer-events:none;z-index:40}
+@media(max-width:760px){.book{transform:none}.book::after{display:none}}
+@media(max-width:760px){.book{aspect-ratio:3/4.4;max-height:74vh}}
+.sheet{position:absolute;top:0;left:50%;width:50%;height:100%;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.25,.7,.3,1)}
+@media(max-width:760px){.sheet{left:0;width:100%;transform-origin:left center}}
+.face{position:absolute;inset:0;overflow:hidden;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.face.back{transform:rotateY(180deg);border-radius:14px 4px 4px 14px;
+  box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.face.front,.face.back{border-radius:12px}}
+.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}
+@media(max-width:760px){.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}}
+.under{position:absolute;top:0;height:100%;width:50%;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);overflow:hidden}
+.under.left{left:0;border-radius:14px 4px 4px 14px;box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+.under.right{right:0;border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.under{display:none}.under.mob{display:block;width:100%;left:0;border-radius:12px}}
+.cover{background:linear-gradient(140deg,#7a3303,#a13f04 55%,#5e2702);color:#fbeed3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border:6px double rgba(245,217,168,.65);border-radius:6px 16px 16px 6px}
+.cover .ct{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;margin:0;color:#f5d9a8}
+.cover .cs{font-style:italic;margin-top:.6rem;color:#f3ddba}
+.cover .cr{font-family:"Oooh Baby",Caveat,cursive;font-size:2.2rem;margin-top:2.2rem;color:#f5d9a8}
+.dateline{text-align:center;font-style:normal;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin:0 0 .9rem;color:#9a7b4f;font-family:'Tenor Sans',Georgia,serif}
+.title{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,3.9rem);color:#8a3403;
+  text-align:center;line-height:.95;margin:0 0 1.6rem;font-weight:600}
+.title::after{content:"❦";display:block;font-size:1.1rem;color:#c9a35f;margin-top:.7rem}
+.lead{font-size:1.18rem;font-weight:500;line-height:1.65}
+.lead::first-letter{font-family:Caveat,cursive;font-size:3.4em;float:left;line-height:.78;
+  padding:.06em .12em 0 0;color:#a13f04;font-weight:700}
+p{margin:0 0 1.15rem;font-size:1.08rem;line-height:1.72;text-align:justify;hyphens:auto}
+h2{font-family:"Tenor Sans",Georgia,serif;font-weight:400;font-size:1.35rem;letter-spacing:.06em;
+  text-transform:uppercase;color:#8a3403;margin:2rem 0 .7rem;text-align:left}
+mark{background:linear-gradient(104deg,transparent .5%,#ffe3c0 .5%,#ffe3c0 96%,transparent 96%);padding:.05em .15em;color:inherit}
+.pullquote{background:linear-gradient(160deg,#fffdf6,#fdf3df);border:1px solid #e8d9ba;
+  border-left:4px solid #c9a35f;border-radius:6px 16px 16px 6px;
+  font-family:Caveat,cursive;font-size:1.7rem;line-height:1.3;margin:1.8rem 0;padding:1.1rem 1.4rem;
+  color:#5e2702;box-shadow:0 10px 24px rgba(122,84,20,.12)}
+.byline{font-family:"Oooh Baby",Caveat,cursive;font-size:3.2rem;color:#8a3403;margin:1.6rem 0 0;text-align:right;line-height:1}
+.byline::before{content:"";display:block;width:120px;height:2px;margin:0 0 .5rem auto;
+  background:linear-gradient(90deg,transparent,#c9a35f)}
+.cover-img{width:100%;max-height:34%;object-fit:cover;border-radius:10px;display:block;margin-top:.6rem}
+.pageno{position:absolute;bottom:14px;font-size:.85rem;color:#8a7a5f;font-style:italic}
+.pageno.r{right:22px}.pageno.l{left:22px}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px dotted #c9b896}
+.toc a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .1rem;
+  color:#23221f;text-decoration:none;font-size:1rem}
+.toc a:hover{color:#a13f04}
+.toc .d{color:#6f6555;font-size:.88rem;white-space:nowrap}
+.controls{display:flex;gap:14px;align-items:center;justify-content:center;
+  padding:12px 16px 30px;color:#e8dcc4;flex-wrap:wrap}
+.controls button{background:#a13f04;color:#fff;border:0;border-radius:999px;
+  padding:.6rem 1.4rem;font-family:inherit;font-size:1rem;cursor:pointer}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls .hint{font-style:italic;color:#b7a888;font-size:.92rem}
+.zone{position:absolute;top:0;height:100%;width:18%;z-index:60;cursor:pointer}
+.zone.l{left:0}.zone.r{right:0}
+
+.sheetpage{width:min(680px,94vw);margin:26px auto 60px;padding:clamp(24px,5vw,52px);
+background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+border-radius:6px 16px 16px 6px;box-shadow:0 30px 50px rgba(0,0,0,.5),inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.4rem}
+.nav a{color:#a13f04;text-decoration:none}
+.sharebox{margin-top:2.6rem;text-align:center;border-top:1px dotted #c9b896;padding-top:1.6rem}
+.sharebox h2{text-align:center}
+.quotecard{width:min(420px,100%);border-radius:14px;box-shadow:0 16px 34px rgba(122,84,20,.28)}
+.sharebtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.sbtn{background:#a13f04;color:#fff;border:0;border-radius:999px;padding:.6rem 1.4rem;
+font-family:inherit;font-size:1rem;cursor:pointer;text-decoration:none}
+</style></head>
+<body><main class="sheetpage">
+<h1 class="title">Koper Biru di Peron Dua</h1><img class="cover-img" src="2026-12-25-ilustrasi.webp" alt="">
+<p class="lead">Koper biru itu sudah tiga kali diumumkan lewat pengeras suara, dan tiga kali pula tidak ada yang datang mengambilnya. Mira menatap koper itu dari balik kaca loket: warnanya pudar di sudut-sudut, talinya diikat simpul mati, dan di gagangnya tergantung label kertas yang tulisannya sudah luntur separuh. Di stasiun sekecil ini, barang tertinggal biasanya hanya payung, botol minum, atau jaket anak. Koper sebesar itu terasa seperti seseorang yang sengaja meninggalkan sebagian hidupnya di peron dua.</p>
+<p>Mira, tiga puluh dua tahun, sudah sembilan tahun bekerja di stasiun kota kecil itu, bergantian menjaga loket, mengumumkan kedatangan kereta, dan menenangkan penumpang yang ketinggalan jadwal. Ia hafal bunyi rem kereta dari jauh, hafal ibu-ibu yang selalu membawa kardus oleh-oleh, hafal anak sekolah yang berlari sambil mengunyah roti. Yang tidak ia hafal adalah cara menjawab pertanyaan ibunya di rumah: “Jadi kapan kamu ikut seleksi pindah ke kota, Mir? Formulirnya sudah Ibu simpan di laci.”</p>
+<p>Formulir itu memang sudah tiga bulan tergeletak di laci, di bawah taplak dan kuitansi listrik. Mira ingin pindah, sungguh ingin. Ia ingin stasiun yang lebih besar, gaji yang lebih masuk akal, dan hidup yang tidak berhenti di kota yang sama sejak ia lahir. Tapi setiap kali hendak mengisinya, ada saja alasan untuk menunda: ibu yang lututnya sakit, jadwal dinas yang padat, atau rasa bersalah yang datang tanpa diundang. Menunda, lama-lama, terasa seperti keputusan juga.</p>
+<p>Pagi itu peron sedang ramai oleh orang-orang yang pulang kampung dan yang berangkat liburan. Bau kopi dari warung ujung peron bercampur bau besi rel yang panas. Seorang porter bernama Dedi mengangkat koper biru itu ke depan loket dengan napas terengah. “Berat, Mbak. Kayak isinya batu. Ditinggal di bangku peron dua sejak kereta pagi berangkat.” Mira mencatatnya di buku barang tertinggal, lalu, sesuai prosedur, membuka resletingnya sedikit untuk mencari identitas pemilik.</p>
+<p>Isinya bukan batu. Isinya baju-baju yang dilipat sangat rapi, sepasang sepatu kulit yang disemir mengkilap, kotak obat, dan di atas semuanya, seikat amplop cokelat yang diikat karet gelang. Amplop paling atas bertuliskan tangan yang gemetar: “Untuk Wulan, anakku.” Mira buru-buru menutup resletingnya lagi, seperti orang yang tidak sengaja mengintip jendela rumah orang lain. Tapi nama itu terus tinggal di kepalanya sepanjang pagi.</p>
+<p>Menjelang tengah hari, seorang lelaki tua datang tergopoh-gopoh dari arah pintu masuk, bertongkat, topi petnya miring, napasnya memburu. Mira mengenalnya: Pak Harto, pensiunan guru sekolah dasar, yang hampir setiap Jumat datang ke stasiun, membeli karcis, duduk di peron dua, lalu pulang lagi sebelum kereta berangkat. Petugas-petugas lama menyebutnya “penumpang yang belum berangkat”, setengah bercanda, setengah iba.</p>
+<p>“Nak Mira,” katanya sambil memegangi dada, “koper saya… koper biru saya ketinggalan. Ada di sini?” Mira mengangguk dan mengangkat koper itu ke atas meja. Pak Harto memeluknya seperti memeluk orang yang baru pulang dari jauh. “Syukur. Syukur sekali. Ini isinya tidak berharga buat orang lain, tapi buat saya…” Kalimatnya berhenti di tengah. Matanya basah, dan ia pura-pura sibuk membetulkan tali koper yang sebenarnya tidak lepas.</p>
+<p>Mira menuangkan air putih dari dispenser dan menyodorkannya. “Duduk dulu, Pak. Kereta berikutnya masih lama.” Pak Harto duduk, meminum air itu perlahan, lalu menatap rel yang berkilau kena matahari. “Kamu tahu kenapa saya selalu datang hari Jumat, Nak?” Mira menggeleng. “Wulan, anak saya, dulu berangkat merantau hari Jumat, dari peron dua ini juga. Lima tahun lalu. Kami bertengkar pagi itu. Saya bilang, kalau pergi, sekalian jangan pulang. Kata-kata orang tua yang gengsi, Nak. Bodoh sekali.”</p>
+<p>Ia bercerita pelan-pelan, seperti orang yang akhirnya menemukan pendengar yang tidak buru-buru. Sejak hari itu, setiap Jumat ia menulis surat untuk Wulan: tentang pohon mangga di halaman yang berbuah, tentang ibunya yang sudah tiada dua tahun lalu, tentang maaf yang selalu ia tulis di akhir surat. Tapi surat-surat itu tidak pernah ia kirim. “Saya takut dibalas dengan diam,” katanya. “Kalau tidak dikirim, saya masih bisa berharap. Kalau dikirim dan tidak dibalas, harapannya habis.”</p>
+<p>Mira terdiam. Kata-kata itu terasa terlalu dekat dengan laci di rumahnya, dengan formulir yang tidak pernah ia isi. Ia menatap amplop cokelat yang menyembul dari resleting koper yang belum tertutup rapat. “Pak,” katanya hati-hati, “di amplop paling atas ada nomor telepon. Itu nomor Wulan?” Pak Harto mengangguk lemah. “Nomor lama. Entah masih dipakai atau tidak. Saya tulis supaya tidak lupa, padahal saya tidak pernah berani menelepon.”</p>
+<p>Dari pengeras suara, Mira sendiri yang tadi mengumumkan kereta sore akan datang dua puluh menit lagi. Peron mulai dipenuhi koper, kardus, dan anak-anak yang berlari. Pak Harto berdiri, mengangkat koper birunya, dan berjalan ke arah bangku peron dua seperti biasa — duduk, menunggu, lalu pulang sebelum kereta berangkat. Mira memandangi punggungnya yang membungkuk, dan tiba-tiba merasa, kalau hari ini ia hanya menonton lagi, ia akan menonton hidupnya sendiri dengan cara yang sama.</p>
+<p>Ia keluar dari loket, menyusul Pak Harto, dan duduk di bangku sebelahnya. “Pak, saya tidak bisa janji apa-apa. Tapi telepon loket ada di dalam. Kalau Bapak mau, kita coba telepon nomor itu sekarang. Kalau tidak diangkat, Bapak tetap pulang membawa koper ini, sama seperti Jumat-jumat kemarin. Tidak ada yang hilang. Tapi kalau diangkat…” Mira berhenti, membiarkan kalimat itu menggantung di udara peron yang hangat.</p>
+<p>Pak Harto lama tidak menjawab. Tangannya mengusap gagang koper berulang-ulang. “Kalau dia marah, Nak?” “Mungkin,” kata Mira jujur. “Tapi Bapak sudah lima tahun menebak-nebak marahnya. Sekali ini, dengar langsung saja.” Lelaki tua itu tertawa kecil, getir, lalu mengangguk. “Kamu ini seperti ibunya Wulan. Kalau bicara, tidak pakai basa-basi.” Ia berdiri dengan bantuan tongkatnya. “Ayo. Sebelum saya berubah pikiran.”</p>
+<p>Di ruang loket yang sempit, Mira menekan nomor itu dan menyerahkan gagang telepon kepada Pak Harto. Nada sambung berbunyi sekali, dua kali, tiga kali. Pak Harto memejamkan mata. Lalu terdengar suara perempuan dari seberang, jauh dan jernih: “Halo? Ini siapa, ya?” Pak Harto membuka mulut, tapi tidak ada suara yang keluar. Mira menepuk punggung tangannya pelan. “Wulan,” katanya akhirnya, serak, “ini Bapak.”</p>
+<p>Hening yang panjang. Lalu suara di seberang itu pecah. “Bapak? Bapak kenapa baru telepon sekarang? Saya kira Bapak sudah tidak mau dengar suara saya lagi.” Pak Harto menangis tanpa suara, bahunya berguncang, sementara tangannya menggenggam gagang telepon erat-erat. “Maaf, Nak. Maaf. Bapak yang gengsi. Suratmu… surat-surat Bapak banyak sekali, tidak pernah Bapak kirim.” Di seberang, Wulan tertawa di tengah tangisnya. “Kirim saja, Pak. Saya baca semuanya. Minggu depan saya pulang. Bapak jemput saya di peron dua, ya. Hari Jumat.”</p>
+<p>Ketika telepon ditutup, kereta sore sedang masuk peron dengan bunyi rem yang panjang. Pak Harto berdiri di depan loket, memeluk koper birunya, dan untuk pertama kalinya dalam lima tahun, ia tersenyum seperti orang yang benar-benar akan berangkat — bukan naik kereta, melainkan pulang ke rumahnya sendiri dengan hati yang lebih ringan. “Terima kasih, Nak Mira,” katanya. “Kamu mengembalikan koper saya. Lebih dari itu, sebenarnya.”</p>
+<p>Malamnya, sesampai di rumah, Mira membuka laci di bawah taplak dan kuitansi listrik. Formulir seleksi pindah ke kota itu masih di sana, sudutnya sedikit terlipat. Ibunya mengintip dari pintu dapur. “Mau diisi, Mir?” Mira mengambil pulpen, menarik kursi, dan mengangguk. “Mau, Bu. Kalau tidak diterima, ya sudah. Tapi jangan sampai saya lima tahun cuma duduk di peron, menebak-nebak.” Di luar, suara kereta terakhir melintas jauh, dan untuk pertama kalinya, bunyinya terdengar bukan seperti perpisahan, melainkan seperti undangan.</p>
+<h2>Untuk hari ini</h2>
+<p>Kirim satu pesan yang selama ini kamu tunda — bukan pesan yang sempurna, cukup pesan yang jujur — kepada satu orang yang masih kamu pikirkan.</p>
+<div class="pullquote">“Kadang yang tertinggal di peron bukan barang, melainkan keberanian yang menunggu dijemput pemiliknya.”</div>
+
+<p class="byline">rgw</p>
+<div class="sharebox">
+<h2>Bagikan quote hari ini</h2>
+<img class="quotecard" src="2026-12-25-quote.jpg" alt="Kartu quote Koper Biru di Peron Dua">
+<div class="sharebtns">
+<a class="sbtn" href="2026-12-25-quote.jpg" download>Unduh gambar</a>
+<button class="sbtn" onclick="shareQuote()">Bagikan</button>
+<button class="sbtn" onclick="toggleFs()">Layar penuh</button>
+</div></div>
+<nav class="nav"><a href="2026-12-24.html">← Bengkel yang Buka Sampai Hujan Reda</a><a href="../">Buku Surat Harian</a><span></span></nav>
+<script>
+async function shareQuote(){
+  const url = location.origin + location.pathname.replace(/[^/]*$/, '2026-12-25-quote.jpg');
+  try {
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], '2026-12-25-quote.jpg', {type:'image/jpeg'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({files:[file], title:'Koper Biru di Peron Dua — Surat Harian',
+        text:'Baca cerpennya di ' + location.href});
+      return;
+    }
+  } catch(e) {}
+  if (navigator.share) navigator.share({title:'Koper Biru di Peron Dua — Surat Harian', url:location.href});
+  else location.href = url;
+}
+function toggleFs(){
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}
+</script>
+</main></body></html>
