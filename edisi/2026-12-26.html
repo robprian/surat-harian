@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roti Terakhir di Etalase — Surat Harian</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Caveat:wght@400;500;600;700&family=Oooh+Baby&family=Tenor+Sans&display=swap");
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ece0cb;background-image:radial-gradient(1000px 600px at 50% -10%,#f7efdd,#ece0cb 60%);
+  color:#23221f;font-family:Alegreya,Georgia,serif;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+header{padding:22px 16px 6px;text-align:center;color:#5e2702}
+header h1{font-family:Caveat,cursive;font-size:clamp(2.4rem,6vw,3.4rem);margin:0;line-height:1;color:#8a3403}
+header p{margin:.3rem 0 0;font-style:italic;color:#8a7350}
+.stage{perspective:2200px;width:min(1060px,96vw);margin:14px auto 6px;position:relative}
+.stage::before,.stage::after{content:"";position:absolute;top:6px;bottom:6px;width:14px;z-index:0}
+.stage::before{left:-12px;border-radius:6px 0 0 6px;transform:skewY(1.2deg);
+  background:repeating-linear-gradient(90deg,#e7d9bd 0 2px,#c9b896 2px 3px);box-shadow:-6px 10px 18px rgba(0,0,0,.45)}
+.stage::after{right:-12px;border-radius:0 6px 6px 0;transform:skewY(-1.2deg);
+  background:repeating-linear-gradient(90deg,#c9b896 0 1px,#e7d9bd 1px 3px);box-shadow:6px 10px 18px rgba(0,0,0,.45)}
+@media(max-width:760px){.stage::before,.stage::after{display:none}}
+.book{position:relative;width:100%;aspect-ratio:16/10.4;max-height:76vh;z-index:1;
+  transform:rotateX(3deg);transform-style:preserve-3d;filter:drop-shadow(0 34px 44px rgba(0,0,0,.6))}
+.book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:46px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(90,60,20,.28) 42%,rgba(60,38,10,.5) 50%,rgba(90,60,20,.28) 58%,transparent);
+  pointer-events:none;z-index:40}
+@media(max-width:760px){.book{transform:none}.book::after{display:none}}
+@media(max-width:760px){.book{aspect-ratio:3/4.4;max-height:74vh}}
+.sheet{position:absolute;top:0;left:50%;width:50%;height:100%;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.25,.7,.3,1)}
+@media(max-width:760px){.sheet{left:0;width:100%;transform-origin:left center}}
+.face{position:absolute;inset:0;overflow:hidden;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.face.back{transform:rotateY(180deg);border-radius:14px 4px 4px 14px;
+  box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.face.front,.face.back{border-radius:12px}}
+.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}
+@media(max-width:760px){.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}}
+.under{position:absolute;top:0;height:100%;width:50%;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);overflow:hidden}
+.under.left{left:0;border-radius:14px 4px 4px 14px;box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+.under.right{right:0;border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.under{display:none}.under.mob{display:block;width:100%;left:0;border-radius:12px}}
+.cover{background:linear-gradient(140deg,#7a3303,#a13f04 55%,#5e2702);color:#fbeed3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border:6px double rgba(245,217,168,.65);border-radius:6px 16px 16px 6px}
+.cover .ct{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;margin:0;color:#f5d9a8}
+.cover .cs{font-style:italic;margin-top:.6rem;color:#f3ddba}
+.cover .cr{font-family:"Oooh Baby",Caveat,cursive;font-size:2.2rem;margin-top:2.2rem;color:#f5d9a8}
+.dateline{text-align:center;font-style:normal;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin:0 0 .9rem;color:#9a7b4f;font-family:'Tenor Sans',Georgia,serif}
+.title{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,3.9rem);color:#8a3403;
+  text-align:center;line-height:.95;margin:0 0 1.6rem;font-weight:600}
+.title::after{content:"❦";display:block;font-size:1.1rem;color:#c9a35f;margin-top:.7rem}
+.lead{font-size:1.18rem;font-weight:500;line-height:1.65}
+.lead::first-letter{font-family:Caveat,cursive;font-size:3.4em;float:left;line-height:.78;
+  padding:.06em .12em 0 0;color:#a13f04;font-weight:700}
+p{margin:0 0 1.15rem;font-size:1.08rem;line-height:1.72;text-align:justify;hyphens:auto}
+h2{font-family:"Tenor Sans",Georgia,serif;font-weight:400;font-size:1.35rem;letter-spacing:.06em;
+  text-transform:uppercase;color:#8a3403;margin:2rem 0 .7rem;text-align:left}
+mark{background:linear-gradient(104deg,transparent .5%,#ffe3c0 .5%,#ffe3c0 96%,transparent 96%);padding:.05em .15em;color:inherit}
+.pullquote{background:linear-gradient(160deg,#fffdf6,#fdf3df);border:1px solid #e8d9ba;
+  border-left:4px solid #c9a35f;border-radius:6px 16px 16px 6px;
+  font-family:Caveat,cursive;font-size:1.7rem;line-height:1.3;margin:1.8rem 0;padding:1.1rem 1.4rem;
+  color:#5e2702;box-shadow:0 10px 24px rgba(122,84,20,.12)}
+.byline{font-family:"Oooh Baby",Caveat,cursive;font-size:3.2rem;color:#8a3403;margin:1.6rem 0 0;text-align:right;line-height:1}
+.byline::before{content:"";display:block;width:120px;height:2px;margin:0 0 .5rem auto;
+  background:linear-gradient(90deg,transparent,#c9a35f)}
+.cover-img{width:100%;max-height:34%;object-fit:cover;border-radius:10px;display:block;margin-top:.6rem}
+.pageno{position:absolute;bottom:14px;font-size:.85rem;color:#8a7a5f;font-style:italic}
+.pageno.r{right:22px}.pageno.l{left:22px}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px dotted #c9b896}
+.toc a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .1rem;
+  color:#23221f;text-decoration:none;font-size:1rem}
+.toc a:hover{color:#a13f04}
+.toc .d{color:#6f6555;font-size:.88rem;white-space:nowrap}
+.controls{display:flex;gap:14px;align-items:center;justify-content:center;
+  padding:12px 16px 30px;color:#e8dcc4;flex-wrap:wrap}
+.controls button{background:#a13f04;color:#fff;border:0;border-radius:999px;
+  padding:.6rem 1.4rem;font-family:inherit;font-size:1rem;cursor:pointer}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls .hint{font-style:italic;color:#b7a888;font-size:.92rem}
+.zone{position:absolute;top:0;height:100%;width:18%;z-index:60;cursor:pointer}
+.zone.l{left:0}.zone.r{right:0}
+
+.sheetpage{width:min(680px,94vw);margin:26px auto 60px;padding:clamp(24px,5vw,52px);
+background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+border-radius:6px 16px 16px 6px;box-shadow:0 30px 50px rgba(0,0,0,.5),inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.4rem}
+.nav a{color:#a13f04;text-decoration:none}
+.sharebox{margin-top:2.6rem;text-align:center;border-top:1px dotted #c9b896;padding-top:1.6rem}
+.sharebox h2{text-align:center}
+.quotecard{width:min(420px,100%);border-radius:14px;box-shadow:0 16px 34px rgba(122,84,20,.28)}
+.sharebtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.sbtn{background:#a13f04;color:#fff;border:0;border-radius:999px;padding:.6rem 1.4rem;
+font-family:inherit;font-size:1rem;cursor:pointer;text-decoration:none}
+</style></head>
+<body><main class="sheetpage">
+<h1 class="title">Roti Terakhir di Etalase</h1><img class="cover-img" src="2026-12-26-ilustrasi.webp" alt="">
+<p class="lead">Menjelang magrib, etalase toko roti itu selalu menyisakan satu roti. Bukan karena Nadia sengaja menyisakannya, melainkan karena memang hanya segitu yang laku. Roti sobek cokelat itu duduk sendirian di nampan aluminium, di bawah lampu etalase yang kuning, sementara di luar gang mulai ramai oleh motor pulang kerja dan bau sate dari ujung jalan. Nadia menatapnya lama-lama, seperti menatap pertanyaan yang sudah ia tahu jawabannya, tapi belum berani ia ucapkan.</p>
+<p>Nadia, tiga puluh empat tahun, mewarisi toko roti kecil itu dari ibunya tiga tahun lalu. Setiap pukul tiga pagi ia bangun, menguleni adonan dengan tangan yang sudah hafal takaran tanpa timbangan, dan membiarkan ragi bekerja sementara azan subuh terdengar dari musala gang sebelah. Dulu, kata ibunya, antrean pembeli sampai ke trotoar. Dulu, roti pisang buatan ibunya dipesan untuk pengajian, arisan, dan bekal anak sekolah. Dulu adalah kata yang belakangan ini terlalu sering Nadia pakai.</p>
+<p>Sekarang orang membeli roti sambil mengisi bensin, atau memesan lewat aplikasi sambil rebahan. Toko Nadia kalah terang, kalah cepat, kalah murah. Bulan lalu Bu Ratna, pemilik ruko, datang membawa surat kenaikan sewa dengan wajah sungkan. “Saya juga ditekan, Nak Nadia,” katanya. “Kalau akhir bulan ini belum bisa, ya… mungkin memang harus dilepas.” Nadia mengangguk sambil tersenyum, lalu menangis di dapur setelah Bu Ratna pulang, di antara karung terigu dan loyang yang belum dicuci.</p>
+<p>Yang masih setia datang hanya segelintir orang. Salah satunya Pak Wiryo, pensiunan satpam berusia tujuh puluh satu tahun, yang setiap sore membeli satu roti sobek untuk istrinya yang sedang pemulihan setelah operasi lutut. “Ibu di rumah tidak mau makan nasi kalau belum makan roti buatanmu,” katanya selalu, seolah itu kalimat baru. Nadia tahu roti itu kadang hanya dimakan separuh, tapi ia tidak pernah membantah. Ada orang yang membeli roti bukan karena lapar, melainkan karena ingin punya alasan untuk keluar rumah dan menyapa seseorang.</p>
+<p>Yang lain adalah Sinta, anak kelas lima SD dari rumah petak di belakang toko, yang hampir tiap sore berdiri di depan etalase dengan hidung nyaris menempel kaca. Ia tidak selalu membeli. Kadang ia hanya menonton Nadia mengoles mentega, menabur meses, atau mengeluarkan loyang panas dari oven dengan sarung tangan belang. “Kak Nadia, adonan itu kok bisa ngembang? Ditiup ya?” tanyanya suatu sore. Nadia tertawa untuk pertama kalinya hari itu. “Diberi waktu, Sin. Yang diberi waktu dan kehangatan, biasanya mau tumbuh.”</p>
+<p>Malam itu Nadia membuka buku kas yang sampulnya sudah lepas. Angka-angkanya tidak berbohong: tiga bulan berturut-turut toko ini hanya cukup untuk membeli bahan dan membayar listrik. Ia mengambil pulpen, lalu menulis di halaman terakhir dengan tangan gemetar: “Tutup akhir bulan.” Ia menatap tulisan itu lama sekali. Rasanya seperti mengkhianati ibunya. Ibunya yang dulu berkata, toko ini bukan sekadar tempat jualan, ini tempat orang menitipkan pagi mereka.</p>
+<p>Ia teringat dapur masa kecilnya: ibunya menguleni adonan sambil bersenandung, tepung menempel di pipi, dan Nadia kecil diberi segumpal adonan untuk dibentuk jadi apa saja — biasanya jadi kura-kura yang tidak mirip kura-kura. “Roti itu sabar, Nadia,” kata ibunya. “Dia tidak bisa diburu-buru. Kalau kamu paksa, dia bantat. Hidup juga begitu, tapi orang sering lupa.” Kenangan itu membuat dadanya sesak, karena sekarang justru ia yang ingin memburu-buru semuanya selesai, supaya sakitnya cepat lewat.</p>
+<p>Keesokan sorenya, Sinta datang lagi dan mendapati papan tulis kecil di depan toko kosong. Biasanya Nadia menulis menu hari itu dengan kapur warna-warni. “Kok kosong, Kak? Besok tidak jualan?” Nadia mengusap tangannya ke celemek. “Kakak lagi mikir, Sin.” “Mikir apa?” “Mikir… mungkin toko ini mau tutup.” Sinta terdiam. Wajahnya berubah seperti anak yang baru diberi tahu bahwa pohon mangga tempatnya bermain akan ditebang. “Terus aku belajar bikin roti sama siapa?”</p>
+<p>Pertanyaan itu menghantam Nadia lebih keras daripada surat kenaikan sewa. Selama ini ia mengira yang ia jaga hanyalah toko dan kenangan ibunya. Ternyata ada anak kecil yang menganggap dapurnya sebagai tempat belajar, ada Pak Wiryo yang menganggap etalasenya sebagai alasan untuk tetap bersemangat sore hari, ada ibu-ibu gang yang masih menitipkan pesanan kue untuk pengajian lewat pesan singkat yang sering ia balas terlambat karena kelelahan. Toko ini kecil, tapi ia tidak sendirian di dalamnya. Ia hanya terlalu lelah untuk melihatnya.</p>
+<p>Pak Wiryo datang seperti biasa pukul lima lewat sepuluh, membawa kantong kain yang sudah pudar. Sinta, dengan keberanian anak-anak yang tidak tahu sopan santun orang dewasa, langsung berkata, “Pak Wiryo, toko Kak Nadia mau tutup!” Lelaki tua itu berhenti di ambang pintu. Ia menatap Nadia, lalu menatap etalase, lalu berkata pelan, “Kalau begitu, roti terakhir ini saya beli. Tapi besok saya datang lagi. Ibu di rumah sudah janji mau sembuh, masa rotinya berhenti duluan.” Nadia tidak tahu harus tertawa atau menangis, jadi ia melakukan keduanya sambil membungkus roti itu.</p>
+<p>Malamnya Nadia tidak langsung tidur. Ia duduk di dapur dengan secangkir teh yang sudah dingin dan menulis ulang rencananya di buku kas, di bawah tulisan “Tutup akhir bulan” yang ia coret dengan satu garis tegas. Ia tidak akan melawan minimarket dengan harga. Ia akan melakukan hal yang tidak bisa dilakukan minimarket: membuka kelas roti kecil-kecilan untuk anak-anak gang setiap Sabtu, menerima pesanan pre-order untuk pengajian dan arisan dengan jumlah terbatas, dan memanggang lebih sedikit tapi selalu habis. Bukan lebih besar. Lebih dekat.</p>
+<p>Besoknya ia mendatangi Bu Ratna dengan membawa sekeranjang roti pisang dan proposal sederhana yang ia tulis tangan di kertas folio. Ia meminta sewa dibayar bertahap selama tiga bulan pertama, sambil menunjukkan daftar pesanan yang sudah masuk dari ibu-ibu pengajian — daftar yang ia kumpulkan semalam dengan menelepon satu per satu, mengalahkan gengsinya sendiri. Bu Ratna membaca kertas itu lama, lalu mengambil roti pisang dan menggigitnya. “Ibumu dulu juga begini,” katanya. “Datang tidak cuma bawa keluhan, tapi bawa rencana. Ya sudah. Tiga bulan. Buktikan.”</p>
+<p>Sabtu pertama kelas roti itu kacau dengan cara yang menyenangkan. Enam anak memenuhi dapur sempit, tepung beterbangan seperti salju yang salah alamat, dan Sinta membentuk adonannya jadi kura-kura — persis seperti Nadia kecil dulu, tanpa pernah diajari. Pak Wiryo duduk di bangku plastik di depan toko, mengawasi sambil sesekali berkomentar seperti juri lomba. Ibu-ibu gang mengintip dari jendela, lalu satu per satu masuk, lalu satu per satu memesan untuk minggu depan. Dapur itu berisik, panas, dan hidup — bunyi yang sudah lama tidak Nadia dengar.</p>
+<p>Sebulan kemudian, etalase itu masih kecil dan lampunya masih kuning. Tapi papan tulis di depannya tidak pernah kosong lagi: “Sabtu: kelas roti anak. Pesanan pengajian dibuka Senin–Kamis.” Roti sobek cokelat masih sering tersisa satu menjelang magrib, dan Pak Wiryo masih datang pukul lima lewat sepuluh untuk membelinya, kini istrinya sudah bisa berjalan pelan-pelan di sampingnya dengan tongkat. “Lihat,” kata Pak Wiryo bangga, “rotinya tidak berhenti, saya juga tidak.”</p>
+<p>Malam itu, setelah toko tutup dan loyang terakhir dicuci, Nadia berdiri sebentar di depan etalase yang kosong dan bersih. Ia teringat tulisan di buku kasnya yang sudah ia coret. Ternyata yang hampir tutup bukan tokonya, melainkan keberaniannya untuk meminta bantuan dan berubah. Ia mematikan lampu, mengunci pintu, dan berjalan pulang melewati gang yang wangi sate, dengan bau mentega masih menempel di lengan bajunya — bau yang, untuk pertama kalinya setelah sekian lama, terasa seperti awal, bukan akhir.</p>
+<h2>Untuk hari ini</h2>
+<p>Sapa satu orang yang selama ini setia hadir dalam hidupmu — penjual langganan, tetangga, atau teman lama — dan ucapkan terima kasih yang selama ini hanya kamu simpan di kepala.</p>
+<div class="pullquote">“Kadang yang menyelamatkan kita bukan keajaiban besar, melainkan orang-orang kecil yang tidak pernah berhenti datang.”</div>
+
+<p class="byline">rgw</p>
+<div class="sharebox">
+<h2>Bagikan quote hari ini</h2>
+<img class="quotecard" src="2026-12-26-quote.jpg" alt="Kartu quote Roti Terakhir di Etalase">
+<div class="sharebtns">
+<a class="sbtn" href="2026-12-26-quote.jpg" download>Unduh gambar</a>
+<button class="sbtn" onclick="shareQuote()">Bagikan</button>
+<button class="sbtn" onclick="toggleFs()">Layar penuh</button>
+</div></div>
+<nav class="nav"><a href="2026-12-25.html">← Koper Biru di Peron Dua</a><a href="../">Buku Surat Harian</a><span></span></nav>
+<script>
+async function shareQuote(){
+  const url = location.origin + location.pathname.replace(/[^/]*$/, '2026-12-26-quote.jpg');
+  try {
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], '2026-12-26-quote.jpg', {type:'image/jpeg'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({files:[file], title:'Roti Terakhir di Etalase — Surat Harian',
+        text:'Baca cerpennya di ' + location.href});
+      return;
+    }
+  } catch(e) {}
+  if (navigator.share) navigator.share({title:'Roti Terakhir di Etalase — Surat Harian', url:location.href});
+  else location.href = url;
+}
+function toggleFs(){
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}
+</script>
+</main></body></html>
