@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buku yang Kembali Hari Minggu — Surat Harian</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Caveat:wght@400;500;600;700&family=Oooh+Baby&family=Tenor+Sans&display=swap");
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ece0cb;background-image:radial-gradient(1000px 600px at 50% -10%,#f7efdd,#ece0cb 60%);
+  color:#23221f;font-family:Alegreya,Georgia,serif;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+header{padding:22px 16px 6px;text-align:center;color:#5e2702}
+header h1{font-family:Caveat,cursive;font-size:clamp(2.4rem,6vw,3.4rem);margin:0;line-height:1;color:#8a3403}
+header p{margin:.3rem 0 0;font-style:italic;color:#8a7350}
+.stage{perspective:2200px;width:min(1060px,96vw);margin:14px auto 6px;position:relative}
+.stage::before,.stage::after{content:"";position:absolute;top:6px;bottom:6px;width:14px;z-index:0}
+.stage::before{left:-12px;border-radius:6px 0 0 6px;transform:skewY(1.2deg);
+  background:repeating-linear-gradient(90deg,#e7d9bd 0 2px,#c9b896 2px 3px);box-shadow:-6px 10px 18px rgba(0,0,0,.45)}
+.stage::after{right:-12px;border-radius:0 6px 6px 0;transform:skewY(-1.2deg);
+  background:repeating-linear-gradient(90deg,#c9b896 0 1px,#e7d9bd 1px 3px);box-shadow:6px 10px 18px rgba(0,0,0,.45)}
+@media(max-width:760px){.stage::before,.stage::after{display:none}}
+.book{position:relative;width:100%;aspect-ratio:16/10.4;max-height:76vh;z-index:1;
+  transform:rotateX(3deg);transform-style:preserve-3d;filter:drop-shadow(0 34px 44px rgba(0,0,0,.6))}
+.book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:46px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(90,60,20,.28) 42%,rgba(60,38,10,.5) 50%,rgba(90,60,20,.28) 58%,transparent);
+  pointer-events:none;z-index:40}
+@media(max-width:760px){.book{transform:none}.book::after{display:none}}
+@media(max-width:760px){.book{aspect-ratio:3/4.4;max-height:74vh}}
+.sheet{position:absolute;top:0;left:50%;width:50%;height:100%;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.25,.7,.3,1)}
+@media(max-width:760px){.sheet{left:0;width:100%;transform-origin:left center}}
+.face{position:absolute;inset:0;overflow:hidden;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.face.back{transform:rotateY(180deg);border-radius:14px 4px 4px 14px;
+  box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.face.front,.face.back{border-radius:12px}}
+.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}
+@media(max-width:760px){.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}}
+.under{position:absolute;top:0;height:100%;width:50%;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);overflow:hidden}
+.under.left{left:0;border-radius:14px 4px 4px 14px;box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+.under.right{right:0;border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.under{display:none}.under.mob{display:block;width:100%;left:0;border-radius:12px}}
+.cover{background:linear-gradient(140deg,#7a3303,#a13f04 55%,#5e2702);color:#fbeed3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border:6px double rgba(245,217,168,.65);border-radius:6px 16px 16px 6px}
+.cover .ct{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;margin:0;color:#f5d9a8}
+.cover .cs{font-style:italic;margin-top:.6rem;color:#f3ddba}
+.cover .cr{font-family:"Oooh Baby",Caveat,cursive;font-size:2.2rem;margin-top:2.2rem;color:#f5d9a8}
+.dateline{text-align:center;font-style:normal;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin:0 0 .9rem;color:#9a7b4f;font-family:'Tenor Sans',Georgia,serif}
+.title{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,3.9rem);color:#8a3403;
+  text-align:center;line-height:.95;margin:0 0 1.6rem;font-weight:600}
+.title::after{content:"❦";display:block;font-size:1.1rem;color:#c9a35f;margin-top:.7rem}
+.lead{font-size:1.18rem;font-weight:500;line-height:1.65}
+.lead::first-letter{font-family:Caveat,cursive;font-size:3.4em;float:left;line-height:.78;
+  padding:.06em .12em 0 0;color:#a13f04;font-weight:700}
+p{margin:0 0 1.15rem;font-size:1.08rem;line-height:1.72;text-align:justify;hyphens:auto}
+h2{font-family:"Tenor Sans",Georgia,serif;font-weight:400;font-size:1.35rem;letter-spacing:.06em;
+  text-transform:uppercase;color:#8a3403;margin:2rem 0 .7rem;text-align:left}
+mark{background:linear-gradient(104deg,transparent .5%,#ffe3c0 .5%,#ffe3c0 96%,transparent 96%);padding:.05em .15em;color:inherit}
+.pullquote{background:linear-gradient(160deg,#fffdf6,#fdf3df);border:1px solid #e8d9ba;
+  border-left:4px solid #c9a35f;border-radius:6px 16px 16px 6px;
+  font-family:Caveat,cursive;font-size:1.7rem;line-height:1.3;margin:1.8rem 0;padding:1.1rem 1.4rem;
+  color:#5e2702;box-shadow:0 10px 24px rgba(122,84,20,.12)}
+.byline{font-family:"Oooh Baby",Caveat,cursive;font-size:3.2rem;color:#8a3403;margin:1.6rem 0 0;text-align:right;line-height:1}
+.byline::before{content:"";display:block;width:120px;height:2px;margin:0 0 .5rem auto;
+  background:linear-gradient(90deg,transparent,#c9a35f)}
+.cover-img{width:100%;max-height:34%;object-fit:cover;border-radius:10px;display:block;margin-top:.6rem}
+.pageno{position:absolute;bottom:14px;font-size:.85rem;color:#8a7a5f;font-style:italic}
+.pageno.r{right:22px}.pageno.l{left:22px}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px dotted #c9b896}
+.toc a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .1rem;
+  color:#23221f;text-decoration:none;font-size:1rem}
+.toc a:hover{color:#a13f04}
+.toc .d{color:#6f6555;font-size:.88rem;white-space:nowrap}
+.controls{display:flex;gap:14px;align-items:center;justify-content:center;
+  padding:12px 16px 30px;color:#e8dcc4;flex-wrap:wrap}
+.controls button{background:#a13f04;color:#fff;border:0;border-radius:999px;
+  padding:.6rem 1.4rem;font-family:inherit;font-size:1rem;cursor:pointer}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls .hint{font-style:italic;color:#b7a888;font-size:.92rem}
+.zone{position:absolute;top:0;height:100%;width:18%;z-index:60;cursor:pointer}
+.zone.l{left:0}.zone.r{right:0}
+
+.sheetpage{width:min(680px,94vw);margin:26px auto 60px;padding:clamp(24px,5vw,52px);
+background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+border-radius:6px 16px 16px 6px;box-shadow:0 30px 50px rgba(0,0,0,.5),inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.4rem}
+.nav a{color:#a13f04;text-decoration:none}
+.sharebox{margin-top:2.6rem;text-align:center;border-top:1px dotted #c9b896;padding-top:1.6rem}
+.sharebox h2{text-align:center}
+.quotecard{width:min(420px,100%);border-radius:14px;box-shadow:0 16px 34px rgba(122,84,20,.28)}
+.sharebtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.sbtn{background:#a13f04;color:#fff;border:0;border-radius:999px;padding:.6rem 1.4rem;
+font-family:inherit;font-size:1rem;cursor:pointer;text-decoration:none}
+</style></head>
+<body><main class="sheetpage">
+<h1 class="title">Buku yang Kembali Hari Minggu</h1><img class="cover-img" src="2026-12-27-ilustrasi.webp" alt="">
+<p class="lead">Setiap Minggu sore, Laras melakukan ritual yang sama: ia membuka kotak kayu berisi kartu-kartu peminjaman, menyusunnya menurut abjad, lalu memeriksa satu per satu buku yang kembali minggu itu. Taman baca kecil di balai warga itu tidak besar — hanya dua rak kayu, satu meja panjang, dan tikar pandan yang ujungnya sudah mulai berjumbai — tetapi bagi Laras, memeriksa kartu-kartu itu seperti membaca ulang seminggu yang telah lewat. Ada nama yang rajin, ada nama yang hilang berminggu-minggu, ada coretan kecil di sudut kartu yang membuat Laras tersenyum tanpa sadar.</p>
+<p>Laras berusia empat puluh satu tahun, dan taman baca itu ia dirikan tujuh tahun lalu dari sumbangan buku bekas teman-teman kuliahnya. Dulu ia membayangkan tempat itu akan ramai: anak-anak mengantre, ibu-ibu bertukar resep, remaja berdiskusi sampai magrib. Kenyataannya, yang datang hanya segelintir orang yang itu-itu saja. Minggu lalu hanya sebelas buku yang dipinjam. Minggu sebelumnya sembilan. Angka-angka kecil itu belakangan terasa seperti vonis yang dibacakan pelan-pelan, minggu demi minggu.</p>
+<p>Di laci meja, tersimpan surat tawaran kerja dari sebuah perusahaan distribusi di kota sebelah: posisi admin gudang, gaji tetap, tunjangan, jam kerja jelas. Temannya yang mengirimkan tawaran itu menulis, “Sampai kapan mau jadi relawan, Ras?” Laras belum menjawab. Tapi semalam, sebelum tidur, ia sudah menyusun kalimat penutup untuk pengumuman di papan balai: “Taman baca tutup mulai Januari. Terima kasih untuk semuanya.” Kalimat itu rapi, sopan, dan terasa seperti mengubur sesuatu yang masih bernapas.</p>
+<p>Sore itu hujan baru saja reda. Bau tanah basah masuk lewat jendela yang terbuka, bercampur bau kertas tua dan minyak kayu putih dari lutut Bu Lastri yang duduk di tikar sambil membaca majalah resep tahun lalu. Bu Lastri, enam puluh delapan tahun, adalah pengunjung paling setia: setiap Minggu ia datang, bukan selalu untuk meminjam, kadang hanya untuk duduk di tempat yang ada orangnya. “Di rumah sepi, Ras,” katanya pernah. “Di sini sepi juga, tapi sepinya ramai.”</p>
+<p>Pintu berderit. Damar masuk dengan hoodie basah di bahu, memeluk sebuah buku yang dibungkus plastik kresek agar tidak kehujanan. Damar, enam belas tahun, dulu anak yang paling sulit disuruh membaca — ia datang pertama kali hanya karena di taman baca ada colokan listrik untuk mengecas ponsel. “Bu Laras, ini bukunya. Maaf telat dua minggu,” katanya sambil meletakkan buku itu di meja seperti meletakkan barang pecah belah. Judulnya tentang seorang anak nelayan yang belajar membaca peta bintang.</p>
+<p>Laras membuka sampul belakang buku itu untuk mencap kartu peminjaman, dan di sanalah ia melihatnya: di halaman kosong terakhir, ada tulisan pensil kecil-kecil, berjejer rapi seperti catatan harian. “Bab 3: ternyata berani itu bukan tidak takut.” Di bawahnya: “Bab 7: aku juga mau bisa baca arah angin.” Lalu yang terakhir, dengan huruf yang ditekan lebih keras: “Selesai. Besok aku mau pinjam yang tentang mesin kapal.” Laras membaca tulisan itu dua kali. Dadanya terasa penuh oleh sesuatu yang hangat dan perih sekaligus.</p>
+<p>“Kamu nulis di buku, Mar?” tanyanya, berusaha terdengar biasa saja. Damar menggaruk kepala. “Maaf, Bu. Saya hapus nanti. Soalnya… tidak ada tempat lain buat nulis. Di rumah, kalau saya nulis di kertas, adik saya jadikan pesawat.” Ia tertawa kecil, lalu buru-buru menambahkan, “Tapi bukunya tidak rusak, Bu. Saya bungkus plastik terus, takut basah.” Laras menatap plastik kresek yang masih meneteskan air hujan di meja. Anak yang dulu datang demi colokan listrik, kini menjaga buku seperti menjaga janji.</p>
+<p>Bu Lastri, yang sejak tadi pura-pura membaca resep, menurunkan majalahnya. “Itu tandanya bukunya dibaca beneran, Ras,” katanya. “Buku yang bersih terus itu buku yang tidak pernah diajak bicara.” Ia lalu bercerita, tanpa diminta, bahwa minggu ini ia meminjam buku doa dan membacanya untuk tetangganya yang sedang sakit, bergantian setiap sore. “Dia tidak bisa baca lagi, matanya kabur. Jadi saya yang bacakan. Lumayan, Ras, saya jadi berguna lagi.” Laras terdiam. Sebelas buku minggu lalu. Ternyata sebelas buku itu pergi ke tempat-tempat yang tidak pernah ia catat di kartu mana pun.</p>
+<p>Ia teringat minggu-minggu yang ia anggap gagal itu satu per satu, dan tiba-tiba semuanya terlihat berbeda. Senin lalu, Rani kecil meminjam buku bergambar dan membacakannya untuk adiknya di teras balai, dengan suara lantang dan salah-salah yang menggemaskan. Rabu, Pak Haji Umar meminjam buku sejarah dan berdebat seru dengan dua bapak lain sampai kopi mereka dingin. Jumat, seorang ibu muda yang baru pindah ke kampung itu datang hanya untuk bertanya apakah boleh duduk membaca tanpa meminjam, lalu menangis diam-diam di sudut karena, katanya, sudah lama tidak punya waktu untuk dirinya sendiri.</p>
+<p>Selama ini Laras mengukur taman bacanya dengan angka: berapa yang datang, berapa yang dipinjam, berapa yang kembali tepat waktu. Angka-angka itu memang kecil. Tapi sore ini, dengan kartu-kartu peminjaman berserakan di meja dan tulisan pensil Damar di halaman terakhir, ia sadar ia telah membaca seminggu hidupnya dengan cara yang salah — seperti membaca buku hanya dari jumlah halamannya, tanpa pernah membuka isinya. Yang kecil tidak selalu berarti gagal. Kadang yang kecil justru berarti dekat, dan yang dekat tidak bisa dihitung, hanya bisa dirasakan.</p>
+<p>Damar masih berdiri di depan meja, menunggu dimarahi soal coretan pensil itu. Laras mengambil penghapus dari laci, menatapnya sebentar, lalu meletakkannya kembali. “Tidak usah dihapus,” katanya. “Tapi mulai sekarang, Ibu sediakan buku catatan khusus di rak. Siapa pun yang selesai membaca boleh menulis satu kalimat di sana. Biar yang pinjam berikutnya tahu, buku itu pernah membuat seseorang berani.” Wajah Damar berubah seperti langit setelah hujan. “Serius, Bu? Saya yang pertama nulis ya?”</p>
+<p>“Kamu yang pertama,” kata Laras. “Tapi ada syaratnya. Bulan depan taman baca ini mau Ibu buat jam baca sore untuk anak-anak, seminggu dua kali. Ibu butuh asisten yang bisa jaga rak dan bantu adik-adik memilih buku. Gajinya tidak besar, tapi ada. Kamu mau?” Damar mengangguk begitu cepat sampai hoodie-nya yang basah menetes ke lantai. Bu Lastri bertepuk tangan kecil-kecil, lalu berkata, “Nah, begitu. Minggu itu bukan untuk menutup, Ras. Minggu itu untuk membaca ulang, lalu lanjut lagi.”</p>
+<p>Malam itu, setelah balai sepi dan tikar digulung, Laras duduk sendirian di meja panjang dengan surat tawaran kerja di hadapannya. Ia tidak membuangnya — hidup memang butuh gaji tetap, dan ia bukan orang yang romantis soal perut. Tapi ia menulis balasan yang berbeda dari yang ia rencanakan: ia meminta waktu, dan menanyakan apakah ada posisi paruh waktu, karena ia masih punya tanggung jawab di kampungnya. Mungkin diterima, mungkin tidak. Yang jelas, pengumuman penutupan itu tidak jadi ia tempel di papan balai. Sebagai gantinya, ia menulis pengumuman baru dengan spidol biru: “Januari: Jam Baca Sore Anak, Selasa & Jumat. Ditunggu ya.”</p>
+<p>Ia mematikan lampu balai dan berjalan pulang melewati jalan kampung yang masih basah, memeluk kotak kartu peminjaman di dada. Di langit, awan hujan sudah pergi dan bintang pertama muncul malu-malu di atas atap musala. Laras teringat anak nelayan di buku Damar, yang belajar membaca peta bintang bukan karena langitnya selalu cerah, melainkan karena ia tahu arah pulang bahkan ketika awan menutup segalanya. Minggu ini, Laras pun akhirnya membaca arahnya sendiri — bukan dari angka-angka kecil di kartunya, melainkan dari orang-orang kecil yang selama ini diam-diam menjaganya tetap menyala.</p>
+<h2>Untuk hari ini</h2>
+<p>Sebelum tidur malam ini, tuliskan tiga hal kecil yang terjadi minggu ini dan selama ini kamu anggap sepele. Baca ulang pelan-pelan — mungkin di sanalah arahmu sebenarnya sedang ditunjukkan.</p>
+<div class="pullquote">“Minggu bukan jeda untuk berhenti, melainkan halaman kosong tempat kita membaca ulang seminggu yang telah lewat — dengan lebih lembut.”</div>
+
+<p class="byline">rgw</p>
+<div class="sharebox">
+<h2>Bagikan quote hari ini</h2>
+<img class="quotecard" src="2026-12-27-quote.jpg" alt="Kartu quote Buku yang Kembali Hari Minggu">
+<div class="sharebtns">
+<a class="sbtn" href="2026-12-27-quote.jpg" download>Unduh gambar</a>
+<button class="sbtn" onclick="shareQuote()">Bagikan</button>
+<button class="sbtn" onclick="toggleFs()">Layar penuh</button>
+</div></div>
+<nav class="nav"><a href="2026-12-26.html">← Roti Terakhir di Etalase</a><a href="../">Buku Surat Harian</a><span></span></nav>
+<script>
+async function shareQuote(){
+  const url = location.origin + location.pathname.replace(/[^/]*$/, '2026-12-27-quote.jpg');
+  try {
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], '2026-12-27-quote.jpg', {type:'image/jpeg'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({files:[file], title:'Buku yang Kembali Hari Minggu — Surat Harian',
+        text:'Baca cerpennya di ' + location.href});
+      return;
+    }
+  } catch(e) {}
+  if (navigator.share) navigator.share({title:'Buku yang Kembali Hari Minggu — Surat Harian', url:location.href});
+  else location.href = url;
+}
+function toggleFs(){
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}
+</script>
+</main></body></html>
