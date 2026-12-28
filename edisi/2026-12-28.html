@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perjalanan Terakhir Angkot Kuning — Surat Harian</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Caveat:wght@400;500;600;700&family=Oooh+Baby&family=Tenor+Sans&display=swap");
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ece0cb;background-image:radial-gradient(1000px 600px at 50% -10%,#f7efdd,#ece0cb 60%);
+  color:#23221f;font-family:Alegreya,Georgia,serif;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+header{padding:22px 16px 6px;text-align:center;color:#5e2702}
+header h1{font-family:Caveat,cursive;font-size:clamp(2.4rem,6vw,3.4rem);margin:0;line-height:1;color:#8a3403}
+header p{margin:.3rem 0 0;font-style:italic;color:#8a7350}
+.stage{perspective:2200px;width:min(1060px,96vw);margin:14px auto 6px;position:relative}
+.stage::before,.stage::after{content:"";position:absolute;top:6px;bottom:6px;width:14px;z-index:0}
+.stage::before{left:-12px;border-radius:6px 0 0 6px;transform:skewY(1.2deg);
+  background:repeating-linear-gradient(90deg,#e7d9bd 0 2px,#c9b896 2px 3px);box-shadow:-6px 10px 18px rgba(0,0,0,.45)}
+.stage::after{right:-12px;border-radius:0 6px 6px 0;transform:skewY(-1.2deg);
+  background:repeating-linear-gradient(90deg,#c9b896 0 1px,#e7d9bd 1px 3px);box-shadow:6px 10px 18px rgba(0,0,0,.45)}
+@media(max-width:760px){.stage::before,.stage::after{display:none}}
+.book{position:relative;width:100%;aspect-ratio:16/10.4;max-height:76vh;z-index:1;
+  transform:rotateX(3deg);transform-style:preserve-3d;filter:drop-shadow(0 34px 44px rgba(0,0,0,.6))}
+.book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:46px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(90,60,20,.28) 42%,rgba(60,38,10,.5) 50%,rgba(90,60,20,.28) 58%,transparent);
+  pointer-events:none;z-index:40}
+@media(max-width:760px){.book{transform:none}.book::after{display:none}}
+@media(max-width:760px){.book{aspect-ratio:3/4.4;max-height:74vh}}
+.sheet{position:absolute;top:0;left:50%;width:50%;height:100%;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.25,.7,.3,1)}
+@media(max-width:760px){.sheet{left:0;width:100%;transform-origin:left center}}
+.face{position:absolute;inset:0;overflow:hidden;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.face.back{transform:rotateY(180deg);border-radius:14px 4px 4px 14px;
+  box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.face.front,.face.back{border-radius:12px}}
+.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}
+@media(max-width:760px){.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}}
+.under{position:absolute;top:0;height:100%;width:50%;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);overflow:hidden}
+.under.left{left:0;border-radius:14px 4px 4px 14px;box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+.under.right{right:0;border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.under{display:none}.under.mob{display:block;width:100%;left:0;border-radius:12px}}
+.cover{background:linear-gradient(140deg,#7a3303,#a13f04 55%,#5e2702);color:#fbeed3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border:6px double rgba(245,217,168,.65);border-radius:6px 16px 16px 6px}
+.cover .ct{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;margin:0;color:#f5d9a8}
+.cover .cs{font-style:italic;margin-top:.6rem;color:#f3ddba}
+.cover .cr{font-family:"Oooh Baby",Caveat,cursive;font-size:2.2rem;margin-top:2.2rem;color:#f5d9a8}
+.dateline{text-align:center;font-style:normal;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin:0 0 .9rem;color:#9a7b4f;font-family:'Tenor Sans',Georgia,serif}
+.title{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,3.9rem);color:#8a3403;
+  text-align:center;line-height:.95;margin:0 0 1.6rem;font-weight:600}
+.title::after{content:"❦";display:block;font-size:1.1rem;color:#c9a35f;margin-top:.7rem}
+.lead{font-size:1.18rem;font-weight:500;line-height:1.65}
+.lead::first-letter{font-family:Caveat,cursive;font-size:3.4em;float:left;line-height:.78;
+  padding:.06em .12em 0 0;color:#a13f04;font-weight:700}
+p{margin:0 0 1.15rem;font-size:1.08rem;line-height:1.72;text-align:justify;hyphens:auto}
+h2{font-family:"Tenor Sans",Georgia,serif;font-weight:400;font-size:1.35rem;letter-spacing:.06em;
+  text-transform:uppercase;color:#8a3403;margin:2rem 0 .7rem;text-align:left}
+mark{background:linear-gradient(104deg,transparent .5%,#ffe3c0 .5%,#ffe3c0 96%,transparent 96%);padding:.05em .15em;color:inherit}
+.pullquote{background:linear-gradient(160deg,#fffdf6,#fdf3df);border:1px solid #e8d9ba;
+  border-left:4px solid #c9a35f;border-radius:6px 16px 16px 6px;
+  font-family:Caveat,cursive;font-size:1.7rem;line-height:1.3;margin:1.8rem 0;padding:1.1rem 1.4rem;
+  color:#5e2702;box-shadow:0 10px 24px rgba(122,84,20,.12)}
+.byline{font-family:"Oooh Baby",Caveat,cursive;font-size:3.2rem;color:#8a3403;margin:1.6rem 0 0;text-align:right;line-height:1}
+.byline::before{content:"";display:block;width:120px;height:2px;margin:0 0 .5rem auto;
+  background:linear-gradient(90deg,transparent,#c9a35f)}
+.cover-img{width:100%;max-height:34%;object-fit:cover;border-radius:10px;display:block;margin-top:.6rem}
+.pageno{position:absolute;bottom:14px;font-size:.85rem;color:#8a7a5f;font-style:italic}
+.pageno.r{right:22px}.pageno.l{left:22px}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px dotted #c9b896}
+.toc a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .1rem;
+  color:#23221f;text-decoration:none;font-size:1rem}
+.toc a:hover{color:#a13f04}
+.toc .d{color:#6f6555;font-size:.88rem;white-space:nowrap}
+.controls{display:flex;gap:14px;align-items:center;justify-content:center;
+  padding:12px 16px 30px;color:#e8dcc4;flex-wrap:wrap}
+.controls button{background:#a13f04;color:#fff;border:0;border-radius:999px;
+  padding:.6rem 1.4rem;font-family:inherit;font-size:1rem;cursor:pointer}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls .hint{font-style:italic;color:#b7a888;font-size:.92rem}
+.zone{position:absolute;top:0;height:100%;width:18%;z-index:60;cursor:pointer}
+.zone.l{left:0}.zone.r{right:0}
+
+.sheetpage{width:min(680px,94vw);margin:26px auto 60px;padding:clamp(24px,5vw,52px);
+background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+border-radius:6px 16px 16px 6px;box-shadow:0 30px 50px rgba(0,0,0,.5),inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.4rem}
+.nav a{color:#a13f04;text-decoration:none}
+.sharebox{margin-top:2.6rem;text-align:center;border-top:1px dotted #c9b896;padding-top:1.6rem}
+.sharebox h2{text-align:center}
+.quotecard{width:min(420px,100%);border-radius:14px;box-shadow:0 16px 34px rgba(122,84,20,.28)}
+.sharebtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.sbtn{background:#a13f04;color:#fff;border:0;border-radius:999px;padding:.6rem 1.4rem;
+font-family:inherit;font-size:1rem;cursor:pointer;text-decoration:none}
+</style></head>
+<body><main class="sheetpage">
+<h1 class="title">Perjalanan Terakhir Angkot Kuning</h1><img class="cover-img" src="2026-12-28-ilustrasi.webp" alt="">
+<p class="lead">Pukul setengah lima pagi, ketika kampung masih gelap dan ayam baru berdehem sekali, Pak Jaya sudah berdiri di samping angkot kuningnya sambil memegang segelas kopi. Ia menepuk kap mesin dua kali, seperti menepuk bahu kawan lama, lalu memutar kunci kontak. Mesin itu batuk, bergetar, kemudian hidup dengan bunyi yang sudah ia hafal luar kepala selama tiga puluh dua tahun. Senin ini, untuk pertama kalinya, Pak Jaya tidak ingin bunyi itu terdengar terburu-buru.</p>
+<p>Trayek Pasar Lama–Kampung Melati bukan trayek yang besar. Hanya enam kilometer jalan sempit, melewati sawah, jembatan kecil, puskesmas, dan deretan warung yang buka bergantian. Di sepanjang jalan itu Pak Jaya hafal segalanya: lubang di depan warung Bu Tini, pohon mangga yang buahnya jatuh ke jalan setiap Desember, dan anak-anak yang dulu ia antar ke sekolah kini sudah mengantar anak mereka sendiri.</p>
+<p>Seminggu lalu, surat dari dinas perhubungan datang: trayek itu resmi ditutup akhir Desember karena penumpangnya tinggal segelintir. Orang-orang kini lebih suka dijemput ojek daring sampai depan pintu. Lintang, anak bungsunya yang bekerja di kota, menelepon malam itu juga. “Sudah waktunya Bapak istirahat. Nanti aku kirimi uang tiap bulan.” Pak Jaya menjawab pendek, “Iya, Nak,” lalu menutup telepon dan duduk lama di teras, menatap angkotnya yang parkir di bawah pohon jambu. Ia bukan takut miskin. Ia takut bangun pagi dan tidak ada lagi yang menunggu di ujung jalan.</p>
+<p>Hari ini adalah perjalanan terakhirnya, dan Pak Jaya berencana menjalaninya seperti biasa saja. Tidak ada pengumuman, tidak ada pamitan. Ia bahkan menolak usul Bu Ratna, istrinya, untuk membawa kue bagi penumpang. “Nanti mereka sedih, Bu. Biar saja biasa.” Bu Ratna tidak membantah. Ia hanya menyelipkan bekal nasi bungkus daun pisang ke bawah jok dan menaruh setangkai bunga kamboja di dashboard, di samping foto kecil mereka berdua yang sudah menguning. “Kalau begitu, biar bunganya saja yang pamit,” katanya.</p>
+<p>Penumpang pertama seperti biasa: Mbah Sari, tujuh puluh delapan tahun, berdiri di mulut gang dengan keranjang belanja dan payung yang selalu ia bawa meski langit cerah. “Pasar, Ja. Seperti biasa,” katanya sambil naik pelan-pelan, berpegangan pada besi pintu yang catnya sudah mengelupas. Pak Jaya menunggu sampai Mbah Sari duduk dan keranjangnya aman di pangkuan, baru menjalankan angkot.</p>
+<p>Di depan puskesmas, Nia naik dengan seragam perawat yang masih rapi meski matanya berat setelah jaga malam. Di pertigaan sekolah, Dimas melompat masuk sambil mengunyah roti, tasnya hampir sebesar badannya. “Pak Jaya, hari ini jangan ngebut ya, aku belum hafal perkalian tujuh,” katanya. Pak Jaya tertawa. “Justru kalau pelan, kamu makin lama mikirnya.” Angkot kuning itu berjalan menyusuri jalan yang mulai terang, melewati sawah yang berkabut tipis, dan untuk sesaat semuanya terasa seperti Senin-Senin yang sudah lewat: biasa, hangat, dan tidak perlu diucapkan.</p>
+<p>Di kaca spion, Pak Jaya melihat wajah-wajah penumpangnya satu per satu, dan ingatan datang tanpa diundang. Ia pernah mengantar Bu Tini yang mau melahirkan ke puskesmas tengah malam, dengan suaminya menangis di jok belakang. Ia pernah mengantar sepasang pengantin yang mobil sewanya mogok, pengantin perempuan duduk tegak menjaga sanggulnya di antara keranjang sayur. Ia pernah mengantar Mbah Sari pulang saat hujan deras dan menggratiskan ongkos anak-anak yang uangnya jatuh entah di mana. Enam kilometer itu, ternyata, panjang sekali ceritanya.</p>
+<p>Mbah Sari tiba-tiba berkata, tanpa menoleh, “Hari ini terakhir ya, Ja?” Pak Jaya terkejut sampai kakinya lepas dari pedal gas. Angkot melambat. “Mbah tahu dari mana?” “Dari bunga kamboja itu,” jawab Mbah Sari. “Tiga puluh dua tahun aku naik angkotmu. Kamu tidak pernah pasang bunga, kecuali waktu anakmu wisuda. Orang yang mau pamit selalu kelihatan, Ja, walau mulutnya diam.” Di jok belakang, Nia dan Dimas ikut terdiam. Ternyata kabar penutupan trayek itu sudah menyebar ke seluruh kampung, dan semua orang, sama seperti Pak Jaya, pura-pura tidak tahu agar pagi ini terasa biasa.</p>
+<p>Pak Jaya ingin menjawab dengan gurauan, seperti biasa, tetapi yang keluar hanya suara serak. “Saya tidak tahu harus pamit bagaimana, Mbah. Kalau saya bilang, nanti perjalanan ini jadi sedih. Padahal saya maunya tetap seperti biasa.” Mbah Sari mengangguk pelan. “Biasa itu bagus, Ja. Tapi pamit juga bukan untuk membuat sedih. Pamit itu supaya orang yang ditinggal tahu, mereka pernah dianggap.” Dimas, yang sejak tadi menatap sepatunya, tiba-tiba berkata, “Besok aku naik apa ke sekolah, Pak?” Pertanyaan sederhana itu membuat dada Pak Jaya sesak.</p>
+<p>Belum sempat ia menjawab, angkot kuning itu tersendat di tanjakan kecil sebelum jembatan. Mesinnya batuk dua kali, lalu mati. Pak Jaya mencoba menyalakan lagi. Sekali, dua kali, tiga kali — hanya bunyi starter yang lelah. Ia menunduk, menatap setir yang sudah licin oleh telapak tangannya sendiri. Di hari terakhirnya, di tanjakan yang sudah ia lewati ribuan kali, angkot itu berhenti.</p>
+<p>“Sudah, turun semua. Kita dorong,” kata Nia, sudah berdiri dan menggulung lengan seragamnya. Dimas melompat turun paling dulu. Mbah Sari, yang tentu tidak bisa mendorong, mengambil alih tugas yang tidak kalah penting: ia berdiri di pinggir jalan memegang payungnya, memberi aba-aba seperti mandor. “Ayo, satu, dua, tiga!” katanya lantang. Dua petani yang lewat ikut membantu. Angkot kuning itu bergerak seinci demi seinci, lalu menggelinding turun di seberang tanjakan, dan ketika Pak Jaya memutar kunci, mesinnya hidup lagi dengan raungan yang membuat semua orang bersorak. Dimas berteriak, “Hidup, Pak! Angkotnya belum mau pensiun!”</p>
+<p>Pak Jaya tertawa sambil mengusap matanya dengan punggung tangan, berpura-pura kena debu. Sepanjang sisa jalan menuju Pasar Lama, tidak ada lagi yang pura-pura. Nia bercerita bahwa angkot Pak Jaya adalah satu-satunya yang mau berhenti di depan puskesmas pukul lima pagi untuk perawat jaga malam. Dimas mengaku ia selalu sengaja berangkat lebih awal supaya bisa duduk di jok depan. Mbah Sari berkata, “Kalau bukan kamu, Ja, siapa yang mau menunggu nenek-nenek naik pelan-pelan?” Pak Jaya mendengarkan semuanya sambil menyetir lebih pelan dari biasanya, seolah ingin memperpanjang enam kilometer itu menjadi enam puluh.</p>
+<p>Di pangkalan Pasar Lama, ternyata sudah ada orang-orang menunggu: Bu Tini dengan sekantong jeruk, Pak RT dengan termos kopi, beberapa pedagang, dan Bu Dewi, kepala puskesmas, yang berdiri sambil memegang map cokelat. Pak Jaya turun dengan kaki yang tiba-tiba terasa berat. “Ini ada apa?” tanyanya. Pak RT tertawa. “Kami mau pamitan yang benar, Pak. Bapak saja yang mau diam-diam.” Bu Tini menyerahkan jeruknya. “Dulu Bapak antar saya melahirkan. Sekarang anak saya sudah SMP. Masa pamitnya diam-diam?”</p>
+<p>Lalu Bu Dewi membuka mapnya. “Pak Jaya, ini bukan belas kasihan, jadi dengarkan dulu sampai selesai. Puskesmas kami kesulitan mengantar pasien lansia kontrol tiap Selasa dan Kamis. Banyak yang tidak jadi berobat karena tidak ada kendaraan. Kampung juga butuh antar-jemput anak sekolah yang rumahnya jauh. Kalau Bapak bersedia, angkot ini bisa jalan lagi — bukan sebagai trayek, tapi kendaraan antar kampung. Jadwal dan bayarannya jelas, dari dana desa dan puskesmas.” Ia menyerahkan kertas itu. “Kami sudah membicarakannya sebulan, supaya Bapak tahu ini bukan karena trayeknya tutup, tapi karena kami memang butuh Bapak.”</p>
+<p>Pak Jaya membaca kertas itu dua kali, lalu menatap orang-orang di depannya: Mbah Sari dengan keranjangnya, Dimas yang masih memegang roti, Nia yang mengantuk tapi tersenyum, Bu Tini, Pak RT, Bu Dewi. Ia teringat ketakutannya semalam: bangun pagi dan tidak ada yang menunggu di ujung jalan. Ternyata orang-orang itu selama ini tidak hanya menunggunya sebagai sopir. Mereka menunggunya sebagai Pak Jaya. “Saya mau,” katanya akhirnya, suaranya mantap. “Tapi ada syaratnya. Berangkat tetap setengah lima. Dan Mbah Sari tetap gratis.” Semua tertawa, dan Mbah Sari mengangkat payungnya seperti piala.</p>
+<p>Sore itu Pak Jaya pulang lebih awal dari biasanya. Bu Ratna menunggu di teras, dan sebelum Pak Jaya sempat bercerita, istrinya sudah tersenyum melihat bunga kamboja yang kini berpindah ke saku kemejanya. Malamnya, dengan cat putih sisa dan kuas kecil, Pak Jaya menulis papan baru untuk angkot kuningnya: “Antar Puskesmas & Sekolah — Kampung Melati.” Tulisan trayek lama tidak ia hapus; ia biarkan di atasnya, seperti nama lama yang tetap dihormati. Senin depan, ia akan tetap bangun pukul setengah lima, menepuk kap mesin dua kali, dan berangkat. Bukan lagi mengejar penumpang, melainkan mengantar orang-orang yang memang menunggunya — sampai ke tujuan, seperti yang selama ini ia lakukan.</p>
+<h2>Untuk hari ini</h2>
+<p>Hari ini, ucapkan terima kasih kepada satu orang yang selama ini diam-diam mengantarmu — sopir, penjaga, petugas, atau siapa pun yang membuat harimu berjalan — sebelum kamu kehilangan kesempatan untuk mengatakannya.</p>
+<div class="pullquote">“Tidak semua yang berakhir berarti kalah; kadang ia hanya selesai mengantar kita sampai ke tujuan.”</div>
+
+<p class="byline">rgw</p>
+<div class="sharebox">
+<h2>Bagikan quote hari ini</h2>
+<img class="quotecard" src="2026-12-28-quote.jpg" alt="Kartu quote Perjalanan Terakhir Angkot Kuning">
+<div class="sharebtns">
+<a class="sbtn" href="2026-12-28-quote.jpg" download>Unduh gambar</a>
+<button class="sbtn" onclick="shareQuote()">Bagikan</button>
+<button class="sbtn" onclick="toggleFs()">Layar penuh</button>
+</div></div>
+<nav class="nav"><a href="2026-12-27.html">← Buku yang Kembali Hari Minggu</a><a href="../">Buku Surat Harian</a><span></span></nav>
+<script>
+async function shareQuote(){
+  const url = location.origin + location.pathname.replace(/[^/]*$/, '2026-12-28-quote.jpg');
+  try {
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], '2026-12-28-quote.jpg', {type:'image/jpeg'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({files:[file], title:'Perjalanan Terakhir Angkot Kuning — Surat Harian',
+        text:'Baca cerpennya di ' + location.href});
+      return;
+    }
+  } catch(e) {}
+  if (navigator.share) navigator.share({title:'Perjalanan Terakhir Angkot Kuning — Surat Harian', url:location.href});
+  else location.href = url;
+}
+function toggleFs(){
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}
+</script>
+</main></body></html>
