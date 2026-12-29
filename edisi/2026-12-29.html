@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaleng Biskuit di Lumbung Padi — Surat Harian</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Caveat:wght@400;500;600;700&family=Oooh+Baby&family=Tenor+Sans&display=swap");
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ece0cb;background-image:radial-gradient(1000px 600px at 50% -10%,#f7efdd,#ece0cb 60%);
+  color:#23221f;font-family:Alegreya,Georgia,serif;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+header{padding:22px 16px 6px;text-align:center;color:#5e2702}
+header h1{font-family:Caveat,cursive;font-size:clamp(2.4rem,6vw,3.4rem);margin:0;line-height:1;color:#8a3403}
+header p{margin:.3rem 0 0;font-style:italic;color:#8a7350}
+.stage{perspective:2200px;width:min(1060px,96vw);margin:14px auto 6px;position:relative}
+.stage::before,.stage::after{content:"";position:absolute;top:6px;bottom:6px;width:14px;z-index:0}
+.stage::before{left:-12px;border-radius:6px 0 0 6px;transform:skewY(1.2deg);
+  background:repeating-linear-gradient(90deg,#e7d9bd 0 2px,#c9b896 2px 3px);box-shadow:-6px 10px 18px rgba(0,0,0,.45)}
+.stage::after{right:-12px;border-radius:0 6px 6px 0;transform:skewY(-1.2deg);
+  background:repeating-linear-gradient(90deg,#c9b896 0 1px,#e7d9bd 1px 3px);box-shadow:6px 10px 18px rgba(0,0,0,.45)}
+@media(max-width:760px){.stage::before,.stage::after{display:none}}
+.book{position:relative;width:100%;aspect-ratio:16/10.4;max-height:76vh;z-index:1;
+  transform:rotateX(3deg);transform-style:preserve-3d;filter:drop-shadow(0 34px 44px rgba(0,0,0,.6))}
+.book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:46px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(90,60,20,.28) 42%,rgba(60,38,10,.5) 50%,rgba(90,60,20,.28) 58%,transparent);
+  pointer-events:none;z-index:40}
+@media(max-width:760px){.book{transform:none}.book::after{display:none}}
+@media(max-width:760px){.book{aspect-ratio:3/4.4;max-height:74vh}}
+.sheet{position:absolute;top:0;left:50%;width:50%;height:100%;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.25,.7,.3,1)}
+@media(max-width:760px){.sheet{left:0;width:100%;transform-origin:left center}}
+.face{position:absolute;inset:0;overflow:hidden;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.face.back{transform:rotateY(180deg);border-radius:14px 4px 4px 14px;
+  box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.face.front,.face.back{border-radius:12px}}
+.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}
+@media(max-width:760px){.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}}
+.under{position:absolute;top:0;height:100%;width:50%;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);overflow:hidden}
+.under.left{left:0;border-radius:14px 4px 4px 14px;box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+.under.right{right:0;border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.under{display:none}.under.mob{display:block;width:100%;left:0;border-radius:12px}}
+.cover{background:linear-gradient(140deg,#7a3303,#a13f04 55%,#5e2702);color:#fbeed3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border:6px double rgba(245,217,168,.65);border-radius:6px 16px 16px 6px}
+.cover .ct{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;margin:0;color:#f5d9a8}
+.cover .cs{font-style:italic;margin-top:.6rem;color:#f3ddba}
+.cover .cr{font-family:"Oooh Baby",Caveat,cursive;font-size:2.2rem;margin-top:2.2rem;color:#f5d9a8}
+.dateline{text-align:center;font-style:normal;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin:0 0 .9rem;color:#9a7b4f;font-family:'Tenor Sans',Georgia,serif}
+.title{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,3.9rem);color:#8a3403;
+  text-align:center;line-height:.95;margin:0 0 1.6rem;font-weight:600}
+.title::after{content:"❦";display:block;font-size:1.1rem;color:#c9a35f;margin-top:.7rem}
+.lead{font-size:1.18rem;font-weight:500;line-height:1.65}
+.lead::first-letter{font-family:Caveat,cursive;font-size:3.4em;float:left;line-height:.78;
+  padding:.06em .12em 0 0;color:#a13f04;font-weight:700}
+p{margin:0 0 1.15rem;font-size:1.08rem;line-height:1.72;text-align:justify;hyphens:auto}
+h2{font-family:"Tenor Sans",Georgia,serif;font-weight:400;font-size:1.35rem;letter-spacing:.06em;
+  text-transform:uppercase;color:#8a3403;margin:2rem 0 .7rem;text-align:left}
+mark{background:linear-gradient(104deg,transparent .5%,#ffe3c0 .5%,#ffe3c0 96%,transparent 96%);padding:.05em .15em;color:inherit}
+.pullquote{background:linear-gradient(160deg,#fffdf6,#fdf3df);border:1px solid #e8d9ba;
+  border-left:4px solid #c9a35f;border-radius:6px 16px 16px 6px;
+  font-family:Caveat,cursive;font-size:1.7rem;line-height:1.3;margin:1.8rem 0;padding:1.1rem 1.4rem;
+  color:#5e2702;box-shadow:0 10px 24px rgba(122,84,20,.12)}
+.byline{font-family:"Oooh Baby",Caveat,cursive;font-size:3.2rem;color:#8a3403;margin:1.6rem 0 0;text-align:right;line-height:1}
+.byline::before{content:"";display:block;width:120px;height:2px;margin:0 0 .5rem auto;
+  background:linear-gradient(90deg,transparent,#c9a35f)}
+.cover-img{width:100%;max-height:34%;object-fit:cover;border-radius:10px;display:block;margin-top:.6rem}
+.pageno{position:absolute;bottom:14px;font-size:.85rem;color:#8a7a5f;font-style:italic}
+.pageno.r{right:22px}.pageno.l{left:22px}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px dotted #c9b896}
+.toc a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .1rem;
+  color:#23221f;text-decoration:none;font-size:1rem}
+.toc a:hover{color:#a13f04}
+.toc .d{color:#6f6555;font-size:.88rem;white-space:nowrap}
+.controls{display:flex;gap:14px;align-items:center;justify-content:center;
+  padding:12px 16px 30px;color:#e8dcc4;flex-wrap:wrap}
+.controls button{background:#a13f04;color:#fff;border:0;border-radius:999px;
+  padding:.6rem 1.4rem;font-family:inherit;font-size:1rem;cursor:pointer}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls .hint{font-style:italic;color:#b7a888;font-size:.92rem}
+.zone{position:absolute;top:0;height:100%;width:18%;z-index:60;cursor:pointer}
+.zone.l{left:0}.zone.r{right:0}
+
+.sheetpage{width:min(680px,94vw);margin:26px auto 60px;padding:clamp(24px,5vw,52px);
+background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+border-radius:6px 16px 16px 6px;box-shadow:0 30px 50px rgba(0,0,0,.5),inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.4rem}
+.nav a{color:#a13f04;text-decoration:none}
+.sharebox{margin-top:2.6rem;text-align:center;border-top:1px dotted #c9b896;padding-top:1.6rem}
+.sharebox h2{text-align:center}
+.quotecard{width:min(420px,100%);border-radius:14px;box-shadow:0 16px 34px rgba(122,84,20,.28)}
+.sharebtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.sbtn{background:#a13f04;color:#fff;border:0;border-radius:999px;padding:.6rem 1.4rem;
+font-family:inherit;font-size:1rem;cursor:pointer;text-decoration:none}
+</style></head>
+<body><main class="sheetpage">
+<h1 class="title">Kaleng Biskuit di Lumbung Padi</h1><img class="cover-img" src="2026-12-29-ilustrasi.webp" alt="">
+<p class="lead">Di lumbung padi belakang rumah Bu Tinah, di antara karung gabah dan cangkul yang gagangnya sudah licin, ada sebuah kaleng biskuit tua bergambar bunga mawar. Catnya mengelupas di tepi, tutupnya harus ditekan dua kali supaya rapat. Orang yang tidak tahu akan mengira isinya jarum dan benang. Padahal di dalamnya, dibungkus kain mori yang sudah kekuningan, tersimpan benih padi merah yang dijaga Bu Tinah selama empat puluh tahun.</p>
+<p>Benih itu warisan ibunya. Dulu, waktu Bu Tinah masih gadis dan baru belajar menanam, ibunya berkata sambil menuang segenggam bulir ke telapak tangannya, “Yang ini jangan pernah habis dijual. Padi bisa dibeli, Nak, tapi benih yang kenal tanah kita tidak ada di toko.” Padi merah itu memang tidak istimewa di mata orang. Bulirnya lebih kecil, panennya tidak sebanyak padi unggul, dan warnanya membuat nasi tampak kecokelatan. Tetapi akarnya dalam, batangnya liat, dan ia tetap hidup ketika air sawah tinggal sejengkal.</p>
+<p>Setiap musim, Bu Tinah menanamnya di petak paling ujung, yang paling dekat dengan pohon randu. Suaminya, almarhum Pak Wiryo, dulu selalu mengejek petak itu sebagai “sawah main-main”. Namun setiap panen, dialah yang pertama mencicipi nasi merahnya dan berkata, “Memang beda. Ini nasi yang ada ceritanya.” Setelah Pak Wiryo meninggal tiga tahun lalu, petak kecil itu menjadi tempat Bu Tinah merasa paling dekat dengan orang-orang yang sudah pergi. Ia menanam, menyiangi, dan memanennya sendiri, pelan-pelan, tanpa pernah merasa benar-benar sendirian.</p>
+<p>Lalu pada awal musim tanam tahun ini, Raka pulang dari kota. Anak tunggal Bu Tinah itu membawa koper, laptop, dan kabar bahwa kontrak kerjanya tidak diperpanjang. Ia tidak banyak bicara selama seminggu pertama. Ia membantu memperbaiki pagar, mengangkat karung, dan makan nasi merah ibunya tanpa komentar. Sampai suatu malam, di beranda yang diterangi lampu minyak karena listrik sedang padam, Raka membuka map plastik berisi brosur dari sebuah perusahaan pertanian.</p>
+<p>“Bu, ini peluang,” katanya. “Mereka mau sewa sawah kita lima tahun untuk padi hibrida. Benih, pupuk, semua dari mereka. Kita tinggal terima uang sewa. Ibu tidak perlu capek lagi.” Bu Tinah membaca brosur itu lama sekali, padahal hurufnya kecil dan matanya sudah rabun. “Semua petak?” tanyanya. “Semua. Termasuk yang di ujung itu. Katanya biar seragam.” Bu Tinah melipat brosur itu rapi-rapi, seperti melipat surat yang tidak ingin ia balas. “Kalau semua, Ibu tidak mau.”</p>
+<p>Raka menghela napas panjang. “Bu, padi merah itu hasilnya berapa? Orang sekarang tidak makan cerita, Bu. Orang makan nasi yang murah.” Kalimat itu jatuh di antara mereka seperti piring yang pecah. Bu Tinah berdiri, membawa piring-piring ke dapur, dan tidak menjawab. Malam itu ia tidur sambil memikirkan kaleng biskuit di lumbung, dan untuk pertama kalinya dalam empat puluh tahun, ia bertanya pada dirinya sendiri apakah yang ia jaga selama ini benar-benar benih, atau hanya kenangan yang tidak mau ia lepaskan.</p>
+<p>Besoknya Mbok Darmi, tetangga sebelah yang sudah seperti saudara, datang membawa singkong rebus dan menemukan Bu Tinah duduk diam di pematang. “Anakmu itu bukan jahat, Nah,” kata Mbok Darmi sambil mengupas singkong dengan kuku. “Dia cuma takut. Orang kota kalau pulang kampung, yang dibawanya bukan cuma koper. Dia bawa rasa malu juga.” Bu Tinah tersenyum tipis. “Aku juga takut, Mbok. Takut kalau kaleng itu berhenti di aku.” Mbok Darmi menepuk lututnya. “Kalau begitu jangan disimpan sendiri. Benih itu memang untuk dibagi. Yang disimpan sendiri lama-lama jadi batu.”</p>
+<p>Kata-kata itu tinggal di kepala Bu Tinah berhari-hari. Sementara itu Raka, yang merasa ditolak, mulai menggarap sawah dengan caranya sendiri. Ia membeli benih unggul dengan sisa tabungannya, menyewa traktor, dan menanam petak-petak besar dengan rapi seperti gambar di brosur. Hanya petak ujung yang ia biarkan untuk ibunya, dengan nada mengalah yang terasa seperti sindiran. “Silakan, Bu. Petak main-mainnya tetap punya Ibu.” Bu Tinah menanam padi merahnya tanpa membalas. Di sampingnya, Nara, cucu Mbok Darmi yang berumur sembilan tahun, membantu menancapkan bibit sambil bertanya kenapa nasinya nanti berwarna merah. “Karena dia minum air tanah kita lebih lama,” jawab Bu Tinah, dan Nara mengangguk seolah itu jawaban paling masuk akal di dunia.</p>
+<p>Musim itu berjalan tidak seperti janji brosur. Hujan datang terlambat, lalu berhenti terlalu cepat. Saluran irigasi menyusut, dan air harus dibagi bergiliran antarpetak. Padi unggul Raka yang hijau dan gagah di awal mulai menguning di ujung daunnya. Ia bolak-balik ke toko pertanian, membeli pupuk tambahan, menyemprot, menghitung, dan semakin sering duduk di pematang sambil menatap sawahnya seperti menatap tagihan. Suatu sore Bu Tinah membawakannya air kelapa muda. Raka menerimanya tanpa menoleh. “Kalau ini gagal, Bu, tabunganku habis. Aku pulang kampung untuk apa?”</p>
+<p>Bu Tinah duduk di samping anaknya, di tanah yang retak-retak halus. “Dulu bapakmu juga pernah gagal,” katanya. “Tahun kamu lahir, panen kami dimakan wereng. Bapakmu duduk persis di sini, persis seperti kamu. Lalu dia bilang, sawah itu tidak pernah janji apa-apa. Kita saja yang sering merasa dijanjikan.” Raka tertawa pendek, getir. “Terus Bapak bagaimana?” “Dia menanam lagi. Pelan-pelan. Dan ibumu ini menyimpan benih, supaya waktu dia siap menanam lagi, ada yang ditanam.”</p>
+<p>Di petak ujung, padi merah Bu Tinah tidak tampak hebat. Batangnya lebih pendek, daunnya tidak sehijau padi Raka. Tetapi ketika air tinggal lumpur, ia tetap berdiri. Akarnya yang dalam mencari sisa basah di bawah tanah, seperti orang tua yang tahu di mana menyimpan tenaga. Nara yang rajin datang sepulang sekolah menunjuk petak itu suatu hari dan berkata, “Padi Mbah Tinah tidak ikut sedih ya, Mbah.” Bu Tinah tertawa sampai matanya berair, dan Raka, yang mendengarnya dari pematang sebelah, ikut tersenyum untuk pertama kalinya setelah berminggu-minggu.</p>
+<p>Panen tahun itu memang tidak besar. Padi unggul Raka menghasilkan cukup untuk menutup biaya, tetapi tidak lebih. Ia duduk lama dengan buku catatannya, lalu menutupnya dan berkata pada ibunya, “Aku tidak jadi tanda tangan sewa itu, Bu. Bukan karena brosurnya jelek. Aku cuma belum mau sawah ini jadi punya orang lain lima tahun.” Bu Tinah mengangguk, berusaha menyembunyikan leganya. “Lalu musim depan?” Raka menatap petak ujung yang bulirnya mulai merunduk kemerahan. “Musim depan, ajari aku menanam yang itu. Di dua petak dulu. Kalau memang sebandel kata Ibu, kita perbanyak.”</p>
+<p>Yang terjadi sesudahnya tidak pernah direncanakan Bu Tinah. Ketika kabar menyebar bahwa padi merahnya bertahan di musim kering, tetangga-tetangga mulai datang. Pak Haji Rahman yang sawahnya paling jauh dari saluran, Bu Suti yang baru kehilangan suami, bahkan Pak Lurah yang dulu ikut mempromosikan brosur perusahaan itu. Mereka tidak meminta banyak. Segenggam, dua genggam, cukup untuk petak percobaan. Bu Tinah membuka kaleng biskuitnya di beranda, dan Nara ditugasi menulis nama-nama penerima di buku tulis bergaris, dengan pensil yang harus diraut berkali-kali.</p>
+<p>“Tulis yang rapi, Ra,” kata Raka sambil ikut menuang benih ke kantong-kantong kertas. “Ini bukan utang. Ini titipan. Nanti kalau panen, mereka kembalikan segenggam untuk orang berikutnya.” Nara menulis dengan lidah menjulur sedikit karena berkonsentrasi: nama, tanggal, jumlah genggam. Bu Tinah memandangi tangan anaknya yang kini menuang benih warisan neneknya ke tangan orang lain, dan dadanya terasa penuh oleh sesuatu yang bukan sedih. Empat puluh tahun ia mengira tugasnya adalah menjaga kaleng itu tetap tertutup. Ternyata tugasnya adalah membukanya pada waktu yang tepat.</p>
+<p>Musim berikutnya, petak-petak padi merah bermunculan di sana-sini seperti bercak warna di hamparan hijau. Tidak banyak, tidak seragam, tetapi cukup untuk membuat orang berhenti dan bertanya. Raka yang dulu mengejek “sawah main-main” kini menjelaskan pada petani muda lain kenapa benih lokal tidak boleh habis, dengan nada yang membuat Mbok Darmi berbisik pada Bu Tinah, “Dengar itu? Persis bapaknya.” Bu Tinah pura-pura sibuk mengikat daun pisang, supaya tidak ada yang melihat matanya basah.</p>
+<p>Pada akhir musim, satu per satu tetangga mengembalikan titipan mereka: segenggam benih dari panen pertama, dibungkus daun jati, kantong kertas, bahkan saputangan. Kaleng biskuit bergambar mawar itu kembali penuh, lebih penuh dari sebelumnya, sampai tutupnya harus ditekan tiga kali. Nara menempelkan kertas kecil di tutupnya dan menulis dengan huruf besar-besar: “BENIH UNTUK DIBAGI”. Bu Tinah membaca tulisan itu setiap kali masuk lumbung, dan setiap kali pula ia tersenyum. Kaleng itu tidak lagi menyimpan masa lalu. Ia menyimpan musim depan, milik siapa saja yang mau menanamnya.</p>
+<h2>Untuk hari ini</h2>
+<p>Hari ini, bagikan satu hal baik yang selama ini hanya kamu simpan sendiri — ilmu, resep, cerita, atau sekadar waktu — kepada satu orang yang mungkin membutuhkannya. Yang dibagi dengan ikhlas jarang benar-benar habis.</p>
+<div class="pullquote">“Yang kita simpan dengan setia hari ini bisa jadi yang menyelamatkan orang lain esok pagi — asal kita berani membukanya dan membagikannya.”</div>
+
+<p class="byline">rgw</p>
+<div class="sharebox">
+<h2>Bagikan quote hari ini</h2>
+<img class="quotecard" src="2026-12-29-quote.jpg" alt="Kartu quote Kaleng Biskuit di Lumbung Padi">
+<div class="sharebtns">
+<a class="sbtn" href="2026-12-29-quote.jpg" download>Unduh gambar</a>
+<button class="sbtn" onclick="shareQuote()">Bagikan</button>
+<button class="sbtn" onclick="toggleFs()">Layar penuh</button>
+</div></div>
+<nav class="nav"><a href="2026-12-28.html">← Perjalanan Terakhir Angkot Kuning</a><a href="../">Buku Surat Harian</a><span></span></nav>
+<script>
+async function shareQuote(){
+  const url = location.origin + location.pathname.replace(/[^/]*$/, '2026-12-29-quote.jpg');
+  try {
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], '2026-12-29-quote.jpg', {type:'image/jpeg'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({files:[file], title:'Kaleng Biskuit di Lumbung Padi — Surat Harian',
+        text:'Baca cerpennya di ' + location.href});
+      return;
+    }
+  } catch(e) {}
+  if (navigator.share) navigator.share({title:'Kaleng Biskuit di Lumbung Padi — Surat Harian', url:location.href});
+  else location.href = url;
+}
+function toggleFs(){
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}
+</script>
+</main></body></html>
