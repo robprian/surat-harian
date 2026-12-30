@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lampu Terakhir di Bioskop Cahaya — Surat Harian</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Caveat:wght@400;500;600;700&family=Oooh+Baby&family=Tenor+Sans&display=swap");
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ece0cb;background-image:radial-gradient(1000px 600px at 50% -10%,#f7efdd,#ece0cb 60%);
+  color:#23221f;font-family:Alegreya,Georgia,serif;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+header{padding:22px 16px 6px;text-align:center;color:#5e2702}
+header h1{font-family:Caveat,cursive;font-size:clamp(2.4rem,6vw,3.4rem);margin:0;line-height:1;color:#8a3403}
+header p{margin:.3rem 0 0;font-style:italic;color:#8a7350}
+.stage{perspective:2200px;width:min(1060px,96vw);margin:14px auto 6px;position:relative}
+.stage::before,.stage::after{content:"";position:absolute;top:6px;bottom:6px;width:14px;z-index:0}
+.stage::before{left:-12px;border-radius:6px 0 0 6px;transform:skewY(1.2deg);
+  background:repeating-linear-gradient(90deg,#e7d9bd 0 2px,#c9b896 2px 3px);box-shadow:-6px 10px 18px rgba(0,0,0,.45)}
+.stage::after{right:-12px;border-radius:0 6px 6px 0;transform:skewY(-1.2deg);
+  background:repeating-linear-gradient(90deg,#c9b896 0 1px,#e7d9bd 1px 3px);box-shadow:6px 10px 18px rgba(0,0,0,.45)}
+@media(max-width:760px){.stage::before,.stage::after{display:none}}
+.book{position:relative;width:100%;aspect-ratio:16/10.4;max-height:76vh;z-index:1;
+  transform:rotateX(3deg);transform-style:preserve-3d;filter:drop-shadow(0 34px 44px rgba(0,0,0,.6))}
+.book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:46px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(90,60,20,.28) 42%,rgba(60,38,10,.5) 50%,rgba(90,60,20,.28) 58%,transparent);
+  pointer-events:none;z-index:40}
+@media(max-width:760px){.book{transform:none}.book::after{display:none}}
+@media(max-width:760px){.book{aspect-ratio:3/4.4;max-height:74vh}}
+.sheet{position:absolute;top:0;left:50%;width:50%;height:100%;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.25,.7,.3,1)}
+@media(max-width:760px){.sheet{left:0;width:100%;transform-origin:left center}}
+.face{position:absolute;inset:0;overflow:hidden;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.face.back{transform:rotateY(180deg);border-radius:14px 4px 4px 14px;
+  box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.face.front,.face.back{border-radius:12px}}
+.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}
+@media(max-width:760px){.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}}
+.under{position:absolute;top:0;height:100%;width:50%;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);overflow:hidden}
+.under.left{left:0;border-radius:14px 4px 4px 14px;box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+.under.right{right:0;border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.under{display:none}.under.mob{display:block;width:100%;left:0;border-radius:12px}}
+.cover{background:linear-gradient(140deg,#7a3303,#a13f04 55%,#5e2702);color:#fbeed3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border:6px double rgba(245,217,168,.65);border-radius:6px 16px 16px 6px}
+.cover .ct{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;margin:0;color:#f5d9a8}
+.cover .cs{font-style:italic;margin-top:.6rem;color:#f3ddba}
+.cover .cr{font-family:"Oooh Baby",Caveat,cursive;font-size:2.2rem;margin-top:2.2rem;color:#f5d9a8}
+.dateline{text-align:center;font-style:normal;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin:0 0 .9rem;color:#9a7b4f;font-family:'Tenor Sans',Georgia,serif}
+.title{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,3.9rem);color:#8a3403;
+  text-align:center;line-height:.95;margin:0 0 1.6rem;font-weight:600}
+.title::after{content:"❦";display:block;font-size:1.1rem;color:#c9a35f;margin-top:.7rem}
+.lead{font-size:1.18rem;font-weight:500;line-height:1.65}
+.lead::first-letter{font-family:Caveat,cursive;font-size:3.4em;float:left;line-height:.78;
+  padding:.06em .12em 0 0;color:#a13f04;font-weight:700}
+p{margin:0 0 1.15rem;font-size:1.08rem;line-height:1.72;text-align:justify;hyphens:auto}
+h2{font-family:"Tenor Sans",Georgia,serif;font-weight:400;font-size:1.35rem;letter-spacing:.06em;
+  text-transform:uppercase;color:#8a3403;margin:2rem 0 .7rem;text-align:left}
+mark{background:linear-gradient(104deg,transparent .5%,#ffe3c0 .5%,#ffe3c0 96%,transparent 96%);padding:.05em .15em;color:inherit}
+.pullquote{background:linear-gradient(160deg,#fffdf6,#fdf3df);border:1px solid #e8d9ba;
+  border-left:4px solid #c9a35f;border-radius:6px 16px 16px 6px;
+  font-family:Caveat,cursive;font-size:1.7rem;line-height:1.3;margin:1.8rem 0;padding:1.1rem 1.4rem;
+  color:#5e2702;box-shadow:0 10px 24px rgba(122,84,20,.12)}
+.byline{font-family:"Oooh Baby",Caveat,cursive;font-size:3.2rem;color:#8a3403;margin:1.6rem 0 0;text-align:right;line-height:1}
+.byline::before{content:"";display:block;width:120px;height:2px;margin:0 0 .5rem auto;
+  background:linear-gradient(90deg,transparent,#c9a35f)}
+.cover-img{width:100%;max-height:34%;object-fit:cover;border-radius:10px;display:block;margin-top:.6rem}
+.pageno{position:absolute;bottom:14px;font-size:.85rem;color:#8a7a5f;font-style:italic}
+.pageno.r{right:22px}.pageno.l{left:22px}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px dotted #c9b896}
+.toc a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .1rem;
+  color:#23221f;text-decoration:none;font-size:1rem}
+.toc a:hover{color:#a13f04}
+.toc .d{color:#6f6555;font-size:.88rem;white-space:nowrap}
+.controls{display:flex;gap:14px;align-items:center;justify-content:center;
+  padding:12px 16px 30px;color:#e8dcc4;flex-wrap:wrap}
+.controls button{background:#a13f04;color:#fff;border:0;border-radius:999px;
+  padding:.6rem 1.4rem;font-family:inherit;font-size:1rem;cursor:pointer}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls .hint{font-style:italic;color:#b7a888;font-size:.92rem}
+.zone{position:absolute;top:0;height:100%;width:18%;z-index:60;cursor:pointer}
+.zone.l{left:0}.zone.r{right:0}
+
+.sheetpage{width:min(680px,94vw);margin:26px auto 60px;padding:clamp(24px,5vw,52px);
+background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+border-radius:6px 16px 16px 6px;box-shadow:0 30px 50px rgba(0,0,0,.5),inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.4rem}
+.nav a{color:#a13f04;text-decoration:none}
+.sharebox{margin-top:2.6rem;text-align:center;border-top:1px dotted #c9b896;padding-top:1.6rem}
+.sharebox h2{text-align:center}
+.quotecard{width:min(420px,100%);border-radius:14px;box-shadow:0 16px 34px rgba(122,84,20,.28)}
+.sharebtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.sbtn{background:#a13f04;color:#fff;border:0;border-radius:999px;padding:.6rem 1.4rem;
+font-family:inherit;font-size:1rem;cursor:pointer;text-decoration:none}
+</style></head>
+<body><main class="sheetpage">
+<h1 class="title">Lampu Terakhir di Bioskop Cahaya</h1><img class="cover-img" src="2026-12-30-ilustrasi.webp" alt="">
+<p class="lead">Pada sore terakhir sebelum Bioskop Cahaya resmi tutup, Dimas masih menyapu lantai lobinya seperti biasa. Sapu ijuk itu menggeser debu, potongan karcis, dan sebiji kancing yang entah milik siapa, ke sudut dekat pot tanaman plastik. Di luar, hujan baru saja reda. Jalanan kota kecil itu mengilap memantulkan lampu-lampu toko, dan papan nama bioskop yang huruf-hurufnya tinggal separuh menyala berkedip pelan: CAH YA. Dimas menatapnya lama, lalu melanjutkan menyapu, karena kalau ia berhenti, ia harus mengakui bahwa besok ia tidak punya tempat untuk datang pagi-pagi.</p>
+<p>Dimas berumur dua puluh sembilan tahun dan sudah bekerja di bioskop itu sejak lulus SMA. Awalnya ia hanya penjaga parkir, lalu penjual karcis, lalu merangkap apa saja: menyobek karcis, membersihkan kursi, mengganti lampu lorong, bahkan sesekali menjadi suara pengumuman lewat mikrofon tua yang berdengung. Orang-orang kota itu mengenalnya bukan karena namanya, melainkan karena kalimatnya yang selalu sama di pintu masuk: “Silakan, hati-hati gelap. Kursi nomor tujuh belas agak bunyi, tapi pemandangannya paling enak.”</p>
+<p>Bioskop Cahaya hanya punya satu layar, dua ratus kursi berlapis kain merah yang sudah menipis, dan bau khas campuran karpet lembap, minyak kelapa dari berondong jagung, dan kayu tua. Dulu, kata orang-orang tua, antrean karcisnya sampai ke trotoar. Sekarang, pada malam yang ramai pun, penontonnya tidak sampai empat puluh orang. Film bisa ditonton dari telepon genggam, di kasur, sambil makan mi instan. Siapa yang masih mau kehujanan demi duduk di ruangan gelap bersama orang asing?</p>
+<p>Pemiliknya, Bu Ratna, sudah tujuh puluh satu tahun. Suaminya mendirikan bioskop itu empat puluh tahun lalu, dan sejak suaminya meninggal, Bu Ratna mempertahankannya seperti mempertahankan foto keluarga di dinding: bukan karena masih berguna, tetapi karena melepasnya terasa seperti mengkhianati. Namun atap bocor di tiga tempat, proyektor digital bekas itu sering mati di tengah film, dan bulan lalu seorang pengembang menawarkan harga yang cukup untuk biaya berobat lututnya dan modal usaha cucunya. Bu Ratna menandatangani surat kesepakatannya dengan tangan yang tidak gemetar. “Tanggal tiga puluh satu Desember malam terakhir,” katanya pada Dimas. “Setelah itu, biar jadi minimarket. Kota ini memang butuh tempat beli sabun tengah malam.”</p>
+<p>Dimas mengangguk waktu itu, seolah-olah ia orang dewasa yang mengerti hitung-hitungan. Tetapi malamnya, di kamar kosnya yang sempit, ia duduk lama menatap seragam kerjanya yang tergantung di paku. Ia teringat pertama kali menonton film di Cahaya, umur delapan tahun, digandeng ayahnya yang kini sudah tiada. Ia teringat gadis yang dulu ia sukai, yang kini sudah menikah di kota lain, pernah duduk di kursi nomor tujuh belas dan tertawa sampai menangis. Bioskop itu menyimpan terlalu banyak versi dirinya. Bagaimana caranya mengucapkan selamat tinggal pada sebuah ruangan?</p>
+<p>Pak Karso, operator proyektor yang sudah bekerja di sana lebih lama daripada umur Dimas, menepuk bahunya keesokan hari. “Jangan murung begitu. Mesin saja kalau mau dimatikan, dimatikan baik-baik. Kita putar film terakhir yang pantas.” “Film apa, Pak?” tanya Dimas. Pak Karso menyeringai, menunjukkan gigi yang tinggal beberapa. “Yang dulu membuat orang-orang kota ini jatuh cinta sama tempat ini. Masih kusimpan salinannya. Film lama, hitam putih separuh, tapi hatinya berwarna.”</p>
+<p>Kabar penutupan itu menyebar lebih cepat daripada yang Dimas duga. Salsa, anak SMA yang setiap Jumat membantu melukis poster di papan tripleks, datang membawa cat dan ide yang meledak-ledak. “Kita buat malam perpisahan, Kak. Bukan malam sedih. Kita undang semua orang yang pernah punya kenangan di sini. Tulis di poster: bawa cerita, bukan cuma uang karcis.” Dimas tertawa ragu. “Memangnya ada yang mau datang?” Salsa menatapnya seperti menatap orang yang baru bangun tidur. “Kak, orang-orang itu tidak datang karena filmnya. Mereka datang karena dulu mereka pernah jadi seseorang di ruangan ini.”</p>
+<p>Maka selama seminggu terakhir, Dimas dan Salsa berkeliling. Mereka menempel poster lukisan tangan di warung kopi, di bengkel, di papan pengumuman masjid, di etalase toko kain. Mereka mendatangi Bu Haji Aminah yang dulu berjualan kacang rebus di depan bioskop. Mereka mengunjungi pasangan suami istri yang dulu berkenalan di antrean karcis tahun 1998 dan sekarang punya tiga anak. Mereka bahkan menelepon mantan penjaga karcis yang sudah pindah ke Surabaya. Setiap orang yang ditemui selalu mengawali dengan kalimat yang sama: “Wah, Cahaya mau tutup?” lalu bercerita panjang, seolah-olah kenangan itu selama ini hanya menunggu ditanya.</p>
+<p>Bu Ratna awalnya tidak senang. “Jangan membuatku berubah pikiran, Mas Dimas,” katanya sambil menghitung uang di laci. “Surat sudah kutandatangani.” “Saya tidak mengubah pikiran Ibu,” jawab Dimas pelan. “Saya cuma ingin malam terakhirnya tidak sepi. Biar Ibu tahu, tempat ini pernah berarti.” Bu Ratna diam lama. Tangannya berhenti menghitung. “Suamiku dulu bilang, bioskop itu bukan gedung. Bioskop itu janji bahwa malam ini, kita tidak sendirian.” Ia menutup laci. “Baik. Satu malam. Jangan membuatku menangis di depan orang.”</p>
+<p>Pada malam tanggal tiga puluh satu, hujan turun sejak sore, tipis dan sabar. Dimas sudah pasrah. Ia berdiri di loket dengan karcis-karcis kertas yang dicetak khusus, bergambar lampu proyektor kecil, dan membayangkan ruangan yang hanya diisi sepuluh orang. Pak Karso di ruang proyektor menyalakan mesin, membiarkannya berdengung seperti lebah tua yang bangun. Salsa menggantungkan lampu-lampu kecil di lobi dan menata meja berisi buku tamu, tempat orang menuliskan kenangannya. “Kalau tidak ada yang datang, kita tulis sendiri,” katanya, berusaha terdengar yakin.</p>
+<p>Lalu, satu per satu, mereka datang. Bu Haji Aminah datang dengan payung dan sebakul kacang rebus, “gratis, seperti dulu”. Pasangan yang berkenalan di antrean karcis itu datang menggandeng anak bungsu mereka dan langsung mencari kursi tempat mereka dulu duduk. Tukang becak yang dulu mangkal di depan bioskop datang memakai kemeja terbaiknya. Guru-guru, pegawai kecamatan, anak-anak muda yang biasanya menonton dari telepon — mereka masuk sambil mengibaskan air hujan dari jaket, tertawa, saling menyapa orang yang sudah lama tidak ditemui. Antrean di loket Dimas memanjang sampai ke trotoar, seperti cerita orang-orang tua yang selama ini hanya ia dengar.</p>
+<p>Dimas menyobek karcis dengan tangan yang sedikit gemetar. “Silakan, hati-hati gelap,” katanya berulang-ulang, dan setiap kali kalimat itu keluar, ada saja yang menjawab, “Kursi tujuh belas masih bunyi, Mas?” Ruangan yang biasanya hanya terisi seperempat, malam itu penuh. Dua ratus kursi, dan masih ada yang berdiri di belakang sambil memegang gelas teh. Ketika lampu dimatikan dan cahaya proyektor menembus gelap di atas kepala mereka, terdengar helaan napas bersama, seperti ruangan itu sendiri ikut bernapas lega.</p>
+<p>Filmnya memang tua. Gambarnya kadang bergetar, suaranya kadang hilang setengah detik. Tetapi tidak ada yang mengeluh. Orang-orang tertawa di tempat yang sama, terdiam di tempat yang sama, dan pada adegan perpisahan di stasiun, Dimas mendengar isak kecil dari berbagai sudut, termasuk dari kursi tempat Bu Ratna duduk di barisan paling belakang. Ia tidak menoleh. Ia membiarkan Bu Ratna menangis dengan caranya sendiri, dalam gelap yang baik hati, di antara orang-orang yang juga pernah kehilangan sesuatu.</p>
+<p>Setelah film selesai dan lampu menyala, tidak ada yang langsung pulang. Salsa membacakan beberapa tulisan dari buku tamu lewat mikrofon yang berdengung: tentang kencan pertama, tentang ayah yang sudah tiada, tentang malam ketika listrik padam dan Pak Karso menyuruh semua orang menyanyi sampai lampu kembali. Orang-orang tertawa dan bertepuk tangan. Lalu Bu Ratna berdiri. Ruangan menjadi senyap. Ia memegang mikrofon dengan dua tangan, seperti memegang sesuatu yang rapuh.</p>
+<p>“Saya sudah menandatangani surat untuk menjual tempat ini,” katanya. “Saya tidak akan membatalkannya. Lutut saya sudah tua, dan kota ini memang berubah.” Beberapa orang menunduk. “Tetapi malam ini saya belajar sesuatu dari anak-anak muda ini. Yang saya jual itu gedungnya. Kenangannya tidak ikut terjual.” Ia menoleh pada Dimas dan Salsa. “Pengembang itu setuju menyisakan satu ruangan di lantai dua untuk komunitas. Kecil saja. Cukup untuk layar tancap dan dua puluh kursi lipat. Kalau kalian mau mengurusnya, setiap Jumat malam, silakan. Namanya tetap Cahaya.”</p>
+<p>Sorak yang meledak malam itu bukan sorak kemenangan besar. Ia lebih mirip lega yang menemukan jalan keluar. Dimas tertawa sambil mengusap mata dengan punggung tangan. Pak Karso turun dari ruang proyektor dan berkata, “Dua puluh kursi lipat. Mesinku muat. Aku masih bisa kerja, berarti.” Salsa sudah sibuk membayangkan poster pertama. Bu Haji Aminah membagikan sisa kacang rebusnya seperti membagikan hadiah. Di luar, hujan sudah berhenti, dan papan nama yang berkedip itu untuk sesaat menyala utuh: CAHAYA, sebelum kembali berkedip, seolah ikut mengedipkan mata.</p>
+<p>Malam itu Dimas pulang paling akhir. Ia mematikan lampu lobi, mengunci pintu, dan berdiri sebentar di trotoar yang basah. Bioskop Cahaya memang akan berubah menjadi minimarket, dan tidak ada keajaiban yang membatalkannya. Tetapi Jumat depan, di ruangan kecil di lantai dua, dua puluh kursi lipat akan dibuka, proyektor tua akan berdengung lagi, dan orang-orang akan datang membawa cerita mereka. Dimas tersenyum. Ternyata selamat tinggal tidak selalu berarti selesai. Kadang ia hanya berarti berpindah ruangan, membawa lampunya ikut serta.</p>
+<h2>Untuk hari ini</h2>
+<p>Hari ini, datangi atau hubungi satu tempat — atau satu orang — yang pernah berarti bagimu sebelum ia berubah. Ucapkan terima kasih selagi masih ada waktu; kenangan yang disapa jarang benar-benar hilang.</p>
+<div class="pullquote">“Yang membuat sebuah tempat tetap hidup bukanlah lampunya, melainkan orang-orang yang masih mau datang dan duduk bersama dalam gelap.”</div>
+
+<p class="byline">rgw</p>
+<div class="sharebox">
+<h2>Bagikan quote hari ini</h2>
+<img class="quotecard" src="2026-12-30-quote.jpg" alt="Kartu quote Lampu Terakhir di Bioskop Cahaya">
+<div class="sharebtns">
+<a class="sbtn" href="2026-12-30-quote.jpg" download>Unduh gambar</a>
+<button class="sbtn" onclick="shareQuote()">Bagikan</button>
+<button class="sbtn" onclick="toggleFs()">Layar penuh</button>
+</div></div>
+<nav class="nav"><a href="2026-12-29.html">← Kaleng Biskuit di Lumbung Padi</a><a href="../">Buku Surat Harian</a><span></span></nav>
+<script>
+async function shareQuote(){
+  const url = location.origin + location.pathname.replace(/[^/]*$/, '2026-12-30-quote.jpg');
+  try {
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], '2026-12-30-quote.jpg', {type:'image/jpeg'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({files:[file], title:'Lampu Terakhir di Bioskop Cahaya — Surat Harian',
+        text:'Baca cerpennya di ' + location.href});
+      return;
+    }
+  } catch(e) {}
+  if (navigator.share) navigator.share({title:'Lampu Terakhir di Bioskop Cahaya — Surat Harian', url:location.href});
+  else location.href = url;
+}
+function toggleFs(){
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}
+</script>
+</main></body></html>
