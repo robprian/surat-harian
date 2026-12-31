@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kursi Kedua di Pangkas Rambut Darma — Surat Harian</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Caveat:wght@400;500;600;700&family=Oooh+Baby&family=Tenor+Sans&display=swap");
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ece0cb;background-image:radial-gradient(1000px 600px at 50% -10%,#f7efdd,#ece0cb 60%);
+  color:#23221f;font-family:Alegreya,Georgia,serif;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+header{padding:22px 16px 6px;text-align:center;color:#5e2702}
+header h1{font-family:Caveat,cursive;font-size:clamp(2.4rem,6vw,3.4rem);margin:0;line-height:1;color:#8a3403}
+header p{margin:.3rem 0 0;font-style:italic;color:#8a7350}
+.stage{perspective:2200px;width:min(1060px,96vw);margin:14px auto 6px;position:relative}
+.stage::before,.stage::after{content:"";position:absolute;top:6px;bottom:6px;width:14px;z-index:0}
+.stage::before{left:-12px;border-radius:6px 0 0 6px;transform:skewY(1.2deg);
+  background:repeating-linear-gradient(90deg,#e7d9bd 0 2px,#c9b896 2px 3px);box-shadow:-6px 10px 18px rgba(0,0,0,.45)}
+.stage::after{right:-12px;border-radius:0 6px 6px 0;transform:skewY(-1.2deg);
+  background:repeating-linear-gradient(90deg,#c9b896 0 1px,#e7d9bd 1px 3px);box-shadow:6px 10px 18px rgba(0,0,0,.45)}
+@media(max-width:760px){.stage::before,.stage::after{display:none}}
+.book{position:relative;width:100%;aspect-ratio:16/10.4;max-height:76vh;z-index:1;
+  transform:rotateX(3deg);transform-style:preserve-3d;filter:drop-shadow(0 34px 44px rgba(0,0,0,.6))}
+.book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:46px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(90,60,20,.28) 42%,rgba(60,38,10,.5) 50%,rgba(90,60,20,.28) 58%,transparent);
+  pointer-events:none;z-index:40}
+@media(max-width:760px){.book{transform:none}.book::after{display:none}}
+@media(max-width:760px){.book{aspect-ratio:3/4.4;max-height:74vh}}
+.sheet{position:absolute;top:0;left:50%;width:50%;height:100%;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.25,.7,.3,1)}
+@media(max-width:760px){.sheet{left:0;width:100%;transform-origin:left center}}
+.face{position:absolute;inset:0;overflow:hidden;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.face.back{transform:rotateY(180deg);border-radius:14px 4px 4px 14px;
+  box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.face.front,.face.back{border-radius:12px}}
+.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}
+@media(max-width:760px){.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}}
+.under{position:absolute;top:0;height:100%;width:50%;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);overflow:hidden}
+.under.left{left:0;border-radius:14px 4px 4px 14px;box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+.under.right{right:0;border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.under{display:none}.under.mob{display:block;width:100%;left:0;border-radius:12px}}
+.cover{background:linear-gradient(140deg,#7a3303,#a13f04 55%,#5e2702);color:#fbeed3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border:6px double rgba(245,217,168,.65);border-radius:6px 16px 16px 6px}
+.cover .ct{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;margin:0;color:#f5d9a8}
+.cover .cs{font-style:italic;margin-top:.6rem;color:#f3ddba}
+.cover .cr{font-family:"Oooh Baby",Caveat,cursive;font-size:2.2rem;margin-top:2.2rem;color:#f5d9a8}
+.dateline{text-align:center;font-style:normal;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin:0 0 .9rem;color:#9a7b4f;font-family:'Tenor Sans',Georgia,serif}
+.title{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,3.9rem);color:#8a3403;
+  text-align:center;line-height:.95;margin:0 0 1.6rem;font-weight:600}
+.title::after{content:"❦";display:block;font-size:1.1rem;color:#c9a35f;margin-top:.7rem}
+.lead{font-size:1.18rem;font-weight:500;line-height:1.65}
+.lead::first-letter{font-family:Caveat,cursive;font-size:3.4em;float:left;line-height:.78;
+  padding:.06em .12em 0 0;color:#a13f04;font-weight:700}
+p{margin:0 0 1.15rem;font-size:1.08rem;line-height:1.72;text-align:justify;hyphens:auto}
+h2{font-family:"Tenor Sans",Georgia,serif;font-weight:400;font-size:1.35rem;letter-spacing:.06em;
+  text-transform:uppercase;color:#8a3403;margin:2rem 0 .7rem;text-align:left}
+mark{background:linear-gradient(104deg,transparent .5%,#ffe3c0 .5%,#ffe3c0 96%,transparent 96%);padding:.05em .15em;color:inherit}
+.pullquote{background:linear-gradient(160deg,#fffdf6,#fdf3df);border:1px solid #e8d9ba;
+  border-left:4px solid #c9a35f;border-radius:6px 16px 16px 6px;
+  font-family:Caveat,cursive;font-size:1.7rem;line-height:1.3;margin:1.8rem 0;padding:1.1rem 1.4rem;
+  color:#5e2702;box-shadow:0 10px 24px rgba(122,84,20,.12)}
+.byline{font-family:"Oooh Baby",Caveat,cursive;font-size:3.2rem;color:#8a3403;margin:1.6rem 0 0;text-align:right;line-height:1}
+.byline::before{content:"";display:block;width:120px;height:2px;margin:0 0 .5rem auto;
+  background:linear-gradient(90deg,transparent,#c9a35f)}
+.cover-img{width:100%;max-height:34%;object-fit:cover;border-radius:10px;display:block;margin-top:.6rem}
+.pageno{position:absolute;bottom:14px;font-size:.85rem;color:#8a7a5f;font-style:italic}
+.pageno.r{right:22px}.pageno.l{left:22px}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px dotted #c9b896}
+.toc a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .1rem;
+  color:#23221f;text-decoration:none;font-size:1rem}
+.toc a:hover{color:#a13f04}
+.toc .d{color:#6f6555;font-size:.88rem;white-space:nowrap}
+.controls{display:flex;gap:14px;align-items:center;justify-content:center;
+  padding:12px 16px 30px;color:#e8dcc4;flex-wrap:wrap}
+.controls button{background:#a13f04;color:#fff;border:0;border-radius:999px;
+  padding:.6rem 1.4rem;font-family:inherit;font-size:1rem;cursor:pointer}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls .hint{font-style:italic;color:#b7a888;font-size:.92rem}
+.zone{position:absolute;top:0;height:100%;width:18%;z-index:60;cursor:pointer}
+.zone.l{left:0}.zone.r{right:0}
+
+.sheetpage{width:min(680px,94vw);margin:26px auto 60px;padding:clamp(24px,5vw,52px);
+background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+border-radius:6px 16px 16px 6px;box-shadow:0 30px 50px rgba(0,0,0,.5),inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.4rem}
+.nav a{color:#a13f04;text-decoration:none}
+.sharebox{margin-top:2.6rem;text-align:center;border-top:1px dotted #c9b896;padding-top:1.6rem}
+.sharebox h2{text-align:center}
+.quotecard{width:min(420px,100%);border-radius:14px;box-shadow:0 16px 34px rgba(122,84,20,.28)}
+.sharebtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.sbtn{background:#a13f04;color:#fff;border:0;border-radius:999px;padding:.6rem 1.4rem;
+font-family:inherit;font-size:1rem;cursor:pointer;text-decoration:none}
+</style></head>
+<body><main class="sheetpage">
+<h1 class="title">Kursi Kedua di Pangkas Rambut Darma</h1><img class="cover-img" src="2026-12-31-ilustrasi.webp" alt="">
+<p class="lead">Di kios pangkas rambut Pak Darma ada dua kursi. Kursi pertama, yang kulitnya sudah retak di sandaran kepala, dipakai setiap hari. Kursi kedua, yang menghadap cermin yang sama tetapi sedikit lebih dekat ke jendela, sudah tiga tahun tidak diduduki siapa pun. Bukan karena rusak. Pak Darma sendiri yang melarang. “Itu kursi orang yang sedang ditunggu,” katanya setiap kali ada pelanggan baru yang hendak duduk di sana. “Silakan yang ini saja. Yang ini lebih enak, tidak goyang.”</p>
+<p>Pak Darma berumur tujuh puluh satu tahun dan sudah memangkas rambut di kios sempit di ujung gang pasar itu selama empat puluh tiga tahun. Tangannya dulu terkenal paling tenang sekecamatan. Anak-anak yang menangis di pangkuan ibunya bisa diam hanya karena ia bersiul pelan sambil bekerja. Sekarang, pada pagi-pagi tertentu, tangannya gemetar halus, seperti daun yang disentuh angin. Ia menyembunyikannya dengan cara yang ia bisa: memegang gunting lebih erat, bekerja lebih pelan, dan menolak pelanggan yang meminta model yang rumit. “Model anak muda sekarang saya sudah tidak hafal,” katanya, padahal yang ia maksud adalah: saya takut melukai orang.</p>
+<p>Kursi kedua itu dulu kursi anaknya, Raka. Sejak kecil Raka duduk di sana setiap Minggu pagi, kakinya yang belum sampai ke lantai bergoyang-goyang, sementara ayahnya memangkas rambutnya sambil bercerita tentang pelanggan-pelanggan aneh minggu itu. Raka tumbuh di kios itu: menyapu rambut yang jatuh, mengasah pisau cukur, belajar memegang gunting dari tangan ayahnya yang besar dan sabar. Pak Darma membayangkan suatu hari papan nama kios itu akan berganti tulisan, atau setidaknya bertambah satu nama di bawah namanya. Ia tidak pernah mengucapkan bayangan itu keras-keras. Ia menyimpannya seperti menyimpan uang di laci: yakin akan ada waktunya dibuka.</p>
+<p>Waktu itu tidak pernah datang. Raka, setelah lulus sekolah, berkata ia ingin bekerja di kota, di perusahaan logistik, memakai seragam dan punya gaji tetap. “Bapak tidak capek berdiri terus?” katanya waktu itu, dan kalimat yang sebenarnya biasa saja itu terdengar di telinga Pak Darma seperti vonis. Ia menjawab lebih keras daripada yang ia maksudkan. “Kalau semua orang maunya gaji tetap, siapa yang memangkas rambut orang kampung ini?” Raka diam. Pak Darma melanjutkan, dan kata-kata berikutnya adalah yang paling ia sesali selama tiga tahun ini: “Pergi saja. Tapi jangan pulang hanya untuk minta uang.”</p>
+<p>Raka pergi. Ia tidak pernah minta uang. Ia juga, selama tiga tahun, hampir tidak pernah pulang. Telepon hanya pada hari raya, singkat dan sopan, seperti menelepon kenalan jauh. Pak Darma mendengar dari tetangga bahwa Raka sudah menikah di kota, sudah punya anak laki-laki. Ia mendengar kabar itu sambil memangkas rambut orang, dan guntingnya berhenti sepersekian detik di udara. Malamnya ia duduk lama di kursi kedua, menghadap cermin, menatap wajahnya sendiri yang menua. “Rambut yang salah potong bisa tumbuh lagi,” gumamnya, mengulang kalimat ayahnya dulu. “Kata maaf yang tidak pernah diucapkan, tidak.”</p>
+<p>Pagi terakhir tahun itu, kios Pak Darma ramai sejak matahari belum tinggi. Orang-orang ingin tampil rapi menyambut tahun baru: bapak-bapak yang mau foto keluarga, remaja yang mau kumpul dengan teman, seorang pemuda bernama Fajar yang duduk di kursi pertama dengan wajah tegang seperti hendak ujian. “Pak, yang rapi ya. Besok saya mau melamar,” katanya. Pak Darma tersenyum, menyampirkan kain di lehernya. “Melamar itu bukan soal rambut, Nak. Tapi rambut yang rapi membantu orang berani membuka mulut.” Fajar tertawa, tegangnya berkurang separuh. Gunting Pak Darma bergerak pelan dan pasti, dan untuk sesaat ia merasa tangannya kembali seperti dulu.</p>
+<p>Bu Lastri, pemilik warung sebelah, datang mengantar teh seperti biasa dan berdiri di pintu sambil berkacak pinggang. “Darma, tahun depan kios ini masih buka, kan? Kemarin saya dengar dari yang punya ruko, sewanya naik lagi.” Pak Darma tidak langsung menjawab. Ia menyikat sisa rambut dari leher Fajar. “Saya sudah tua, Las. Tangan sudah tidak bisa diajak kerja sama tiap hari.” Bu Lastri menatap kursi kedua, lalu menatapnya. “Kamu itu bukan capek kerja. Kamu capek menunggu orang yang tidak kamu telepon.” Ia meletakkan tehnya dan pergi, meninggalkan kalimat itu menggantung di udara bersama bau minyak rambut dan bedak.</p>
+<p>Sepanjang hari kalimat Bu Lastri itu berputar di kepala Pak Darma, seiring bunyi gunting dan dengung alat cukur. Ia memangkas rambut Pak Haji yang selalu bercerita tentang cucunya, rambut anak kecil yang tertidur di tengah-tengah, rambut seorang sopir angkot yang besok pagi-pagi harus berangkat dan ingin terlihat segar. Setiap pelanggan pulang dengan kepala lebih ringan. Hanya kepalanya sendiri yang terasa makin berat. Di laci mejanya ada telepon genggam tua dengan nomor Raka tersimpan di dalamnya. Ia sudah ratusan kali membuka kontak itu, menatapnya, lalu menutupnya lagi, seperti orang yang berdiri di depan pintu rumah sendiri tetapi lupa membawa kunci.</p>
+<p>Menjelang sore, hujan turun sebentar, lalu berhenti, meninggalkan bau tanah basah dan jalanan yang mengilap. Pelanggan mulai sepi. Pak Darma menyapu rambut-rambut yang jatuh ke sudut, seperti yang dulu dilakukan Raka, dan punggungnya protes. Ia sedang membungkuk mengambil pengki ketika bel pintu kios berbunyi. Ia mengira Fajar kembali, mungkin ada yang kurang rapi. Tetapi suara yang masuk adalah suara anak kecil, riang dan tidak sabar: “Kakek! Kata Ayah, Kakek bisa potong rambutku biar ganteng!”</p>
+<p>Pak Darma menegakkan badan perlahan. Di pintu berdiri seorang anak laki-laki berumur sekitar empat tahun, rambutnya gondrong menutupi telinga, matanya persis mata Raka waktu kecil. Di belakangnya, memegang bahu anak itu dengan tangan yang ragu-ragu, berdirilah Raka. Lebih tua, lebih kurus, ada garis lelah di wajahnya yang dulu tidak ada. “Pak,” katanya. Hanya itu. Satu kata, setelah tiga tahun. Kios yang sempit itu tiba-tiba terasa sangat sunyi, sampai-sampai Pak Darma bisa mendengar detak jam dinding dan napasnya sendiri.</p>
+<p>“Namanya Bimo,” kata Raka, buru-buru, seperti takut sunyi itu pecah dengan cara yang salah. “Umur empat tahun. Belum pernah potong rambut di tempat pangkas. Ibunya biasanya yang memotong di rumah, tapi Bimo dengar cerita tentang kios Kakeknya terus, jadi...” Ia berhenti. Pak Darma menatap cucunya, lalu menatap kursi kedua. Kursi yang tiga tahun ia jaga tetap kosong. Ia berjalan ke sana, mengelap debunya dengan kain bersih, dan menepuk sandarannya pelan. “Sini, Bimo. Ini kursi khusus. Dulu Ayahmu duduk di sini setiap Minggu. Kakinya juga belum sampai lantai, sama seperti kamu.”</p>
+<p>Bimo naik ke kursi itu dengan bangga, kakinya bergoyang-goyang persis seperti Raka dulu, dan Pak Darma harus berhenti sebentar untuk mengerjapkan mata. Ia menyampirkan kain kecil di leher cucunya. Tangannya, yang pagi tadi gemetar, entah mengapa sore itu tenang. Guntingnya bergerak mengikuti bentuk kepala kecil itu, sementara Bimo bercerita tanpa henti tentang kucing tetangga dan sepeda barunya. Raka berdiri di belakang kursi, menatap cermin, menatap ayahnya bekerja. Di cermin itu, tiga generasi berdiri dalam satu bingkai, dan tidak ada satu pun dari mereka yang berani mengucapkannya keras-keras.</p>
+<p>Ketika potongan itu selesai dan Bimo berputar-putar di depan cermin sambil tertawa, Pak Darma meletakkan guntingnya. Ia menoleh pada Raka. Kata-kata yang sudah tiga tahun ia simpan ternyata tidak perlu disusun rapi. “Raka,” katanya, suaranya serak. “Bapak minta maaf. Dulu Bapak bicara seperti orang yang tidak takut kehilangan, padahal Bapak takut sekali. Bapak takut kios ini sepi, takut tidak ada yang meneruskan, takut jadi tua sendirian. Tapi yang Bapak ucapkan malah yang paling menyakitkan. Itu salah Bapak.”</p>
+<p>Raka menunduk. Bahunya bergerak kecil. “Saya juga, Pak,” katanya akhirnya. “Saya pergi sambil marah, lalu gengsi untuk pulang. Setiap tahun saya bilang, nanti saja, tunggu Bapak yang telepon duluan. Padahal saya tahu Bapak tidak akan telepon. Bapak memang begitu orangnya.” Ia tertawa pendek di tengah air mata. “Bimo yang akhirnya memaksa. Dia bilang, kalau Kakek punya kursi khusus, kenapa saya tidak pernah diajak duduk?” Pak Darma ikut tertawa, dan tawa itu, setelah tiga tahun, terdengar seperti pintu yang akhirnya dibuka dari dalam.</p>
+<p>Malam itu, sebelum kembang api pertama meledak di langit kampung, mereka bertiga makan di warung Bu Lastri, yang pura-pura tidak terharu sambil menambah lauk di piring Bimo tanpa diminta. Raka bercerita tentang pekerjaannya, tentang istrinya yang menitipkan salam dan kue kering di tas. Pak Darma bercerita tentang sewa kios yang naik dan tangannya yang mulai gemetar. Lalu Raka berkata, hati-hati, “Pak, saya tidak bisa pindah pulang. Pekerjaan saya di kota. Tapi saya bisa pulang sebulan sekali, dan...” Ia menatap kios ayahnya di seberang gang. “Kalau Bapak mau, biar saya yang urus perpanjangan sewanya. Dan carikan anak muda yang mau belajar memangkas di sini, biar Bapak tidak berdiri sendirian tiap hari. Bapak cukup mengawasi dan bersiul.”</p>
+<p>Pak Darma menatap cucunya yang sudah mengantuk di pangkuan ayahnya, rambut barunya rapi, pipinya menempel di bahu Raka. Ia memikirkan kursi kedua yang hari ini akhirnya diduduki lagi, bukan oleh orang yang ia tunggu, melainkan oleh orang yang datang setelahnya, membawa yang ia tunggu ikut serta. “Baik,” katanya. “Tapi satu syarat. Setiap Bimo pulang, kursi itu kursinya. Dan kamu, Raka, jangan duduk di kursi pelanggan. Kamu duduk di kursi pertama. Biar Bapak yang potong. Rambutmu sudah tidak karuan.” Raka tertawa. Di atas atap-atap kampung, kembang api pertama pecah menjadi bunga cahaya, dan untuk pertama kalinya dalam tiga tahun, Pak Darma menyambut tahun baru tanpa merasa ada yang tertinggal di tahun yang lama.</p>
+<h2>Untuk hari ini</h2>
+<p>Hari ini, sebelum tahun berganti, ucapkan satu kata maaf atau terima kasih yang sudah lama kamu simpan. Tidak perlu panjang, tidak perlu sempurna — cukup sampai, selagi orangnya masih bisa mendengarnya.</p>
+<div class="pullquote">“Rambut yang salah potong bisa tumbuh lagi. Kata maaf yang tidak pernah diucapkan, tidak.”</div>
+
+<p class="byline">rgw</p>
+<div class="sharebox">
+<h2>Bagikan quote hari ini</h2>
+<img class="quotecard" src="2026-12-31-quote.jpg" alt="Kartu quote Kursi Kedua di Pangkas Rambut Darma">
+<div class="sharebtns">
+<a class="sbtn" href="2026-12-31-quote.jpg" download>Unduh gambar</a>
+<button class="sbtn" onclick="shareQuote()">Bagikan</button>
+<button class="sbtn" onclick="toggleFs()">Layar penuh</button>
+</div></div>
+<nav class="nav"><a href="2026-12-30.html">← Lampu Terakhir di Bioskop Cahaya</a><a href="../">Buku Surat Harian</a><span></span></nav>
+<script>
+async function shareQuote(){
+  const url = location.origin + location.pathname.replace(/[^/]*$/, '2026-12-31-quote.jpg');
+  try {
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], '2026-12-31-quote.jpg', {type:'image/jpeg'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({files:[file], title:'Kursi Kedua di Pangkas Rambut Darma — Surat Harian',
+        text:'Baca cerpennya di ' + location.href});
+      return;
+    }
+  } catch(e) {}
+  if (navigator.share) navigator.share({title:'Kursi Kedua di Pangkas Rambut Darma — Surat Harian', url:location.href});
+  else location.href = url;
+}
+function toggleFs(){
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}
+</script>
+</main></body></html>
