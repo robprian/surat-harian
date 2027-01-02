@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rol Film Terakhir di Studio Foto Bahagia — Surat Harian</title>
+<style>@import url("https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&family=Caveat:wght@400;500;600;700&family=Oooh+Baby&family=Tenor+Sans&display=swap");
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ece0cb;background-image:radial-gradient(1000px 600px at 50% -10%,#f7efdd,#ece0cb 60%);
+  color:#23221f;font-family:Alegreya,Georgia,serif;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+header{padding:22px 16px 6px;text-align:center;color:#5e2702}
+header h1{font-family:Caveat,cursive;font-size:clamp(2.4rem,6vw,3.4rem);margin:0;line-height:1;color:#8a3403}
+header p{margin:.3rem 0 0;font-style:italic;color:#8a7350}
+.stage{perspective:2200px;width:min(1060px,96vw);margin:14px auto 6px;position:relative}
+.stage::before,.stage::after{content:"";position:absolute;top:6px;bottom:6px;width:14px;z-index:0}
+.stage::before{left:-12px;border-radius:6px 0 0 6px;transform:skewY(1.2deg);
+  background:repeating-linear-gradient(90deg,#e7d9bd 0 2px,#c9b896 2px 3px);box-shadow:-6px 10px 18px rgba(0,0,0,.45)}
+.stage::after{right:-12px;border-radius:0 6px 6px 0;transform:skewY(-1.2deg);
+  background:repeating-linear-gradient(90deg,#c9b896 0 1px,#e7d9bd 1px 3px);box-shadow:6px 10px 18px rgba(0,0,0,.45)}
+@media(max-width:760px){.stage::before,.stage::after{display:none}}
+.book{position:relative;width:100%;aspect-ratio:16/10.4;max-height:76vh;z-index:1;
+  transform:rotateX(3deg);transform-style:preserve-3d;filter:drop-shadow(0 34px 44px rgba(0,0,0,.6))}
+.book::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:46px;transform:translateX(-50%);
+  background:linear-gradient(90deg,transparent,rgba(90,60,20,.28) 42%,rgba(60,38,10,.5) 50%,rgba(90,60,20,.28) 58%,transparent);
+  pointer-events:none;z-index:40}
+@media(max-width:760px){.book{transform:none}.book::after{display:none}}
+@media(max-width:760px){.book{aspect-ratio:3/4.4;max-height:74vh}}
+.sheet{position:absolute;top:0;left:50%;width:50%;height:100%;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .85s cubic-bezier(.25,.7,.3,1)}
+@media(max-width:760px){.sheet{left:0;width:100%;transform-origin:left center}}
+.face{position:absolute;inset:0;overflow:hidden;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.front{border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.face.back{transform:rotateY(180deg);border-radius:14px 4px 4px 14px;
+  box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.face.front,.face.back{border-radius:12px}}
+.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}
+@media(max-width:760px){.sheet.flipped{transform:rotateY(-180deg)}
+.sheet .face::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(90,60,20,.35),transparent 22%,transparent 78%,rgba(90,60,20,.18))}}
+.under{position:absolute;top:0;height:100%;width:50%;padding:clamp(18px,3.4vw,44px);
+  background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);overflow:hidden}
+.under.left{left:0;border-radius:14px 4px 4px 14px;box-shadow:inset -18px 0 28px -18px rgba(90,60,20,.45)}
+.under.right{right:0;border-radius:4px 14px 14px 4px;box-shadow:inset 18px 0 28px -18px rgba(90,60,20,.45)}
+@media(max-width:760px){.under{display:none}.under.mob{display:block;width:100%;left:0;border-radius:12px}}
+.cover{background:linear-gradient(140deg,#7a3303,#a13f04 55%,#5e2702);color:#fbeed3;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  border:6px double rgba(245,217,168,.65);border-radius:6px 16px 16px 6px}
+.cover .ct{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,4.4rem);line-height:1;margin:0;color:#f5d9a8}
+.cover .cs{font-style:italic;margin-top:.6rem;color:#f3ddba}
+.cover .cr{font-family:"Oooh Baby",Caveat,cursive;font-size:2.2rem;margin-top:2.2rem;color:#f5d9a8}
+.dateline{text-align:center;font-style:normal;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;margin:0 0 .9rem;color:#9a7b4f;font-family:'Tenor Sans',Georgia,serif}
+.title{font-family:Caveat,cursive;font-size:clamp(2.6rem,7vw,3.9rem);color:#8a3403;
+  text-align:center;line-height:.95;margin:0 0 1.6rem;font-weight:600}
+.title::after{content:"❦";display:block;font-size:1.1rem;color:#c9a35f;margin-top:.7rem}
+.lead{font-size:1.18rem;font-weight:500;line-height:1.65}
+.lead::first-letter{font-family:Caveat,cursive;font-size:3.4em;float:left;line-height:.78;
+  padding:.06em .12em 0 0;color:#a13f04;font-weight:700}
+p{margin:0 0 1.15rem;font-size:1.08rem;line-height:1.72;text-align:justify;hyphens:auto}
+h2{font-family:"Tenor Sans",Georgia,serif;font-weight:400;font-size:1.35rem;letter-spacing:.06em;
+  text-transform:uppercase;color:#8a3403;margin:2rem 0 .7rem;text-align:left}
+mark{background:linear-gradient(104deg,transparent .5%,#ffe3c0 .5%,#ffe3c0 96%,transparent 96%);padding:.05em .15em;color:inherit}
+.pullquote{background:linear-gradient(160deg,#fffdf6,#fdf3df);border:1px solid #e8d9ba;
+  border-left:4px solid #c9a35f;border-radius:6px 16px 16px 6px;
+  font-family:Caveat,cursive;font-size:1.7rem;line-height:1.3;margin:1.8rem 0;padding:1.1rem 1.4rem;
+  color:#5e2702;box-shadow:0 10px 24px rgba(122,84,20,.12)}
+.byline{font-family:"Oooh Baby",Caveat,cursive;font-size:3.2rem;color:#8a3403;margin:1.6rem 0 0;text-align:right;line-height:1}
+.byline::before{content:"";display:block;width:120px;height:2px;margin:0 0 .5rem auto;
+  background:linear-gradient(90deg,transparent,#c9a35f)}
+.cover-img{width:100%;max-height:34%;object-fit:cover;border-radius:10px;display:block;margin-top:.6rem}
+.pageno{position:absolute;bottom:14px;font-size:.85rem;color:#8a7a5f;font-style:italic}
+.pageno.r{right:22px}.pageno.l{left:22px}
+.toc{list-style:none;padding:0;margin:0}
+.toc li{border-bottom:1px dotted #c9b896}
+.toc a{display:flex;justify-content:space-between;gap:1rem;padding:.5rem .1rem;
+  color:#23221f;text-decoration:none;font-size:1rem}
+.toc a:hover{color:#a13f04}
+.toc .d{color:#6f6555;font-size:.88rem;white-space:nowrap}
+.controls{display:flex;gap:14px;align-items:center;justify-content:center;
+  padding:12px 16px 30px;color:#e8dcc4;flex-wrap:wrap}
+.controls button{background:#a13f04;color:#fff;border:0;border-radius:999px;
+  padding:.6rem 1.4rem;font-family:inherit;font-size:1rem;cursor:pointer}
+.controls button:disabled{opacity:.35;cursor:default}
+.controls .hint{font-style:italic;color:#b7a888;font-size:.92rem}
+.zone{position:absolute;top:0;height:100%;width:18%;z-index:60;cursor:pointer}
+.zone.l{left:0}.zone.r{right:0}
+
+.sheetpage{width:min(680px,94vw);margin:26px auto 60px;padding:clamp(24px,5vw,52px);
+background:linear-gradient(100deg,#e9dcc4,#f7efdd 12%,#fbf5e8 55%,#f3e8d2);
+border-radius:6px 16px 16px 6px;box-shadow:0 30px 50px rgba(0,0,0,.5),inset 18px 0 28px -18px rgba(90,60,20,.45)}
+.nav{display:flex;justify-content:space-between;gap:1rem;margin-top:2.4rem}
+.nav a{color:#a13f04;text-decoration:none}
+.sharebox{margin-top:2.6rem;text-align:center;border-top:1px dotted #c9b896;padding-top:1.6rem}
+.sharebox h2{text-align:center}
+.quotecard{width:min(420px,100%);border-radius:14px;box-shadow:0 16px 34px rgba(122,84,20,.28)}
+.sharebtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.1rem}
+.sbtn{background:#a13f04;color:#fff;border:0;border-radius:999px;padding:.6rem 1.4rem;
+font-family:inherit;font-size:1rem;cursor:pointer;text-decoration:none}
+</style></head>
+<body><main class="sheetpage">
+<h1 class="title">Rol Film Terakhir di Studio Foto Bahagia</h1><img class="cover-img" src="2027-01-02-ilustrasi.webp" alt="">
+<p class="lead">Sabtu pagi itu, Pak Harjo sedang menurunkan papan nama Studio Foto Bahagia ketika bel pintu berbunyi. Di ambang pintu berdiri seorang perempuan muda memegang kotak kaleng biskuit dengan dua tangan, seolah isinya mudah pecah. “Maaf, Pak,” katanya. “Bapak masih bisa mencetak rol film? Yang lama sekali.” Pak Harjo menatap papan nama yang baru separuh terlepas. “Tergantung,” jawabnya. “Seberapa lama?”</p>
+<p>Perempuan itu bernama Maya, dua puluh tujuh tahun, guru di sekolah dasar di kecamatan sebelah. Ayahnya, Pak Darmawan, meninggal enam bulan lalu. Minggu ini Maya dan ibunya membereskan lemari pakaian almarhum dan menemukan kotak kaleng itu di bawah tumpukan sarung. Di dalamnya hanya ada satu rol film, labelnya ditulis tangan dengan tinta yang mulai cokelat: “Lebaran 2006. Jangan dibuka sebelum dicetak.” “Sudah dua puluh tahun, Pak. Ibu bilang mungkin isinya sudah rusak. Tapi saya ingin tahu Bapak memotret apa.”</p>
+<p>Pak Harjo berumur enam puluh sembilan tahun dan telah memotret hampir semua peristiwa penting di kota kecil itu: pernikahan, wisuda, bayi yang baru lahir, sampai foto resmi para kepala desa yang wajahnya berganti setiap lima tahun. Sekarang semua orang membawa kamera di saku, dan studio itu hanya ramai untuk pasfoto ijazah. Anaknya, Rendra, yang bekerja di kota, sudah menemukan pembeli ruko. Senin besok orang itu datang membawa uang muka. “Pak, Bapak tidak bisa selamanya menunggu pelanggan yang tidak datang,” kata Rendra di telepon semalam. Pak Harjo tidak membantah, karena kalimat itu benar, dan justru karena itu menyakitkan.</p>
+<p>“Rol film setua ini bisa saja kosong,” kata Pak Harjo sambil menerima kotak kaleng itu. “Atau gambarnya pudar, warnanya lari. Bapak tidak berani janji.” Maya mengangguk cepat. “Tidak apa-apa, Pak. Kalau kosong pun, setidaknya saya sudah mencoba. Yang membuat saya kepikiran itu bukan hasilnya. Saya cuma tidak mau membuang sesuatu yang Bapak simpan baik-baik.” Kalimat itu membuat Pak Harjo terdiam. Di dinding studionya tergantung puluhan foto keluarga orang lain, tetapi hampir tidak ada foto keluarganya sendiri. Istrinya, Sri, meninggal tiga tahun lalu. Selama empat puluh tahun menikah, Pak Harjo selalu berada di belakang kamera. Di album mereka, Sri tersenyum di mana-mana, dan ia hanya muncul sebagai bayangan di kaca jendela.</p>
+<p>Ia membawa rol film itu ke kamar gelap di belakang studio. Lampu merah menyala. Tangannya yang mulai gemetar memasukkan film ke tangki pencuci dengan gerakan yang ternyata masih dihafal jari-jarinya. Sambil menunggu, ia mendengar Maya berjalan pelan di studio, berhenti di depan foto-foto lama. “Pak,” serunya dari luar, “ini foto pasar malam tahun berapa? Bapak saya dulu suka cerita soal bianglala di alun-alun.” Pak Harjo tersenyum dalam gelap. Darmawan memang pernah menjadi murid magangnya, anak kurus yang datang sepulang sekolah hanya untuk melihat cara foto muncul di kertas putih, seperti sulap yang bisa dipelajari.</p>
+<p>Empat puluh menit kemudian Pak Harjo keluar membawa strip negatif yang masih basah. Ia mengangkatnya ke arah jendela. Maya menahan napas. Di sana, kecil-kecil dan terbalik warnanya, ada gambar: seorang lelaki muda menggendong bayi di depan rumah bercat hijau; perempuan muda tertawa sambil memegang ketupat; anak-anak berlarian di alun-alun; dan bianglala dengan lampu-lampu kecil. “Itu saya,” bisik Maya. “Bayi itu saya. Dan itu Ibu, masih muda sekali.” Ia tertawa dan menangis pada saat yang sama, lalu buru-buru menelepon ibunya. “Bu, filmnya jadi. Bapak memotret kita. Ibu harus lihat.”</p>
+<p>Pak Harjo mencetaknya satu per satu di kertas foto. Setiap lembar yang muncul di bak pencuci terasa seperti pintu yang dibuka pelan-pelan. Lebaran 2006: Darmawan memakai kemeja batik yang kebesaran, istrinya, Lastri, menggendong Maya yang pipinya bulat, meja penuh opor dan kerupuk. Ada foto tetangga yang sekarang sudah pindah, ada foto sepeda motor pertama Darmawan, ada foto Maya tertidur di pangkuan ayahnya di tengah keramaian. “Nanti saya bawa Ibu ke sini,” kata Maya. “Biar Ibu lihat langsung, pelan-pelan.”</p>
+<p>Frame terakhir membuat tangan Pak Harjo berhenti di atas bak. Gambarnya tidak setajam yang lain, sedikit miring, seperti diambil tergesa-gesa. Di dalamnya ada seorang lelaki muda memegang kamera, tertawa lebar, dan di sampingnya seorang perempuan berkerudung kuning sedang menyuapkan sepotong martabak ke mulut lelaki itu. Maya mendekat. “Itu siapa, Pak?” Pak Harjo tidak langsung menjawab. Lelaki itu dirinya, dua puluh tahun lebih muda. Perempuan itu Sri. Rupanya pada malam pasar malam itu, Darmawan mengambil kamera dari tangannya dan berkata, “Sekali-sekali Bapak yang difoto.” Pak Harjo ingat kalimat itu sekarang. Ia hanya tidak pernah tahu hasilnya disimpan di mana.</p>
+<p>“Bapak menangis?” tanya Maya pelan. Pak Harjo mengusap mata dengan punggung tangan, meninggalkan bau cairan foto di pipinya. “Bapak tidak punya foto berdua dengan istri Bapak yang seperti ini,” katanya. “Di semua foto, Bapak yang memotret. Bapak kira itu cukup. Ternyata melihat wajah sendiri yang sedang bahagia di sampingnya... rasanya lain.” Maya tidak berkata apa-apa. Ia hanya mengambil tisu dari tasnya dan meletakkannya di meja, dekat tangan Pak Harjo, tanpa membuatnya merasa harus berterima kasih.</p>
+<p>Siang itu Rendra datang membawa map berisi surat-surat ruko. Ia berhenti di pintu melihat cetakan foto berjejer di tali jemuran kecil di dalam studio, dan ayahnya duduk berhadapan dengan Maya, dua cangkir teh di antara mereka. “Ini apa, Pak?” Pak Harjo menunjukkan frame terakhir. Rendra menatap foto itu lama sekali. “Ibu ketawa seperti itu,” katanya akhirnya. “Saya hampir lupa suara ketawanya.” Ia duduk, mapnya diletakkan di lantai, dan untuk pertama kalinya dalam berbulan-bulan mereka tidak membicarakan harga ruko, melainkan martabak, pasar malam, dan cara Sri selalu menyisihkan potongan terakhir untuk suaminya.</p>
+<p>Maya pulang membawa cetakan foto keluarganya dalam amplop cokelat, tetapi sebelum pergi ia meminta satu hal: frame terakhir dicetak dua kali. Satu untuk Pak Harjo, satu lagi untuk digantung di studio, “supaya orang tahu fotografernya juga pernah bahagia di depan kamera.” Pak Harjo tertawa, lalu mengangguk. Sore itu juga Bu Lastri datang bersama Maya, memegang amplop itu seperti memegang tangan suaminya. Ia menatap foto Lebaran 2006 dan berkata, “Darmawan memang begitu. Dia menyimpan yang penting di tempat yang tidak dicari orang.”</p>
+<p>Malamnya, Pak Harjo dan Rendra membicarakan ruko itu dengan kepala dingin. Rendra mengakui ia mendorong penjualan karena khawatir ayahnya kesepian dan kelelahan, bukan karena studio itu tidak berharga. Pak Harjo mengakui ia bertahan bukan hanya karena cinta, melainkan juga karena takut: kalau studio tutup, ia tidak tahu harus menjadi siapa setiap pagi. “Kita tidak harus memilih antara menjual semuanya atau mempertahankan semuanya,” kata Rendra. “Depan kita jadikan galeri kecil dan tempat restorasi foto lama. Sabtu ada kelas fotografi analog untuk anak sekolah. Saya bantu buatkan pendaftaran daringnya. Bapak tetap memotret, tapi tidak sendirian menunggu.”</p>
+<p>Senin pagi pembeli ruko itu datang, dan Pak Harjo menyambutnya dengan sopan, menyuguhkan teh, lalu berkata bahwa ruko itu belum jadi dijual. Orang itu kecewa, tetapi mengangguk ketika melihat foto-foto yang mulai dipajang di dinding depan. “Kalau nanti berubah pikiran, kabari saya,” katanya. Pak Harjo tersenyum. “Saya kabari. Tapi mungkin lama.”</p>
+<p>Sabtu berikutnya, kelas pertama dibuka. Ada tujuh anak, termasuk dua murid Maya, masing-masing memegang kamera pinjaman dengan hati-hati seperti memegang burung. Pak Harjo mengajarkan mereka memotret tanpa melihat hasilnya, menunggu, dan percaya bahwa momen yang baik tidak selalu datang dua kali. Di akhir kelas, Maya datang membawa ibunya. Bu Lastri berdiri di depan foto frame terakhir yang kini berbingkai kayu, lalu berkata kepada anak-anak itu, “Dulu suami saya yang memotret ini. Dia percaya foto yang baik adalah foto yang membuat orang ingin pulang.” Pak Harjo merasa kalimat itu layak disimpan, seperti rol film di kotak kaleng.</p>
+<p>Studio Foto Bahagia tidak kembali ramai seperti dulu. Pasfoto tetap sepi, dan Pak Harjo tetap harus menghemat untuk membeli kertas cetak. Tetapi setiap Sabtu ruangan itu penuh suara anak-anak, dan setiap minggu ada saja orang datang membawa foto lama yang robek, pudar, atau tersimpan dua puluh tahun di lemari. Pak Harjo memperbaikinya pelan-pelan, satu wajah demi satu wajah. Dan di dinding, di antara foto keluarga orang lain, akhirnya ada foto dirinya: muda, tertawa, disuapi martabak oleh perempuan yang ia cintai. Ia tidak lagi hanya orang di belakang kamera. Ia juga bagian dari cerita yang selama ini ia bantu orang lain simpan.</p>
+<h2>Untuk hari ini</h2>
+<p>Hari ini, buka satu foto lama — di ponsel, di album, atau di laci yang jarang disentuh. Lihat wajah-wajah di dalamnya pelan-pelan, lalu kirim pesan singkat kepada satu orang di foto itu, atau doakan yang sudah pergi. Satu foto yang dilihat kembali bisa menghangatkan hari yang biasa saja.</p>
+<div class="pullquote">“Waktu memang tidak bisa diulang, tetapi ia bisa dicetak ulang — asal kita berani melihatnya sekali lagi.”</div>
+
+<p class="byline">rgw</p>
+<div class="sharebox">
+<h2>Bagikan quote hari ini</h2>
+<img class="quotecard" src="2027-01-02-quote.jpg" alt="Kartu quote Rol Film Terakhir di Studio Foto Bahagia">
+<div class="sharebtns">
+<a class="sbtn" href="2027-01-02-quote.jpg" download>Unduh gambar</a>
+<button class="sbtn" onclick="shareQuote()">Bagikan</button>
+<button class="sbtn" onclick="toggleFs()">Layar penuh</button>
+</div></div>
+<nav class="nav"><a href="2027-01-01.html">← Buket Terakhir di Lapak Nomor Tujuh</a><a href="../">Buku Surat Harian</a><span></span></nav>
+<script>
+async function shareQuote(){
+  const url = location.origin + location.pathname.replace(/[^/]*$/, '2027-01-02-quote.jpg');
+  try {
+    const blob = await (await fetch(url)).blob();
+    const file = new File([blob], '2027-01-02-quote.jpg', {type:'image/jpeg'});
+    if (navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({files:[file], title:'Rol Film Terakhir di Studio Foto Bahagia — Surat Harian',
+        text:'Baca cerpennya di ' + location.href});
+      return;
+    }
+  } catch(e) {}
+  if (navigator.share) navigator.share({title:'Rol Film Terakhir di Studio Foto Bahagia — Surat Harian', url:location.href});
+  else location.href = url;
+}
+function toggleFs(){
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+}
+</script>
+</main></body></html>
